@@ -13,6 +13,7 @@ interface PostData {
   cover_image_id?: string;
   body: string;
   created_at?: number;
+  published?: boolean;
 }
 
 export default function EditPostPage({ params }: { params: Promise<{ id: string }> }) {

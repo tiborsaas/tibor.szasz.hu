@@ -133,7 +133,7 @@ export async function getAllPosts(includeUnpublished = false): Promise<Post[]> {
   return posts;
 }
 
-export async function getPostBySlug(slug: string, includeUnpublished = true): Promise<Post | null> {
+export async function getPostBySlug(slug: string, includeUnpublished = false): Promise<Post | null> {
   const posts = await getAllPosts(includeUnpublished);
   const post = posts.find((p) => p.slug === slug || p.id === slug || p.folderName === slug);
   if (!post) return null;

@@ -45,6 +45,7 @@ export function PostForm({ initialData }: PostFormProps) {
 
   const [title, setTitle] = useState(initialData?.title ?? "");
   const [slug, setSlug] = useState(initialData?.slug ?? "");
+  const [published, setPublished] = useState<boolean>(initialData?.published ?? true);
   const [excerpt, setExcerpt] = useState(initialData?.excerpt ?? "");
   const [tags, setTags] = useState(initialData?.tags ?? "");
   const [coverImage, setCoverImage] = useState(initialData?.cover_image ?? initialData?.cover_image_id ?? "");
@@ -70,6 +71,7 @@ export function PostForm({ initialData }: PostFormProps) {
       const payload = {
         title: title.trim(),
         slug: slug.trim(),
+        published,
         excerpt: excerpt.trim(),
         tags: tags.trim(),
         coverImage,
@@ -130,7 +132,7 @@ export function PostForm({ initialData }: PostFormProps) {
               disabled={saving}
               className="bg-black text-white px-5 py-2 rounded font-medium text-sm hover:bg-gray-800 transition-colors disabled:opacity-50"
             >
-              {saving ? "Saving…" : isEditing ? "Save changes" : "Publish"}
+              {saving ? "Saving…" : isEditing ? "Save changes" : "Save post"}
             </button>
           </div>
         </div>
@@ -149,24 +151,40 @@ export function PostForm({ initialData }: PostFormProps) {
             />
           </label>
 
-          {/* Slug */}
-          <label className="flex flex-col gap-1">
-            <span className="text-sm font-medium text-gray-700">Slug *</span>
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-gray-400">/post/</span>
-              <input
-                type="text"
-                value={slug}
-                onChange={(e) => {
-                  setSlug(e.target.value);
-                  setSlugEdited(true);
-                }}
-                required
-                className="flex-1 border border-gray-300 rounded px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-black"
-                placeholder="my-awesome-post"
-              />
+          {/* Status & Slug grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Status (Live / Draft) */}
+            <label className="flex flex-col gap-1">
+              <span className="text-sm font-medium text-gray-700">Status</span>
+              <select
+                value={published ? "live" : "draft"}
+                onChange={(e) => setPublished(e.target.value === "live")}
+                className="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black bg-white"
+              >
+                <option value="live">Live (Published)</option>
+                <option value="draft">Draft (Unpublished)</option>
+              </select>
+            </label>
+
+            {/* Slug */}
+            <div className="md:col-span-2 flex flex-col gap-1">
+              <span className="text-sm font-medium text-gray-700">Slug *</span>
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-gray-400">/post/</span>
+                <input
+                  type="text"
+                  value={slug}
+                  onChange={(e) => {
+                    setSlug(e.target.value);
+                    setSlugEdited(true);
+                  }}
+                  required
+                  className="flex-1 border border-gray-300 rounded px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-black"
+                  placeholder="my-awesome-post"
+                />
+              </div>
             </div>
-          </label>
+          </div>
 
           {/* Excerpt */}
           <label className="flex flex-col gap-1">
@@ -222,7 +240,7 @@ export function PostForm({ initialData }: PostFormProps) {
             disabled={saving}
             className="bg-black text-white px-5 py-2 rounded font-medium text-sm hover:bg-gray-800 transition-colors disabled:opacity-50"
           >
-            {saving ? "Saving…" : isEditing ? "Save changes" : "Publish"}
+            {saving ? "Saving…" : isEditing ? "Save changes" : "Save post"}
           </button>
         </div>
       </form>

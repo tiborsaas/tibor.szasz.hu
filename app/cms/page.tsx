@@ -9,6 +9,7 @@ interface PostItem {
   slug: string;
   title: string;
   created_at: number;
+  published: boolean;
   tags?: string;
   cover_image?: string;
 }
@@ -95,12 +96,23 @@ export default function CmsPage() {
                 />
               )}
               <div className="flex-1 min-w-0">
-                <Link
-                  href={`/cms/posts/${encodeURIComponent(post.slug)}`}
-                  className="font-semibold text-base hover:underline block truncate"
-                >
-                  {post.title}
-                </Link>
+                <div className="flex items-center gap-2">
+                  <Link
+                    href={`/cms/posts/${encodeURIComponent(post.slug)}`}
+                    className="font-semibold text-base hover:underline block truncate"
+                  >
+                    {post.title}
+                  </Link>
+                  <span
+                    className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium uppercase tracking-wider ${
+                      post.published
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        : "bg-amber-50 text-amber-700 border border-amber-200"
+                    }`}
+                  >
+                    {post.published ? "Live" : "Draft"}
+                  </span>
+                </div>
                 <div className="flex items-center gap-3 mt-1 text-sm text-gray-500">
                   <span>{format(new Date(post.created_at), "MMM d, yyyy")}</span>
                   {post.slug && (

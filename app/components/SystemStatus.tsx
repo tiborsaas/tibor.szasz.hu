@@ -31,20 +31,8 @@ export function SystemStatus() {
             <div className="py-8 font-mono text-xs text-offwhite-dim">
                 <div className="flex items-center gap-2 mb-4">
                     <span className="text-accent">■</span>
-                    <span className="uppercase tracking-widest">System.Status</span>
+                    <span className="uppercase tracking-widest">Links</span>
                     <span className="flex-1 border-t border-border-subtle mx-2" />
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8 mb-6">
-                    <span>LOC: Budapest, HU</span>
-                    <span className="hidden sm:inline text-border-subtle">|</span>
-                    <span>DATE: {getDateStamp()}</span>
-                    <span className="hidden sm:inline text-border-subtle">|</span>
-                    <span>LOCAL: {mounted ? time : "--:--"}</span>
-                    <span className="hidden sm:inline text-border-subtle">|</span>
-                    <span>
-                        SIGNAL: <span className="text-accent">ACTIVE</span>
-                    </span>
                 </div>
 
                 <div className="flex flex-wrap gap-6">

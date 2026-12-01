@@ -721,39 +721,39 @@
       function buildCycloramaMesh(floorY) {
         // Continuous satin backdrop cloth: lies flat under the scene & marble shapes,
         // then smoothly bends upward into vertical drapery folds at the back curve.
-        const width = 24;
-        const xSegs = 96;
+        // Upper curtain vertices form a live Verlet cloth whose top anchors tear when the giant ball rolls through.
+        const width = 22;
+        const xSegs = 40;
         const profile = [];
 
-        // Flat floor under the scene & objects (finely subdivided for smooth under-cloth mound)
+        // Flat floor under the scene & objects
         const floorStartZ = 7.5;
         const floorEndZ = -1.25;
-        const floorSteps = 44;
+        const floorSteps = 10;
         for (let i = 0; i <= floorSteps; i++) {
           const z = floorStartZ + (floorEndZ - floorStartZ) * (i / floorSteps);
-          profile.push({ y: floorY, z, ny: 1, nz: 0, bend: 0 });
+          profile.push({ y: floorY, z, ny: 1, nz: 0, bend: 0, isFloor: true });
         }
 
         // Smooth quarter-circle bend rising into vertical direction
         const coveR = 2.8;
-        const coveSteps = 44;
+        const coveSteps = 14;
         for (let i = 1; i <= coveSteps; i++) {
           const t = i / coveSteps;
           const ang = t * (Math.PI * 0.5);
           const y = floorY + coveR * (1 - Math.cos(ang));
           const z = floorEndZ - coveR * Math.sin(ang);
-          // Smooth C2 ramp (0 on flat floor -> 1 as it turns vertical)
           const bend = t * t * (3 - 2 * t);
-          profile.push({ y, z, ny: Math.cos(ang), nz: Math.sin(ang), bend });
+          profile.push({ y, z, ny: Math.cos(ang), nz: Math.sin(ang), bend, isFloor: false });
         }
 
         // Vertical backdrop wall
         const wallStartY = floorY + coveR;
-        const wallEndY = wallStartY + 8.5;
-        const wallSteps = 18;
+        const wallEndY = wallStartY + 7.2;
+        const wallSteps = 12;
         for (let i = 1; i <= wallSteps; i++) {
           const y = wallStartY + (wallEndY - wallStartY) * (i / wallSteps);
-          profile.push({ y, z: floorEndZ - coveR, ny: 0, nz: 1, bend: 1 });
+          profile.push({ y, z: floorEndZ - coveR, ny: 0, nz: 1, bend: 1, isFloor: false });
         }
 
         // Compute true continuous arc length along profile
@@ -833,7 +833,42 @@
         mesh.curNorm = new Float32Array(norm);
         mesh.rows = rows;
         mesh.cols = cols;
+        mesh.floorRows = floorSteps + 1;
         mesh.dirty = false;
+
+        // Build Verlet cloth particles & structural constraints for the tearable backdrop curtain
+        const particles = [];
+        for (let p = 0; p < rows; p++) {
+          const isFloor = p < mesh.floorRows;
+          const isTopAnchor = p === rows - 1;
+          for (let xi = 0; xi < cols; xi++) {
+            const i3 = (p * cols + xi) * 3;
+            const isSideEdge = xi === 0 || xi === cols - 1;
+            const x = pos[i3], y = pos[i3 + 1], z = pos[i3 + 2];
+            particles.push({
+              x, y, z,
+              ox: x, oy: y, oz: z,
+              pinned: isFloor || isTopAnchor || isSideEdge,
+              isFloor,
+              isTopAnchor,
+              isSideEdge,
+            });
+          }
+        }
+        const constraints = [];
+        const addC = (a, b) => {
+          const pa = particles[a], pb = particles[b];
+          constraints.push({ a, b, rest: Math.hypot(pb.x - pa.x, pb.y - pa.y, pb.z - pa.z) });
+        };
+        for (let p = mesh.floorRows - 1; p < rows; p++) {
+          for (let xi = 0; xi < cols; xi++) {
+            const i = p * cols + xi;
+            if (xi < cols - 1) addC(i, i + 1);
+            if (p < rows - 1) addC(i, i + cols);
+          }
+        }
+        mesh.particles = particles;
+        mesh.constraints = constraints;
         return mesh;
       }
 
@@ -1269,10 +1304,22 @@
               for (let j = 0; j < colliders.length; j++) {
                 resolveCollider(p, colliders[j]);
               }
+              if (giantBall.active) {
+                const dx = p.x - giantBall.x;
+                const dy = p.y - giantBall.y;
+                const dz = p.z - giantBall.z;
+                const dist = Math.hypot(dx, dy, dz) || 0.0001;
+                const minR = giantBall.r + COLLIDE_MARGIN * 1.4;
+                if (dist < minR) {
+                  const nx = dx / dist, ny = dy / dist, nz = dz / dist;
+                  p.x = giantBall.x + nx * minR;
+                  p.y = giantBall.y + ny * minR;
+                  p.z = giantBall.z + nz * minR;
+                  p.oz -= giantBall.vz * dt * 0.45;
+                }
+              }
 
-              // Floor cloth rises dynamically as the giant ball rolls underneath it
-              const floorLift = getFloorLift(p.x, p.z);
-              const floorLimit = FLOOR_Y + floorLift + 0.018;
+              const floorLimit = FLOOR_Y + 0.016;
               if (p.y < floorLimit) {
                 p.y = floorLimit;
                 p.ox = p.x - (p.x - p.ox) * 0.58;
@@ -1347,47 +1394,41 @@
       const NEON_DELAY_AFTER_LAST_LETTER = 1.25;
       const BALL_ROLL_DELAY = 7.0;
 
-      // Giant ball rolling completely UNDERNEATH the shiny studio cloth,
-      // bulging the backdrop and lifting the floor, marble shapes & fallen letters on top of it
-      const BALL_RADIUS = 1.22;
-      const BALL_SIGMA = BALL_RADIUS * 0.96;
-      const BALL_PEAK_H = BALL_RADIUS * 1.18;
-      const BALL_START_Z = -5.6;
+      // Giant dark Italian marble ball rolling from behind the background cloth,
+      // stretching the satin curtain until its top anchor points tear loose
+      const BALL_RADIUS = 1.24;
+      const BALL_START_Z = -5.65;
       const giantBall = {
         active: false,
         x: 0,
-        y: FLOOR_Y,
+        y: FLOOR_Y + BALL_RADIUS,
         z: BALL_START_Z,
         r: BALL_RADIUS,
         vz: 0,
+        rotX: 0,
       };
-
-      function getFloorLift(x, z) {
-        if (!giantBall.active) return 0;
-        const dx = x - giantBall.x;
-        const dz = z - giantBall.z;
-        const r2 = dx * dx + dz * dz;
-        const denom = 2 * BALL_SIGMA * BALL_SIGMA;
-        return BALL_PEAK_H * Math.exp(-r2 / denom);
-      }
-
-      function getFloorGrad(x, z) {
-        if (!giantBall.active) return [0, 0];
-        const dx = x - giantBall.x;
-        const dz = z - giantBall.z;
-        const sigma2 = BALL_SIGMA * BALL_SIGMA;
-        const lift = BALL_PEAK_H * Math.exp(-(dx * dx + dz * dz) / (2 * sigma2));
-        return [(-dx / sigma2) * lift, (-dz / sigma2) * lift];
-      }
 
       function resetGiantBall() {
         giantBall.active = false;
         giantBall.x = 0;
-        giantBall.y = FLOOR_Y;
+        giantBall.y = FLOOR_Y + BALL_RADIUS;
         giantBall.z = BALL_START_Z;
         giantBall.vz = 0;
+        giantBall.rotX = 0;
+
+        // Restore backdrop cloth particles and re-anchor top pins
+        const base = cycMesh.basePos;
+        const pts = cycMesh.particles;
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const i3 = i * 3;
+          p.x = p.ox = base[i3];
+          p.y = p.oy = base[i3 + 1];
+          p.z = p.oz = base[i3 + 2];
+          p.pinned = p.isFloor || p.isTopAnchor || p.isSideEdge;
+        }
         if (cycMesh.dirty) {
-          cycMesh.curPos.set(cycMesh.basePos);
+          cycMesh.curPos.set(base);
           recomputeBackdropNormalsAndUpload();
           cycMesh.dirty = false;
         }
@@ -1421,42 +1462,94 @@
         gl.bufferData(gl.ARRAY_BUFFER, norm, gl.DYNAMIC_DRAW);
       }
 
-      function updateBackdropForBall() {
-        // The giant ball rolls fully UNDER the continuous studio cloth:
-        // behind the vertical wall it pushes forward (+Z), around the cove it smoothly transitions,
-        // and under the floor it lifts the satin cloth upward (+Y) with subtle tension creases.
-        const base = cycMesh.basePos;
-        const cur = cycMesh.curPos;
-        const bx = giantBall.x;
-        const bz = giantBall.z;
-        const by = FLOOR_Y + BALL_RADIUS * 0.85;
-        const sigma2 = BALL_SIGMA * BALL_SIGMA;
+      function stepBackdropCloth(dt) {
+        const pts = cycMesh.particles;
+        const cons = cycMesh.constraints;
+        const { rows, cols, floorRows } = cycMesh;
+        const dt2 = dt * dt;
+        const damp = 0.986;
 
-        for (let i = 0; i < base.length; i += 3) {
-          const vx = base[i], vy = base[i + 1], vz = base[i + 2];
-
-          // Horizontal floor lift (+Y) where the ball rolls under the studio floor
-          const dx = vx - bx;
-          const dz = vz - bz;
-          const r2XZ = dx * dx + dz * dz;
-          const floorBlend = Math.max(0, Math.min(1, (vz - (-2.6)) / 1.5));
-          const liftY = BALL_PEAK_H * Math.exp(-r2XZ / (2 * sigma2)) * floorBlend;
-
-          // Back-wall forward bulge (+Z) while the ball approaches from behind the vertical cloth
-          const dy = vy - by;
-          const r2XYZ = dx * dx + dy * dy + dz * dz;
-          const wallBlend = 1.0 - floorBlend;
-          const bulgeZ = BALL_PEAK_H * 1.1 * Math.exp(-r2XYZ / (2 * sigma2 * 1.25)) * wallBlend;
-
-          // Subtle radial fabric tension creases around the moving mound
-          const radial = Math.sqrt(r2XZ) + 0.001;
-          const crease = 1.0 + 0.035 * Math.cos(Math.atan2(dz, dx) * 6.0) * Math.min(1, radial / BALL_RADIUS);
-
-          cur[i]     = vx;
-          cur[i + 1] = vy + liftY * crease;
-          cur[i + 2] = vz + bulgeZ * crease;
+        // 1. Tear top anchor points from center outward as the giant ball strains the curtain
+        const topRowStart = (rows - 1) * cols;
+        const tearRadius = giantBall.z > -4.25 ? (giantBall.z + 4.25) * 3.4 : 0;
+        for (let xi = 1; xi < cols - 1; xi++) {
+          const topP = pts[topRowStart + xi];
+          if (!topP.pinned) continue;
+          const belowP = pts[topRowStart - cols + xi];
+          const stretch = Math.hypot(belowP.x - topP.x, belowP.y - topP.y, belowP.z - topP.z);
+          if (Math.abs(topP.x) < tearRadius || stretch > 0.72) {
+            topP.pinned = false;
+            topP.oz -= 0.015; // slight forward snap as the anchor tears loose
+          }
         }
 
+        // 2. Verlet integration for unpinned curtain particles
+        for (let i = floorRows * cols; i < pts.length; i++) {
+          const p = pts[i];
+          if (p.pinned) continue;
+          const vx = (p.x - p.ox) * damp;
+          const vy = (p.y - p.oy) * damp;
+          const vz = (p.z - p.oz) * damp;
+          p.ox = p.x; p.oy = p.y; p.oz = p.z;
+          p.x += vx;
+          p.y += vy - 4.8 * dt2;
+          p.z += vz;
+        }
+
+        // 3. Constraint relaxation + single giant sphere collision + floor collision
+        const bx = giantBall.x, by = giantBall.y, bz = giantBall.z;
+        const minR = giantBall.r + 0.055;
+        for (let iter = 0; iter < 5; iter++) {
+          for (let i = 0; i < cons.length; i++) {
+            const c = cons[i];
+            const pa = pts[c.a], pb = pts[c.b];
+            const dx = pb.x - pa.x, dy = pb.y - pa.y, dz = pb.z - pa.z;
+            const d = Math.hypot(dx, dy, dz) || 0.0001;
+            const diff = ((d - c.rest) / d) * 0.5;
+            if (!pa.pinned && !pb.pinned) {
+              pa.x += dx * diff; pa.y += dy * diff; pa.z += dz * diff;
+              pb.x -= dx * diff; pb.y -= dy * diff; pb.z -= dz * diff;
+            } else if (!pa.pinned) {
+              pa.x += dx * diff * 2; pa.y += dy * diff * 2; pa.z += dz * diff * 2;
+            } else if (!pb.pinned) {
+              pb.x -= dx * diff * 2; pb.y -= dy * diff * 2; pb.z -= dz * diff * 2;
+            }
+          }
+
+          for (let i = floorRows * cols; i < pts.length; i++) {
+            const p = pts[i];
+            if (p.pinned) continue;
+
+            // Collide cleanly with the single giant rolling marble ball
+            const dx = p.x - bx, dy = p.y - by, dz = p.z - bz;
+            const dist = Math.hypot(dx, dy, dz) || 0.0001;
+            if (dist < minR) {
+              const nx = dx / dist, ny = dy / dist, nz = dz / dist;
+              p.x = bx + nx * minR;
+              p.y = by + ny * minR;
+              p.z = bz + nz * minR;
+              p.ox = p.x - (p.x - p.ox) * 0.72;
+              p.oy = p.y - (p.y - p.oy) * 0.72;
+              p.oz = p.z - (p.z - p.oz) * 0.72;
+            }
+
+            // Keep fallen torn curtain above the studio floor
+            const floorY = FLOOR_Y + 0.01;
+            if (p.y < floorY) {
+              p.y = floorY;
+              p.ox = p.x - (p.x - p.ox) * 0.6;
+              p.oz = p.z - (p.z - p.oz) * 0.6;
+            }
+          }
+        }
+
+        // 4. Write positions back to GPU buffer
+        const cur = cycMesh.curPos;
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const i3 = i * 3;
+          cur[i3] = p.x; cur[i3 + 1] = p.y; cur[i3 + 2] = p.z;
+        }
         recomputeBackdropNormalsAndUpload();
         cycMesh.dirty = true;
       }
@@ -1622,11 +1715,16 @@
         pokeClothAt(wx, wy);
 
         const isMobileTouch = e.pointerType === "touch" || isCoarsePointer;
-        if (!isMobileTouch) return;
 
         if (!sequenceActive && nextLetterIndex === 0) {
-          touchCount++;
-          if (touchCount >= 3) {
+          if (isMobileTouch) {
+            touchCount++;
+            if (touchCount >= 3) {
+              sequenceActive = true;
+              sequenceTimer = STEP_INTERVAL;
+            }
+          } else {
+            // Mouse click immediately triggers collapse
             sequenceActive = true;
             sequenceTimer = STEP_INTERVAL;
           }
@@ -1713,42 +1811,45 @@
         }
 
         if (giantBall.active) {
-          // Steady, heavy roll underneath the studio cloth towards the camera
-          giantBall.vz = Math.min(2.65, giantBall.vz + dt * 0.85);
-          giantBall.z += giantBall.vz * dt;
+          // Smooth heavy roll from behind the backdrop cloth towards the camera
+          giantBall.vz = Math.min(2.9, giantBall.vz + dt * 0.92);
+          const dz = giantBall.vz * dt;
+          giantBall.z += dz;
+          giantBall.rotX += dz / giantBall.r;
 
-          // When the rolling mound hits & engulfs the camera, reset the scene
-          if (giantBall.z + giantBall.r * 0.7 >= currentCamPos[2]) {
+          // When the giant ball hits & engulfs the camera, reset the scene
+          if (giantBall.z + giantBall.r >= currentCamPos[2] + 0.15) {
             layoutAll(true);
           } else {
-            updateBackdropForBall();
+            stepBackdropCloth(dt);
 
-            // Lift, tilt, and gently slide the marble floor shapes on top of the rolling satin wave
+            // Knock scattered Italian marble floor shapes aside as the giant ball rolls through
             for (let i = 0; i < colliders.length; i++) {
               const o = colliders[i];
-              const lift = getFloorLift(o.x, o.z);
-              const [gx, gz] = getFloorGrad(o.x, o.z);
-
-              // Downhill acceleration from the lifted cloth slope
-              o.vx += -gx * 3.8 * dt;
-              o.vz += -gz * 3.8 * dt;
-              o.x += o.vx * dt;
-              o.z += o.vz * dt;
-
-              const drag = Math.pow(0.14, dt);
-              o.vx *= drag;
-              o.vz *= drag;
-
-              // Rest right on top of the lifted satin floor cloth
-              const baseOffset = o.type === "sphere" ? o.r : (o.type === "box" ? o.hy : 0);
-              o.y = FLOOR_Y + baseOffset + getFloorLift(o.x, o.z);
-
-              // Tilt along the curved satin mound slope
-              const targetTiltX = Math.atan(gz) * 0.85;
-              const targetTiltZ = -Math.atan(gx) * 0.85;
-              const tiltLerp = Math.min(1, dt * 10);
-              o.tiltX += (targetTiltX - o.tiltX) * tiltLerp;
-              o.tiltZ += (targetTiltZ - o.tiltZ) * tiltLerp;
+              const dx = o.x - giantBall.x;
+              const dzz = o.z - giantBall.z;
+              const dist = Math.hypot(dx, dzz) || 0.001;
+              const minDist = giantBall.r + o.r * 0.9;
+              if (dist < minDist) {
+                const nx = dx / dist;
+                const nz = dzz / dist;
+                const overlap = minDist - dist;
+                o.x += nx * overlap;
+                o.z += nz * overlap;
+                const sideKick = (dx >= 0 ? 1 : -1) * 0.65;
+                o.vx += (nx * 1.8 + sideKick) * giantBall.vz * 0.45;
+                o.vz += Math.max(0.2, nz) * giantBall.vz * 0.55;
+                o.vRotY += (dx >= 0 ? -1 : 1) * 2.4;
+              }
+              if (Math.abs(o.vx) > 0.001 || Math.abs(o.vz) > 0.001) {
+                o.x += o.vx * dt;
+                o.z += o.vz * dt;
+                o.rotY += o.vRotY * dt;
+                const drag = Math.pow(0.08, dt);
+                o.vx *= drag;
+                o.vz *= drag;
+                o.vRotY *= drag;
+              }
             }
           }
         }
@@ -1829,6 +1930,17 @@
             model = mat4TRS(o.x, o.y, o.z, o.tiltX, o.rotY, o.tiltZ, o.r, o.h, o.r);
           }
           drawMesh(mesh, model, mat3NormalFromMat4(model), mat, zeroVec);
+        }
+
+        // Giant dark Italian marble ball rolling through the tearing backdrop cloth towards the camera
+        if (giantBall.active) {
+          gl.bindTexture(gl.TEXTURE_2D, darkMarbleTex);
+          const ballModel = mat4TRS(
+            giantBall.x, giantBall.y, giantBall.z,
+            giantBall.rotX, 0.35, 0,
+            giantBall.r, giantBall.r, giantBall.r
+          );
+          drawMesh(sphereMesh, ballModel, mat3NormalFromMat4(ballModel), darkMarbleMat, zeroVec);
         }
 
         // High horizontal amber neon tube fixture

@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      overflow: hidden;
+    }
+
+    #canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      background: #000000;
+      touch-action: none;
+    }
+
+    /* HTML-in-Canvas DOM subtree source */
+    #html-source {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .glyph {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 320px;
+      line-height: 1;
+      color: #f4f5f7;
+      background: transparent;
+      padding: 0 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" layoutsubtree="true" aria-label="Experiments">
+    <div id="html-source">
+      <span class="glyph">E</span>
+      <span class="glyph">x</span>
+      <span class="glyph">p</span>
+      <span class="glyph">e</span>
+      <span class="glyph">r</span>
+      <span class="glyph">i</span>
+      <span class="glyph">m</span>
+      <span class="glyph">e</span>
+      <span class="glyph">n</span>
+      <span class="glyph">t</span>
+      <span class="glyph">s</span>
+    </div>
+  </canvas>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("canvas");
+      const glyphEls = Array.from(document.querySelectorAll("#html-source .glyph"));
+
+      const gl = canvas.getContext("webgl2", {
+        antialias: true,
+        alpha: false,
+        depth: true,
+        premultipliedAlpha: false,
+      });
+      if (!gl) return;
+
+      const hasNativeHtmlInCanvas =
+        typeof gl.texElementImage2D === "function" &&
+        "layoutSubtree" in HTMLCanvasElement.prototype;
+
+      // =========================================================================
+      // Minimal 3D Math (Mat4 / Mat3)
+      // =========================================================================
+      function mat4Identity() {
+        return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);
+      }
+
+      function mat4Perspective(fovRad, aspect, near, far) {
+        const f = 1 / Math.tan(fovRad * 0.5);
+        const nf = 1 / (near - far);
+        return new Float32Array([
+          f / aspect, 0, 0, 0,
+          0, f, 0, 0,
+          0, 0, (far + near) * nf, -1,
+          0, 0, 2 * far * near * nf, 0,
+        ]);
+      }
+
+      function mat4LookAt(eye, target, up) {
+        let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+        let zl = Math.hypot(zx, zy, zz) || 1;
+        zx /= zl; zy /= zl; zz /= zl;
+
+        let xx = up[1] * zz - up[2] * zy;
+        let xy = up[2] * zx - up[0] * zz;
+        let xz = up[0] * zy - up[1] * zx;
+        let xl = Math.hypot(xx, xy, xz) || 1;
+        xx /= xl; xy /= xl; xz /= xl;
+
+        const yx = zy * xz - zz * xy;
+        const yy = zz * xx - zx * xz;
+        const yz = zx * xy - zy * xx;
+
+        return new Float32Array([
+          xx, yx, zx, 0,
+          xy, yy, zy, 0,
+          xz, yz, zz, 0,
+          -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+          -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+          -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+          1,
+        ]);
+      }
+
+      function mat4TRS(tx, ty, tz, rx, ry, rz, sx, sy, sz) {
+        const cx = Math.cos(rx), sxr = Math.sin(rx);
+        const cy = Math.cos(ry), syr = Math.sin(ry);
+        const cz = Math.cos(rz), szr = Math.sin(rz);
+
+        const r00 = cz * cy;
+        const r01 = cz * syr * sxr - szr * cx;
+        const r02 = cz * syr * cx + szr * sxr;
+
+        const r10 = szr * cy;
+        const r11 = szr * syr * sxr + cz * cx;
+        const r12 = szr * syr * cx - cz * sxr;
+
+        const r20 = -syr;
+        const r21 = cy * sxr;
+        const r22 = cy * cx;
+
+        return new Float32Array([
+          r00 * sx, r10 * sx, r20 * sx, 0,
+          r01 * sy, r11 * sy, r21 * sy, 0,
+          r02 * sz, r12 * sz, r22 * sz, 0,
+          tx,       ty,       tz,       1,
+        ]);
+      }
+
+      function mat3NormalFromMat4(m) {
+        const a00 = m[0], a01 = m[1], a02 = m[2];
+        const a10 = m[4], a11 = m[5], a12 = m[6];
+        const a20 = m[8], a21 = m[9], a22 = m[10];
+
+        const b01 = a22 * a11 - a12 * a21;
+        const b11 = -a22 * a10 + a12 * a20;
+        const b21 = a21 * a10 - a11 * a20;
+        let det = a00 * b01 + a01 * b11 + a02 * b21;
+        if (!det) return new Float32Array([1,0,0, 0,1,0, 0,0,1]);
+        det = 1 / det;
+
+        return new Float32Array([
+          b01 * det,
+          (-a22 * a01 + a02 * a21) * det,
+          (a12 * a01 - a02 * a11) * det,
+          b11 * det,
+          (a22 * a00 - a02 * a20) * det,
+          (-a12 * a00 + a02 * a10) * det,
+          b21 * det,
+          (-a21 * a00 + a01 * a20) * det,
+          (a11 * a00 - a01 * a10) * det,
+        ]);
+      }
+
+      // =========================================================================
+      // Shaders (Single Amber Tube RectAreaLight + Shiny Cloth + Marble + Dither)
+      // =========================================================================
+      function compileShader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(s));
+        }
+        return s;
+      }
+
+      function createProgram(vs, fs) {
+        const p = gl.createProgram();
+        gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vs));
+        gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+          throw new Error(gl.getProgramInfoLog(p));
+        }
+        return p;
+      }
+
+      const rectAreaLightGLSL = `
+        uniform vec3 uRectPos;
+        uniform vec3 uRectRight;
+        uniform vec3 uRectUp;
+        uniform vec3 uRectNormal;
+        uniform vec2 uRectHalfSize;
+        uniform vec3 uRectColor;
+
+        float ignDither(vec2 fragCoord) {
+          vec3 magic = vec3(0.06711056, 0.00583715, 52.9829189);
+          return fract(magic.z * fract(dot(fragCoord, magic.xy))) - 0.5;
+        }
+
+        vec3 evalRectAreaLight(
+          vec3 P, vec3 N, vec3 V,
+          vec3 albedo, float rough, float metallic, float sheen, float twoSided
+        ) {
+          if (dot(uRectColor, uRectColor) < 0.00001) return vec3(0.0);
+
+          // 1. Diffuse: 5-tap integration along the tube-like RectAreaLight
+          vec3 diffAccum = vec3(0.0);
+          for (int ix = -2; ix <= 2; ix++) {
+            float fx = float(ix) * 0.44;
+            vec3 samplePos = uRectPos + uRectRight * (fx * uRectHalfSize.x);
+            vec3 Lvec = samplePos - P;
+            float distSq = dot(Lvec, Lvec);
+            float dist = sqrt(max(distSq, 0.001));
+            vec3 L = Lvec / dist;
+
+            // Tube emits omnidirectionally around its axis with a gentle downward preference
+            float tubeBias = 0.45 + 0.55 * max(dot(-L, uRectNormal), 0.0);
+            float surfFacing = twoSided > 0.5
+              ? (0.20 + 0.80 * abs(dot(N, L)))
+              : max(dot(N, L), 0.0);
+
+            float atten = 1.0 / (1.0 + 0.14 * dist + 0.05 * distSq);
+            diffAccum += vec3(surfFacing * tubeBias * atten);
+          }
+          diffAccum *= 0.2;
+
+          // 2. Specular: C-infinity continuous closest point on tube RectAreaLight to reflection ray
+          vec3 R = reflect(-V, N);
+          float distToCenter = length(uRectPos - P);
+          vec3 rayTarget = P + R * distToCenter;
+          vec3 d = rayTarget - uRectPos;
+          float lx = clamp(dot(d, uRectRight), -uRectHalfSize.x, uRectHalfSize.x);
+          float ly = clamp(dot(d, uRectUp),    -uRectHalfSize.y, uRectHalfSize.y);
+          vec3 specPoint = uRectPos + uRectRight * lx + uRectUp * ly;
+
+          vec3 LsVec = specPoint - P;
+          float lsDistSq = dot(LsVec, LsVec);
+          float lsDist = sqrt(max(lsDistSq, 0.001));
+          vec3 Ls = LsVec / lsDist;
+          float lsBias = 0.5 + 0.5 * max(dot(-Ls, uRectNormal), 0.0);
+          float nDotLs = twoSided > 0.5 ? abs(dot(N, Ls)) : max(dot(N, Ls), 0.0);
+
+          vec3 H = normalize(Ls + V);
+          float shininess = mix(180.0, 12.0, rough * rough);
+          float specPow = pow(max(dot(N, H), 0.0), shininess);
+          float specGain = mix(0.75, 0.06, rough) + metallic * 0.35;
+          float lsAtten = 1.0 / (1.0 + 0.12 * lsDist + 0.042 * lsDistSq);
+
+          // Satin / silk grazing sheen + Fresnel rim
+          float ndv = max(dot(N, V), 0.0);
+          float fresnel = pow(1.0 - ndv, 3.0) * (0.20 + 0.42 * (1.0 - rough));
+          float clothSheen = sheen * pow(1.0 - ndv, 2.0) * (0.35 + 0.65 * nDotLs);
+
+          vec3 spec = vec3((specPow * specGain + fresnel * 0.18 + clothSheen * 0.42) * lsBias * nDotLs * lsAtten);
+
+          return uRectColor * (albedo * diffAccum + spec);
+        }
+      `;
+
+      const studioVS = `#version 300 es
+        precision highp float;
+        layout(location = 0) in vec3 aPos;
+        layout(location = 1) in vec3 aNorm;
+        layout(location = 2) in vec2 aUv;
+
+        uniform mat4 uProj;
+        uniform mat4 uView;
+        uniform mat4 uModel;
+        uniform mat3 uNormalMat;
+
+        out vec3 vWorldPos;
+        out vec3 vWorldNorm;
+        out vec2 vUv;
+
+        void main() {
+          vec4 wp = uModel * vec4(aPos, 1.0);
+          vWorldPos = wp.xyz;
+          vWorldNorm = normalize(uNormalMat * aNorm);
+          vUv = aUv;
+          gl_Position = uProj * uView * wp;
+        }
+      `;
+
+      const studioFS = `#version 300 es
+        precision highp float;
+        in vec3 vWorldPos;
+        in vec3 vWorldNorm;
+        in vec2 vUv;
+
+        uniform sampler2D uTex;
+        uniform float uUseTex;
+        uniform float uTexScale;
+        uniform float uClothBg;
+        uniform vec3 uBaseColor;
+        uniform float uRoughness;
+        uniform float uMetallic;
+        uniform vec3 uEmissive;
+        uniform vec3 uCamPos;
+        uniform float uAmbient;
+        uniform float uFloorY;
+
+        ${rectAreaLightGLSL}
+
+        out vec4 outColor;
+
+        void main() {
+          vec3 N = normalize(vWorldNorm);
+          vec3 V = normalize(uCamPos - vWorldPos);
+
+          // Render the inside of closed solids (e.g. when the giant ball engulfs the camera) pitch black
+          if (uClothBg < 0.5 && dot(N, V) < 0.0) {
+            outColor = vec4(0.0, 0.0, 0.0, 1.0);
+            return;
+          }
+
+          vec3 albedo = uBaseColor;
+          float rough = uRoughness;
+          float sheen = 0.0;
+
+          if (uClothBg > 0.5) {
+            // Shiny satin studio cloth using continuous arc-length UV (vUv.x = world X, vUv.y = arc length s)
+            float camDist = length(uCamPos - vWorldPos);
+            float weaveFade = 1.0 - smoothstep(2.5, 10.0, camDist);
+
+            // Surface tangent frame: Tx = (1,0,0), Ts = cross(N, Tx) along the cloth sweep
+            vec3 Tx = vec3(1.0, 0.0, 0.0);
+            vec3 Ts = normalize(cross(N, Tx));
+
+            // Fine continuous satin warp/weft micro-weave (no horizontal discontinuity)
+            float wx = sin(vUv.x * 78.0);
+            float ws = sin(vUv.y * 78.0);
+            float micro = wx * ws * 0.022 * weaveFade;
+            N = normalize(N + Tx * micro + Ts * (micro * 0.7));
+
+            // Subtle lustrous satin sheen
+            sheen = 0.92;
+          } else if (uUseTex > 0.5) {
+            // Polished Italian Marble texture (bright Calacatta or dark Nero Marquina)
+            vec3 texSample = texture(uTex, vUv * uTexScale).rgb;
+            albedo = texSample * uBaseColor;
+            // Veins have slightly higher micro-roughness than polished stone body
+            float luma = dot(texSample, vec3(0.299, 0.587, 0.114));
+            rough = clamp(uRoughness + abs(luma - 0.5) * 0.10, 0.10, 0.34);
+          }
+
+          float hAboveFloor = max(0.0, vWorldPos.y - uFloorY);
+          float ao = mix(0.60, 1.0, smoothstep(0.0, 0.42, hAboveFloor));
+
+          vec3 color = albedo * uAmbient * ao;
+          color += evalRectAreaLight(vWorldPos, N, V, albedo, rough, uMetallic, sheen, 0.0);
+          color += uEmissive;
+
+          float fogDist = length(vWorldPos - vec3(0.0, -0.35, -0.2));
+          float fog = smoothstep(5.0, 13.0, fogDist);
+          color = mix(color, vec3(0.0), fog);
+
+          color = color / (color + vec3(0.92));
+          color = pow(max(color, vec3(0.0)), vec3(1.0 / 2.2));
+          color += ignDither(gl_FragCoord.xy) / 255.0;
+          outColor = vec4(clamp(color, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      const clothVS = `#version 300 es
+        precision highp float;
+        layout(location = 0) in vec3 aPos;
+        layout(location = 1) in vec2 aUv;
+        layout(location = 2) in vec3 aNorm;
+
+        uniform mat4 uProj;
+        uniform mat4 uView;
+
+        out vec2 vUv;
+        out vec3 vWorldPos;
+        out vec3 vWorldNorm;
+
+        void main() {
+          vUv = aUv;
+          vWorldPos = aPos;
+          vWorldNorm = aNorm;
+          gl_Position = uProj * uView * vec4(aPos, 1.0);
+        }
+      `;
+
+      const clothFS = `#version 300 es
+        precision highp float;
+        in vec2 vUv;
+        in vec3 vWorldPos;
+        in vec3 vWorldNorm;
+
+        uniform sampler2D uTex;
+        uniform vec3 uCamPos;
+        uniform float uKeyLight;
+
+        ${rectAreaLightGLSL}
+
+        out vec4 outColor;
+
+        void main() {
+          vec4 tex = texture(uTex, vUv);
+          if (tex.a < 0.08) discard;
+
+          vec3 N = normalize(vWorldNorm);
+          vec3 V = normalize(uCamPos - vWorldPos);
+          if (dot(N, V) < 0.0) N = -N;
+
+          vec3 keyDir = normalize(vec3(0.14, 0.62, 0.77));
+          float keyDiff = max(dot(N, keyDir), 0.0);
+          vec3 Hk = normalize(keyDir + V);
+          float keySpec = pow(max(dot(N, Hk), 0.0), 20.0) * 0.09;
+          vec3 color = tex.rgb * (0.28 + 0.62 * keyDiff) * uKeyLight + vec3(keySpec) * uKeyLight;
+
+          color += evalRectAreaLight(vWorldPos, N, V, tex.rgb, 0.58, 0.02, 0.35, 1.0);
+
+          color = color / (color + vec3(0.92));
+          color = pow(max(color, vec3(0.0)), vec3(1.0 / 2.2));
+          color += ignDither(gl_FragCoord.xy) / 255.0;
+          outColor = vec4(clamp(color, 0.0, 1.0), tex.a);
+        }
+      `;
+
+      const studioProg = createProgram(studioVS, studioFS);
+      const clothProg = createProgram(clothVS, clothFS);
+
+      const su = {
+        proj: gl.getUniformLocation(studioProg, "uProj"),
+        view: gl.getUniformLocation(studioProg, "uView"),
+        model: gl.getUniformLocation(studioProg, "uModel"),
+        normalMat: gl.getUniformLocation(studioProg, "uNormalMat"),
+        tex: gl.getUniformLocation(studioProg, "uTex"),
+        useTex: gl.getUniformLocation(studioProg, "uUseTex"),
+        texScale: gl.getUniformLocation(studioProg, "uTexScale"),
+        clothBg: gl.getUniformLocation(studioProg, "uClothBg"),
+        baseColor: gl.getUniformLocation(studioProg, "uBaseColor"),
+        roughness: gl.getUniformLocation(studioProg, "uRoughness"),
+        metallic: gl.getUniformLocation(studioProg, "uMetallic"),
+        emissive: gl.getUniformLocation(studioProg, "uEmissive"),
+        camPos: gl.getUniformLocation(studioProg, "uCamPos"),
+        ambient: gl.getUniformLocation(studioProg, "uAmbient"),
+        floorY: gl.getUniformLocation(studioProg, "uFloorY"),
+        rectPos: gl.getUniformLocation(studioProg, "uRectPos"),
+        rectRight: gl.getUniformLocation(studioProg, "uRectRight"),
+        rectUp: gl.getUniformLocation(studioProg, "uRectUp"),
+        rectNormal: gl.getUniformLocation(studioProg, "uRectNormal"),
+        rectHalfSize: gl.getUniformLocation(studioProg, "uRectHalfSize"),
+        rectColor: gl.getUniformLocation(studioProg, "uRectColor"),
+      };
+
+      const cu = {
+        proj: gl.getUniformLocation(clothProg, "uProj"),
+        view: gl.getUniformLocation(clothProg, "uView"),
+        tex: gl.getUniformLocation(clothProg, "uTex"),
+        camPos: gl.getUniformLocation(clothProg, "uCamPos"),
+        keyLight: gl.getUniformLocation(clothProg, "uKeyLight"),
+        rectPos: gl.getUniformLocation(clothProg, "uRectPos"),
+        rectRight: gl.getUniformLocation(clothProg, "uRectRight"),
+        rectUp: gl.getUniformLocation(clothProg, "uRectUp"),
+        rectNormal: gl.getUniformLocation(clothProg, "uRectNormal"),
+        rectHalfSize: gl.getUniformLocation(clothProg, "uRectHalfSize"),
+        rectColor: gl.getUniformLocation(clothProg, "uRectColor"),
+      };
+
+      // =========================================================================
+      // Procedural Bright & Dark Italian Marble Textures (Calacatta & Nero Marquina)
+      // =========================================================================
+      function hash2(x, y, seed) {
+        let n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
+
+      function valueNoise(x, y, period, seed) {
+        const xi = Math.floor(x);
+        const yi = Math.floor(y);
+        const xf = x - xi;
+        const yf = y - yi;
+        const u = xf * xf * (3 - 2 * xf);
+        const v = yf * yf * (3 - 2 * yf);
+        const x0 = ((xi % period) + period) % period;
+        const y0 = ((yi % period) + period) % period;
+        const x1 = (x0 + 1) % period;
+        const y1 = (y0 + 1) % period;
+        const a = hash2(x0, y0, seed);
+        const b = hash2(x1, y0, seed);
+        const c = hash2(x0, y1, seed);
+        const d = hash2(x1, y1, seed);
+        return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+      }
+
+      function tileableFbm(u, v, baseFreq, octaves, seed) {
+        let sum = 0, amp = 0.5, freq = baseFreq, norm = 0;
+        for (let i = 0; i < octaves; i++) {
+          sum += valueNoise(u * freq, v * freq, freq, seed + i * 19.3) * amp;
+          norm += amp;
+          amp *= 0.5;
+          freq *= 2;
+        }
+        return sum / norm;
+      }
+
+      function createItalianMarbleTexture(variant, size = 512) {
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext("2d");
+        const img = ctx.createImageData(size, size);
+        const d = img.data;
+        const seed = variant === "bright" ? 11.7 : 47.3;
+
+        for (let py = 0; py < size; py++) {
+          const v = py / size;
+          for (let px = 0; px < size; px++) {
+            const u = px / size;
+            const warp1 = tileableFbm(u, v, 4, 4, seed);
+            const warp2 = tileableFbm(u + warp1 * 0.35, v - warp1 * 0.28, 6, 4, seed + 5.1);
+            const fine  = tileableFbm(u, v, 16, 3, seed + 13.7);
+
+            // Primary sweeping Italian marble vein + secondary crisp hairline veins
+            const phase1 = (u * 2.0 + v * 1.0) * Math.PI * 2.0 + warp1 * 6.5 + warp2 * 3.8;
+            const vein1 = Math.pow(1.0 - Math.abs(Math.sin(phase1)), 7.5);
+            const phase2 = (u * 1.0 - v * 3.0) * Math.PI * 2.0 + warp2 * 8.2;
+            const vein2 = Math.pow(1.0 - Math.abs(Math.sin(phase2)), 14.0);
+            const cloud = warp2;
+
+            let r, g, b;
+            if (variant === "bright") {
+              // Bright Calacatta / Carrara Italian Marble: warm alabaster white + dove-grey & subtle gold veins
+              r = 236 - cloud * 24 - vein1 * 88 - vein2 * 52 + (fine - 0.5) * 8;
+              g = 232 - cloud * 25 - vein1 * 90 - vein2 * 56 + (fine - 0.5) * 8;
+              b = 225 - cloud * 23 - vein1 * 86 - vein2 * 64 + (fine - 0.5) * 8;
+              // Warm taupe-gold tint inside sharp secondary veins
+              r += vein2 * 22;
+              g += vein2 * 12;
+            } else {
+              // Dark Nero Marquina / Portoro Italian Marble: deep obsidian + crisp ivory & amber-gold veins
+              r = 18 + cloud * 16 + vein1 * 120 + vein2 * 165 + (fine - 0.5) * 6;
+              g = 19 + cloud * 16 + vein1 * 114 + vein2 * 145 + (fine - 0.5) * 6;
+              b = 22 + cloud * 18 + vein1 * 108 + vein2 * 112 + (fine - 0.5) * 6;
+            }
+
+            const idx = (py * size + px) * 4;
+            d[idx]     = Math.max(0, Math.min(255, Math.round(r)));
+            d[idx + 1] = Math.max(0, Math.min(255, Math.round(g)));
+            d[idx + 2] = Math.max(0, Math.min(255, Math.round(b)));
+            d[idx + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        return tex;
+      }
+
+      const brightMarbleTex = createItalianMarbleTexture("bright", 512);
+      const darkMarbleTex = createItalianMarbleTexture("dark", 512);
+
+      // =========================================================================
+      // 3D Geometry Builders (Box, Sphere, Cone, Cylinder Tube, Seamless Cloth Cove)
+      // =========================================================================
+      function createMesh(positions, normals, uvs, indices) {
+        const vao = gl.createVertexArray();
+        gl.bindVertexArray(vao);
+
+        const pBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, pBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+
+        const nBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, nBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(normals), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(1);
+        gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+
+        const uBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, uBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uvs), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(2);
+        gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
+
+        const iBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, iBuf);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+        gl.bindVertexArray(null);
+        return { vao, count: indices.length, pBuf, nBuf };
+      }
+
+      function buildBoxMesh() {
+        const faces = [
+          { n: [0, 0, 1],  v: [[-0.5,-0.5,0.5],[0.5,-0.5,0.5],[0.5,0.5,0.5],[-0.5,0.5,0.5]] },
+          { n: [0, 0,-1],  v: [[0.5,-0.5,-0.5],[-0.5,-0.5,-0.5],[-0.5,0.5,-0.5],[0.5,0.5,-0.5]] },
+          { n: [0, 1, 0],  v: [[-0.5,0.5,0.5],[0.5,0.5,0.5],[0.5,0.5,-0.5],[-0.5,0.5,-0.5]] },
+          { n: [0,-1, 0],  v: [[-0.5,-0.5,-0.5],[0.5,-0.5,-0.5],[0.5,-0.5,0.5],[-0.5,-0.5,0.5]] },
+          { n: [1, 0, 0],  v: [[0.5,-0.5,0.5],[0.5,-0.5,-0.5],[0.5,0.5,-0.5],[0.5,0.5,0.5]] },
+          { n: [-1,0, 0],  v: [[-0.5,-0.5,-0.5],[-0.5,-0.5,0.5],[-0.5,0.5,0.5],[-0.5,0.5,-0.5]] },
+        ];
+        const pos = [], norm = [], uv = [], idx = [];
+        let base = 0;
+        for (const f of faces) {
+          for (const p of f.v) { pos.push(...p); norm.push(...f.n); }
+          uv.push(0,0, 1,0, 1,1, 0,1);
+          idx.push(base, base+1, base+2, base, base+2, base+3);
+          base += 4;
+        }
+        return createMesh(pos, norm, uv, idx);
+      }
+
+      function buildSphereMesh(lat = 24, lon = 36) {
+        const pos = [], norm = [], uv = [], idx = [];
+        for (let r = 0; r <= lat; r++) {
+          const theta = (r / lat) * Math.PI;
+          const st = Math.sin(theta), ct = Math.cos(theta);
+          for (let c = 0; c <= lon; c++) {
+            const phi = (c / lon) * Math.PI * 2;
+            const sp = Math.sin(phi), cp = Math.cos(phi);
+            const x = st * cp, y = ct, z = st * sp;
+            pos.push(x, y, z);
+            norm.push(x, y, z);
+            uv.push(c / lon, r / lat);
+          }
+        }
+        for (let r = 0; r < lat; r++) {
+          for (let c = 0; c < lon; c++) {
+            const a = r * (lon + 1) + c;
+            const b = a + lon + 1;
+            idx.push(a, b, a + 1, a + 1, b, b + 1);
+          }
+        }
+        return createMesh(pos, norm, uv, idx);
+      }
+
+      function buildConeMesh(seg = 36) {
+        const pos = [], norm = [], uv = [], idx = [];
+        const slopeN = 1 / Math.SQRT2;
+        for (let i = 0; i <= seg; i++) {
+          const a = (i / seg) * Math.PI * 2;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          pos.push(0, 1, 0);
+          norm.push(ca * slopeN, slopeN, sa * slopeN);
+          uv.push(i / seg, 1);
+          pos.push(ca, 0, sa);
+          norm.push(ca * slopeN, slopeN, sa * slopeN);
+          uv.push(i / seg, 0);
+        }
+        for (let i = 0; i < seg; i++) {
+          const t = i * 2;
+          idx.push(t, t + 1, t + 3);
+        }
+        const centerIdx = pos.length / 3;
+        pos.push(0, 0, 0); norm.push(0, -1, 0); uv.push(0.5, 0.5);
+        for (let i = 0; i <= seg; i++) {
+          const a = (i / seg) * Math.PI * 2;
+          pos.push(Math.cos(a), 0, Math.sin(a)); norm.push(0, -1, 0);
+          uv.push(0.5 + Math.cos(a) * 0.5, 0.5 + Math.sin(a) * 0.5);
+        }
+        for (let i = 0; i < seg; i++) {
+          idx.push(centerIdx, centerIdx + 1 + i + 1, centerIdx + 1 + i);
+        }
+        return createMesh(pos, norm, uv, idx);
+      }
+
+      function buildCylinderMesh(seg = 24) {
+        // Unit cylinder along Y in [-0.5, 0.5], radius 1
+        const pos = [], norm = [], uv = [], idx = [];
+        for (let i = 0; i <= seg; i++) {
+          const a = (i / seg) * Math.PI * 2;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          pos.push(ca, 0.5, sa);  norm.push(ca, 0, sa); uv.push(i / seg, 1);
+          pos.push(ca, -0.5, sa); norm.push(ca, 0, sa); uv.push(i / seg, 0);
+        }
+        for (let i = 0; i < seg; i++) {
+          const t = i * 2;
+          idx.push(t, t + 1, t + 2, t + 2, t + 1, t + 3);
+        }
+        const topC = pos.length / 3;
+        pos.push(0, 0.5, 0); norm.push(0, 1, 0); uv.push(0.5, 0.5);
+        for (let i = 0; i <= seg; i++) {
+          const a = (i / seg) * Math.PI * 2;
+          pos.push(Math.cos(a), 0.5, Math.sin(a)); norm.push(0, 1, 0); uv.push(0.5, 0.5);
+        }
+        for (let i = 0; i < seg; i++) idx.push(topC, topC + 1 + i, topC + 2 + i);
+
+        const botC = pos.length / 3;
+        pos.push(0, -0.5, 0); norm.push(0, -1, 0); uv.push(0.5, 0.5);
+        for (let i = 0; i <= seg; i++) {
+          const a = (i / seg) * Math.PI * 2;
+          pos.push(Math.cos(a), -0.5, Math.sin(a)); norm.push(0, -1, 0); uv.push(0.5, 0.5);
+        }
+        for (let i = 0; i < seg; i++) idx.push(botC, botC + 2 + i, botC + 1 + i);
+
+        return createMesh(pos, norm, uv, idx);
+      }
+
+      function buildCycloramaMesh(floorY) {
+        // Continuous satin backdrop cloth: lies flat under the scene & marble shapes,
+        // then smoothly bends upward into vertical drapery folds at the back curve.
+        const width = 24;
+        const xSegs = 96;
+        const profile = [];
+
+        // Flat floor under the scene & objects (finely subdivided for smooth under-cloth mound)
+        const floorStartZ = 7.5;
+        const floorEndZ = -1.25;
+        const floorSteps = 44;
+        for (let i = 0; i <= floorSteps; i++) {
+          const z = floorStartZ + (floorEndZ - floorStartZ) * (i / floorSteps);
+          profile.push({ y: floorY, z, ny: 1, nz: 0, bend: 0 });
+        }
+
+        // Smooth quarter-circle bend rising into vertical direction
+        const coveR = 2.8;
+        const coveSteps = 44;
+        for (let i = 1; i <= coveSteps; i++) {
+          const t = i / coveSteps;
+          const ang = t * (Math.PI * 0.5);
+          const y = floorY + coveR * (1 - Math.cos(ang));
+          const z = floorEndZ - coveR * Math.sin(ang);
+          // Smooth C2 ramp (0 on flat floor -> 1 as it turns vertical)
+          const bend = t * t * (3 - 2 * t);
+          profile.push({ y, z, ny: Math.cos(ang), nz: Math.sin(ang), bend });
+        }
+
+        // Vertical backdrop wall
+        const wallStartY = floorY + coveR;
+        const wallEndY = wallStartY + 8.5;
+        const wallSteps = 18;
+        for (let i = 1; i <= wallSteps; i++) {
+          const y = wallStartY + (wallEndY - wallStartY) * (i / wallSteps);
+          profile.push({ y, z: floorEndZ - coveR, ny: 0, nz: 1, bend: 1 });
+        }
+
+        // Compute true continuous arc length along profile
+        const arcLen = [0];
+        for (let p = 1; p < profile.length; p++) {
+          const dy = profile[p].y - profile[p - 1].y;
+          const dz = profile[p].z - profile[p - 1].z;
+          arcLen.push(arcLen[p - 1] + Math.hypot(dy, dz));
+        }
+
+        const rows = profile.length;
+        const cols = xSegs + 1;
+        const pos = new Float32Array(rows * cols * 3);
+        const norm = new Float32Array(rows * cols * 3);
+        const uv = new Float32Array(rows * cols * 2);
+
+        // Build displaced vertex positions (flat under objects, gently draped where bending vertical)
+        for (let p = 0; p < rows; p++) {
+          const pr = profile[p];
+          const s = arcLen[p];
+          const drapeAmp = pr.bend * 0.14;
+          for (let xi = 0; xi < cols; xi++) {
+            const u = xi / xSegs;
+            const x = (u - 0.5) * width;
+            // Smooth vertical curtain folds rising only at & above the bend
+            const wave =
+              Math.sin(x * 1.15 + 0.4) * 0.60 +
+              Math.sin(x * 2.35 - 0.9 + s * 0.12) * 0.28 +
+              Math.cos(x * 3.8 + 1.2) * 0.12;
+            const disp = drapeAmp * wave;
+
+            const idx = (p * cols + xi) * 3;
+            pos[idx]     = x;
+            pos[idx + 1] = pr.y + pr.ny * disp;
+            pos[idx + 2] = pr.z + pr.nz * disp;
+
+            const uvIdx = (p * cols + xi) * 2;
+            uv[uvIdx]     = x;
+            uv[uvIdx + 1] = s;
+          }
+        }
+
+        // Compute exact smooth vertex normals from the displaced cloth grid
+        for (let p = 0; p < rows; p++) {
+          for (let xi = 0; xi < cols; xi++) {
+            const pL = (p * cols + Math.max(0, xi - 1)) * 3;
+            const pR = (p * cols + Math.min(cols - 1, xi + 1)) * 3;
+            const pD = (Math.max(0, p - 1) * cols + xi) * 3;
+            const pU = (Math.min(rows - 1, p + 1) * cols + xi) * 3;
+
+            const tx = pos[pR] - pos[pL], ty = pos[pR + 1] - pos[pL + 1], tz = pos[pR + 2] - pos[pL + 2];
+            const bx = pos[pU] - pos[pD], by = pos[pU + 1] - pos[pD + 1], bz = pos[pU + 2] - pos[pD + 2];
+
+            // cross(tx, bx) points upward on floor (+Y) and forward on wall (+Z)
+            let nx = ty * bz - tz * by;
+            let ny = tz * bx - tx * bz;
+            let nz = tx * by - ty * bx;
+            const len = Math.hypot(nx, ny, nz) || 1;
+            const idx = (p * cols + xi) * 3;
+            norm[idx]     = nx / len;
+            norm[idx + 1] = ny / len;
+            norm[idx + 2] = nz / len;
+          }
+        }
+
+        const idx = [];
+        for (let p = 0; p < rows - 1; p++) {
+          for (let xi = 0; xi < xSegs; xi++) {
+            const a = p * cols + xi;
+            const b = a + cols;
+            idx.push(a, a + 1, b, a + 1, b + 1, b);
+          }
+        }
+        const mesh = createMesh(pos, norm, uv, idx);
+        mesh.basePos = new Float32Array(pos);
+        mesh.curPos = new Float32Array(pos);
+        mesh.curNorm = new Float32Array(norm);
+        mesh.rows = rows;
+        mesh.cols = cols;
+        mesh.dirty = false;
+        return mesh;
+      }
+
+      const FLOOR_Y = -1.35;
+      const boxMesh = buildBoxMesh();
+      const sphereMesh = buildSphereMesh();
+      const coneMesh = buildConeMesh();
+      const tubeMesh = buildCylinderMesh(24);
+      const cycMesh = buildCycloramaMesh(FLOOR_Y);
+
+      // =========================================================================
+      // Scattered Italian Marble Shapes (Bright & Dark Cones, Boxes, Spheres)
+      // =========================================================================
+      let colliders = [];
+
+      function generateScatteredObjects(spanX) {
+        colliders = [];
+        const types = ["cone", "box", "sphere"];
+        const count = 13;
+        const halfX = Math.min(3.1, spanX * 0.44);
+
+        let attempts = 0;
+        while (colliders.length < count && attempts < 260) {
+          attempts++;
+          const type = types[colliders.length % 3];
+          const slot = (colliders.length + 0.5) / count;
+          const x = (slot - 0.5) * halfX * 2 + (Math.random() - 0.5) * 0.38;
+          const z = (Math.random() - 0.5) * 0.72;
+          // Mix bright & dark Italian marble across the floor shapes
+          const marble = (colliders.length % 2 === 0) ? "bright" : "dark";
+
+          let obj;
+          if (type === "sphere") {
+            const r = 0.22 + Math.random() * 0.16;
+            obj = { type, marble, x, y: FLOOR_Y + r, z, r, rotY: Math.random() * Math.PI * 2 };
+          } else if (type === "box") {
+            const w = 0.34 + Math.random() * 0.28;
+            const h = 0.28 + Math.random() * 0.36;
+            const d = 0.32 + Math.random() * 0.26;
+            obj = {
+              type, marble,
+              x, y: FLOOR_Y + h * 0.5, z,
+              hx: w * 0.5, hy: h * 0.5, hz: d * 0.5,
+              w, h, d,
+              r: Math.hypot(w, d) * 0.5,
+              rotY: (Math.random() - 0.5) * 1.1,
+            };
+          } else {
+            const r = 0.23 + Math.random() * 0.16;
+            const h = 0.46 + Math.random() * 0.34;
+            obj = { type, marble, x, y: FLOOR_Y, z, r, h, rotY: Math.random() * Math.PI * 2 };
+          }
+
+          let overlaps = false;
+          for (const o of colliders) {
+            const dist = Math.hypot(obj.x - o.x, obj.z - o.z);
+            if (dist < (obj.r + o.r) * 0.86) {
+              overlaps = true;
+              break;
+            }
+          }
+          if (!overlaps) {
+            obj.vx = 0;
+            obj.vz = 0;
+            obj.vRotY = 0;
+            obj.tiltX = 0;
+            obj.tiltZ = 0;
+            colliders.push(obj);
+          }
+        }
+      }
+
+      // =========================================================================
+      // Single High Dim Amber Tube RectAreaLight
+      // =========================================================================
+      const RECT_TILT_X = 0.24;
+      const RECT_POS = [0.0, FLOOR_Y + 3.85, -0.55];
+      const RECT_HALF_SIZE = [2.25, 0.036]; // slim elongated neon tube
+      const RECT_RIGHT = [1, 0, 0];
+      const RECT_NORMAL = [0, -Math.cos(RECT_TILT_X), Math.sin(RECT_TILT_X)];
+      const RECT_UP = [0, Math.sin(RECT_TILT_X), Math.cos(RECT_TILT_X)];
+      // Much dimmer, rich warm amber neon emission
+      const RECT_PEAK_COLOR = [1.42, 0.66, 0.16];
+
+      // Horizontal cylinder tube geometry matching the RectAreaLight
+      const rectTubeModel = mat4TRS(
+        RECT_POS[0], RECT_POS[1], RECT_POS[2],
+        0, 0, Math.PI * 0.5,
+        0.028, RECT_HALF_SIZE[0] * 2, 0.028
+      );
+      const rectTubeNormalMat = mat3NormalFromMat4(rectTubeModel);
+
+      // =========================================================================
+      // Typography Metrics & HTML-to-Texture Capture (800-weight Archivo)
+      // =========================================================================
+      const FONT_FAMILY = '"Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif';
+      const FONT_WEIGHT = 800;
+      const REF_FONT_PX = 380;
+      const TEX_H = 512;
+      const PAD_X = 48;
+      const TRACKING = -0.028;
+
+      const offscreen = document.createElement("canvas");
+      const offCtx = offscreen.getContext("2d");
+
+      const glyphData = glyphEls.map((el) => {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        return {
+          el,
+          char: el.textContent.trim(),
+          tex,
+          advancePx: 220,
+          texW: 320,
+          texH: TEX_H,
+        };
+      });
+
+      function measureAndUploadGlyphs() {
+        offCtx.font = `${FONT_WEIGHT} ${REF_FONT_PX}px ${FONT_FAMILY}`;
+        for (const g of glyphData) {
+          const metrics = offCtx.measureText(g.char);
+          const adv = Math.max(80, metrics.width);
+          g.advancePx = adv;
+          g.texW = Math.ceil(adv + PAD_X * 2);
+          g.texH = TEX_H;
+
+          gl.bindTexture(gl.TEXTURE_2D, g.tex);
+          let usedNative = false;
+          if (hasNativeHtmlInCanvas) {
+            try {
+              gl.texElementImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, g.el);
+              usedNative = true;
+            } catch (_) {
+              usedNative = false;
+            }
+          }
+
+          if (!usedNative) {
+            offscreen.width = g.texW;
+            offscreen.height = g.texH;
+            offCtx.clearRect(0, 0, g.texW, g.texH);
+            offCtx.font = `${FONT_WEIGHT} ${REF_FONT_PX}px ${FONT_FAMILY}`;
+            offCtx.fillStyle = "#f4f5f7";
+            offCtx.textAlign = "center";
+            offCtx.textBaseline = "middle";
+            offCtx.fillText(g.char, g.texW * 0.5, g.texH * 0.52);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, offscreen);
+          }
+        }
+      }
+
+      if (hasNativeHtmlInCanvas && "onpaint" in canvas) {
+        canvas.addEventListener("paint", measureAndUploadGlyphs);
+      }
+
+      // =========================================================================
+      // Cloth Simulation with 3D Cone / Box / Sphere Collision & Wrapping
+      // =========================================================================
+      const COLS = 10;
+      const ROWS = 14;
+      const GRAVITY = -6.2;
+      const DAMPING = 0.990;
+      const ITERATIONS = 7;
+      const COLLIDE_MARGIN = 0.026;
+
+      const clothIndices = [];
+      for (let r = 0; r < ROWS - 1; r++) {
+        for (let c = 0; c < COLS - 1; c++) {
+          const i0 = r * COLS + c;
+          const i1 = i0 + 1;
+          const i2 = i0 + COLS;
+          const i3 = i2 + 1;
+          clothIndices.push(i0, i2, i1, i1, i2, i3);
+        }
+      }
+      const clothIndexArray = new Uint16Array(clothIndices);
+      const clothUvs = new Float32Array(COLS * ROWS * 2);
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const idx = (r * COLS + c) * 2;
+          clothUvs[idx] = c / (COLS - 1);
+          clothUvs[idx + 1] = r / (ROWS - 1);
+        }
+      }
+
+      const clothVao = gl.createVertexArray();
+      gl.bindVertexArray(clothVao);
+
+      const clothPosBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, clothPosBuf);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+
+      const clothUvBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, clothUvBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, clothUvs, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1);
+      gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 0, 0);
+
+      const clothNormBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, clothNormBuf);
+      gl.enableVertexAttribArray(2);
+      gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 0, 0);
+
+      const clothIdxBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, clothIdxBuf);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, clothIndexArray, gl.STATIC_DRAW);
+      gl.bindVertexArray(null);
+
+      function resolveCollider(p, obj) {
+        if (obj.type === "sphere") {
+          const dx = p.x - obj.x;
+          const dy = p.y - obj.y;
+          const dz = p.z - obj.z;
+          const dist = Math.hypot(dx, dy, dz) || 0.0001;
+          const minR = obj.r + COLLIDE_MARGIN;
+          if (dist < minR) {
+            const nx = dx / dist, ny = dy / dist, nz = dz / dist;
+            p.x = obj.x + nx * minR;
+            p.y = obj.y + ny * minR;
+            p.z = obj.z + nz * minR;
+            p.ox = p.x - (p.x - p.ox) * 0.65;
+            p.oy = p.y - (p.y - p.oy) * 0.65;
+            p.oz = p.z - (p.z - p.oz) * 0.65;
+          }
+        } else if (obj.type === "box") {
+          const cosR = Math.cos(-obj.rotY);
+          const sinR = Math.sin(-obj.rotY);
+          const rx = p.x - obj.x;
+          const ry = p.y - obj.y;
+          const rz = p.z - obj.z;
+          const lx = rx * cosR - rz * sinR;
+          const lz = rx * sinR + rz * cosR;
+
+          const hx = obj.hx + COLLIDE_MARGIN;
+          const hy = obj.hy + COLLIDE_MARGIN;
+          const hz = obj.hz + COLLIDE_MARGIN;
+
+          if (Math.abs(lx) < hx && Math.abs(ry) < hy && Math.abs(lz) < hz) {
+            const px = hx - Math.abs(lx);
+            const py = hy - Math.abs(ry);
+            const pz = hz - Math.abs(lz);
+
+            let nlx = lx, nly = ry, nlz = lz;
+            if (py <= px && py <= pz) {
+              nly = ry >= 0 ? hy : -hy;
+            } else if (px <= pz) {
+              nlx = lx >= 0 ? hx : -hx;
+            } else {
+              nlz = lz >= 0 ? hz : -hz;
+            }
+
+            const cosF = Math.cos(obj.rotY);
+            const sinF = Math.sin(obj.rotY);
+            p.x = obj.x + nlx * cosF - nlz * sinF;
+            p.y = obj.y + nly;
+            p.z = obj.z + nlx * sinF + nlz * cosF;
+
+            p.ox = p.x - (p.x - p.ox) * 0.62;
+            p.oy = p.y - (p.y - p.oy) * 0.62;
+            p.oz = p.z - (p.z - p.oz) * 0.62;
+          }
+        } else if (obj.type === "cone") {
+          const relY = p.y - obj.y;
+          if (relY < -COLLIDE_MARGIN || relY > obj.h + COLLIDE_MARGIN) return;
+          const dx = p.x - obj.x;
+          const dz = p.z - obj.z;
+          const radial = Math.hypot(dx, dz) || 0.0001;
+          const frac = Math.max(0, Math.min(1, relY / obj.h));
+          const allowedR = obj.r * (1 - frac) + COLLIDE_MARGIN;
+          if (radial < allowedR) {
+            const nx = dx / radial;
+            const nz = dz / radial;
+            const push = allowedR - radial;
+            const slope = obj.r / obj.h;
+            const invLen = 1 / Math.hypot(1, slope);
+            p.x += nx * push * invLen;
+            p.z += nz * push * invLen;
+            p.y += push * slope * invLen * 0.7;
+
+            p.ox = p.x - (p.x - p.ox) * 0.64;
+            p.oy = p.y - (p.y - p.oy) * 0.64;
+            p.oz = p.z - (p.z - p.oz) * 0.64;
+          }
+        }
+      }
+
+      class ClothLetter {
+        constructor(index, glyph) {
+          this.index = index;
+          this.glyph = glyph;
+          this.posData = new Float32Array(COLS * ROWS * 3);
+          this.normData = new Float32Array(COLS * ROWS * 3);
+          this.particles = [];
+          this.constraints = [];
+          this.collapsing = false;
+          this.collapseAge = 0;
+          this.unpinnedCols = 0;
+        }
+
+        layout(centerX, topY, widthW, heightW) {
+          this.particles = [];
+          this.constraints = [];
+          this.collapsing = false;
+          this.collapseAge = 0;
+          this.unpinnedCols = 0;
+
+          const startX = centerX - widthW * 0.5;
+          for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+              const x = startX + (c / (COLS - 1)) * widthW;
+              const y = topY - (r / (ROWS - 1)) * heightW;
+              const z = 0;
+              const pinned = r === 0;
+              this.particles.push({
+                x, y, z,
+                ox: x, oy: y, oz: z,
+                pinned,
+                rowFrac: r / (ROWS - 1),
+              });
+            }
+          }
+
+          const addConstraint = (a, b, stiffness) => {
+            const pa = this.particles[a];
+            const pb = this.particles[b];
+            const rest = Math.hypot(pb.x - pa.x, pb.y - pa.y, pb.z - pa.z);
+            this.constraints.push({ a, b, rest, stiffness });
+          };
+
+          for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+              const i = r * COLS + c;
+              if (c < COLS - 1) addConstraint(i, i + 1, 1.0);
+              if (r < ROWS - 1) addConstraint(i, i + COLS, 1.0);
+              if (c < COLS - 1 && r < ROWS - 1) {
+                addConstraint(i, i + COLS + 1, 0.85);
+                addConstraint(i + 1, i + COLS, 0.85);
+              }
+              if (c < COLS - 2) addConstraint(i, i + 2, 0.35);
+              if (r < ROWS - 2) addConstraint(i, i + COLS * 2, 0.35);
+            }
+          }
+        }
+
+        triggerCollapse() {
+          if (this.collapsing) return;
+          this.collapsing = true;
+          this.collapseAge = 0;
+          this.unpinnedCols = 0;
+        }
+
+        step(dt, time) {
+          if (this.collapsing && this.unpinnedCols < COLS) {
+            this.collapseAge += dt;
+            const targetCols = Math.min(COLS, Math.floor(this.collapseAge / 0.012) + 1);
+            while (this.unpinnedCols < targetCols) {
+              const c = this.unpinnedCols;
+              const p = this.particles[c];
+              p.pinned = false;
+              p.oz -= Math.sin(this.index * 1.9 + c * 0.7) * 0.012;
+              p.ox -= (c / (COLS - 1) - 0.45) * 0.006;
+              this.unpinnedCols++;
+            }
+          }
+
+          const dt2 = dt * dt;
+
+          for (let i = 0; i < this.particles.length; i++) {
+            const p = this.particles[i];
+            if (p.pinned) continue;
+
+            const vx = (p.x - p.ox) * DAMPING;
+            const vy = (p.y - p.oy) * DAMPING;
+            const vz = (p.z - p.oz) * DAMPING;
+
+            p.ox = p.x;
+            p.oy = p.y;
+            p.oz = p.z;
+
+            const windWeight = this.collapsing ? 0.16 : (0.18 + 0.82 * p.rowFrac);
+            const waveA = Math.sin(time * 0.85 + p.x * 0.75 + p.y * 0.6);
+            const waveB = Math.cos(time * 1.4 - p.x * 1.15 + p.y * 0.85);
+            const gust = 0.65 + 0.35 * Math.sin(time * 0.38 + p.x * 0.35);
+
+            const fx = (waveA * 0.55 + waveB * 0.22) * gust * windWeight;
+            const fy = GRAVITY + waveB * 0.18 * windWeight;
+            const fz = (Math.cos(time * 0.72 + p.x * 0.65 - p.y * 0.7) * 1.05 + waveB * 0.42) * gust * windWeight;
+
+            p.x += vx + fx * dt2;
+            p.y += vy + fy * dt2;
+            p.z += vz + fz * dt2;
+          }
+
+          for (let iter = 0; iter < ITERATIONS; iter++) {
+            for (let i = 0; i < this.constraints.length; i++) {
+              const c = this.constraints[i];
+              const pa = this.particles[c.a];
+              const pb = this.particles[c.b];
+              const dx = pb.x - pa.x;
+              const dy = pb.y - pa.y;
+              const dz = pb.z - pa.z;
+              const d = Math.hypot(dx, dy, dz) || 0.0001;
+              const diff = ((d - c.rest) / d) * 0.5 * c.stiffness;
+
+              if (!pa.pinned && !pb.pinned) {
+                pa.x += dx * diff;
+                pa.y += dy * diff;
+                pa.z += dz * diff;
+                pb.x -= dx * diff;
+                pb.y -= dy * diff;
+                pb.z -= dz * diff;
+              } else if (!pa.pinned) {
+                pa.x += dx * diff * 2;
+                pa.y += dy * diff * 2;
+                pa.z += dz * diff * 2;
+              } else if (!pb.pinned) {
+                pb.x -= dx * diff * 2;
+                pb.y -= dy * diff * 2;
+                pb.z -= dz * diff * 2;
+              }
+            }
+
+            for (let i = 0; i < this.particles.length; i++) {
+              const p = this.particles[i];
+              if (p.pinned) continue;
+
+              for (let j = 0; j < colliders.length; j++) {
+                resolveCollider(p, colliders[j]);
+              }
+
+              // Floor cloth rises dynamically as the giant ball rolls underneath it
+              const floorLift = getFloorLift(p.x, p.z);
+              const floorLimit = FLOOR_Y + floorLift + 0.018;
+              if (p.y < floorLimit) {
+                p.y = floorLimit;
+                p.ox = p.x - (p.x - p.ox) * 0.58;
+                p.oz = p.z - (p.z - p.oz) * 0.58;
+              }
+              if (p.z < -1.15) p.z = -1.15;
+              if (p.z > 4.5) p.z = 4.5;
+            }
+          }
+        }
+
+        draw() {
+          for (let i = 0; i < this.particles.length; i++) {
+            const p = this.particles[i];
+            this.posData[i * 3] = p.x;
+            this.posData[i * 3 + 1] = p.y;
+            this.posData[i * 3 + 2] = p.z;
+          }
+
+          for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+              const i = r * COLS + c;
+              const pL = this.particles[r * COLS + Math.max(0, c - 1)];
+              const pR = this.particles[r * COLS + Math.min(COLS - 1, c + 1)];
+              const pU = this.particles[Math.max(0, r - 1) * COLS + c];
+              const pD = this.particles[Math.min(ROWS - 1, r + 1) * COLS + c];
+
+              const tx = pR.x - pL.x, ty = pR.y - pL.y, tz = pR.z - pL.z;
+              const bx = pU.x - pD.x, by = pU.y - pD.y, bz = pU.z - pD.z;
+
+              const nx = ty * bz - tz * by;
+              const ny = tz * bx - tx * bz;
+              const nz = tx * by - ty * bx;
+              const len = Math.hypot(nx, ny, nz) || 1;
+              this.normData[i * 3] = nx / len;
+              this.normData[i * 3 + 1] = ny / len;
+              this.normData[i * 3 + 2] = nz / len;
+            }
+          }
+
+          gl.bindTexture(gl.TEXTURE_2D, this.glyph.tex);
+          gl.bindBuffer(gl.ARRAY_BUFFER, clothPosBuf);
+          gl.bufferData(gl.ARRAY_BUFFER, this.posData, gl.DYNAMIC_DRAW);
+          gl.bindBuffer(gl.ARRAY_BUFFER, clothNormBuf);
+          gl.bufferData(gl.ARRAY_BUFFER, this.normData, gl.DYNAMIC_DRAW);
+          gl.drawElements(gl.TRIANGLES, clothIndexArray.length, gl.UNSIGNED_SHORT, 0);
+        }
+      }
+
+      const letters = glyphData.map((g, i) => new ClothLetter(i, g));
+
+      // =========================================================================
+      // Scene State, Camera Framing & Dim Amber Tube Ignition + 10% Dips
+      // =========================================================================
+      const FOV_RAD = (46 * Math.PI) / 180;
+      const CAM_START = [0, 0.22, 4.2];
+      const CAM_REVEAL = [0, 0.68, 5.85];
+      const TARGET_START = [0, -0.10, 0];
+      const TARGET_REVEAL = [0, 0.05, -0.35];
+
+      let aspect = 1;
+      let sequenceActive = false;
+      let nextLetterIndex = 0;
+      let sequenceTimer = 0;
+      let postCollapseTimer = 0;
+      let revealActive = false;
+      let revealTime = 0;
+      let touchCount = 0;
+      let currentCamPos = [...CAM_START];
+      let currentTargetPos = [...TARGET_START];
+      const STEP_INTERVAL = 0.21;
+      const NEON_DELAY_AFTER_LAST_LETTER = 1.25;
+      const BALL_ROLL_DELAY = 7.0;
+
+      // Giant ball rolling completely UNDERNEATH the shiny studio cloth,
+      // bulging the backdrop and lifting the floor, marble shapes & fallen letters on top of it
+      const BALL_RADIUS = 1.22;
+      const BALL_SIGMA = BALL_RADIUS * 0.96;
+      const BALL_PEAK_H = BALL_RADIUS * 1.18;
+      const BALL_START_Z = -5.6;
+      const giantBall = {
+        active: false,
+        x: 0,
+        y: FLOOR_Y,
+        z: BALL_START_Z,
+        r: BALL_RADIUS,
+        vz: 0,
+      };
+
+      function getFloorLift(x, z) {
+        if (!giantBall.active) return 0;
+        const dx = x - giantBall.x;
+        const dz = z - giantBall.z;
+        const r2 = dx * dx + dz * dz;
+        const denom = 2 * BALL_SIGMA * BALL_SIGMA;
+        return BALL_PEAK_H * Math.exp(-r2 / denom);
+      }
+
+      function getFloorGrad(x, z) {
+        if (!giantBall.active) return [0, 0];
+        const dx = x - giantBall.x;
+        const dz = z - giantBall.z;
+        const sigma2 = BALL_SIGMA * BALL_SIGMA;
+        const lift = BALL_PEAK_H * Math.exp(-(dx * dx + dz * dz) / (2 * sigma2));
+        return [(-dx / sigma2) * lift, (-dz / sigma2) * lift];
+      }
+
+      function resetGiantBall() {
+        giantBall.active = false;
+        giantBall.x = 0;
+        giantBall.y = FLOOR_Y;
+        giantBall.z = BALL_START_Z;
+        giantBall.vz = 0;
+        if (cycMesh.dirty) {
+          cycMesh.curPos.set(cycMesh.basePos);
+          recomputeBackdropNormalsAndUpload();
+          cycMesh.dirty = false;
+        }
+      }
+
+      function recomputeBackdropNormalsAndUpload() {
+        const { curPos: pos, curNorm: norm, rows, cols } = cycMesh;
+        for (let p = 0; p < rows; p++) {
+          for (let xi = 0; xi < cols; xi++) {
+            const pL = (p * cols + Math.max(0, xi - 1)) * 3;
+            const pR = (p * cols + Math.min(cols - 1, xi + 1)) * 3;
+            const pD = (Math.max(0, p - 1) * cols + xi) * 3;
+            const pU = (Math.min(rows - 1, p + 1) * cols + xi) * 3;
+
+            const tx = pos[pR] - pos[pL], ty = pos[pR + 1] - pos[pL + 1], tz = pos[pR + 2] - pos[pL + 2];
+            const bx = pos[pU] - pos[pD], by = pos[pU + 1] - pos[pD + 1], bz = pos[pU + 2] - pos[pD + 2];
+
+            const nx = ty * bz - tz * by;
+            const ny = tz * bx - tx * bz;
+            const nz = tx * by - ty * bx;
+            const len = Math.hypot(nx, ny, nz) || 1;
+            const idx = (p * cols + xi) * 3;
+            norm[idx]     = nx / len;
+            norm[idx + 1] = ny / len;
+            norm[idx + 2] = nz / len;
+          }
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, cycMesh.pBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, cycMesh.nBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, norm, gl.DYNAMIC_DRAW);
+      }
+
+      function updateBackdropForBall() {
+        // The giant ball rolls fully UNDER the continuous studio cloth:
+        // behind the vertical wall it pushes forward (+Z), around the cove it smoothly transitions,
+        // and under the floor it lifts the satin cloth upward (+Y) with subtle tension creases.
+        const base = cycMesh.basePos;
+        const cur = cycMesh.curPos;
+        const bx = giantBall.x;
+        const bz = giantBall.z;
+        const by = FLOOR_Y + BALL_RADIUS * 0.85;
+        const sigma2 = BALL_SIGMA * BALL_SIGMA;
+
+        for (let i = 0; i < base.length; i += 3) {
+          const vx = base[i], vy = base[i + 1], vz = base[i + 2];
+
+          // Horizontal floor lift (+Y) where the ball rolls under the studio floor
+          const dx = vx - bx;
+          const dz = vz - bz;
+          const r2XZ = dx * dx + dz * dz;
+          const floorBlend = Math.max(0, Math.min(1, (vz - (-2.6)) / 1.5));
+          const liftY = BALL_PEAK_H * Math.exp(-r2XZ / (2 * sigma2)) * floorBlend;
+
+          // Back-wall forward bulge (+Z) while the ball approaches from behind the vertical cloth
+          const dy = vy - by;
+          const r2XYZ = dx * dx + dy * dy + dz * dz;
+          const wallBlend = 1.0 - floorBlend;
+          const bulgeZ = BALL_PEAK_H * 1.1 * Math.exp(-r2XYZ / (2 * sigma2 * 1.25)) * wallBlend;
+
+          // Subtle radial fabric tension creases around the moving mound
+          const radial = Math.sqrt(r2XZ) + 0.001;
+          const crease = 1.0 + 0.035 * Math.cos(Math.atan2(dz, dx) * 6.0) * Math.min(1, radial / BALL_RADIUS);
+
+          cur[i]     = vx;
+          cur[i + 1] = vy + liftY * crease;
+          cur[i + 2] = vz + bulgeZ * crease;
+        }
+
+        recomputeBackdropNormalsAndUpload();
+        cycMesh.dirty = true;
+      }
+
+      function screenToClothPlane(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
+        const ndcY = -(((clientY - rect.top) / rect.height) * 2 - 1);
+
+        let fx = currentTargetPos[0] - currentCamPos[0];
+        let fy = currentTargetPos[1] - currentCamPos[1];
+        let fz = currentTargetPos[2] - currentCamPos[2];
+        const fl = Math.hypot(fx, fy, fz) || 1;
+        fx /= fl; fy /= fl; fz /= fl;
+
+        // right = normalize(cross(forward, up(0,1,0)))
+        let rx = -fz, ry = 0, rz = fx;
+        const rl = Math.hypot(rx, ry, rz) || 1;
+        rx /= rl; rz /= rl;
+
+        // up = cross(right, forward)
+        const ux = ry * fz - rz * fy;
+        const uy = rz * fx - rx * fz;
+        const uz = rx * fy - ry * fx;
+
+        const tanHalf = Math.tan(FOV_RAD * 0.5);
+        const dx = fx + rx * (ndcX * aspect * tanHalf) + ux * (ndcY * tanHalf);
+        const dy = fy + ry * (ndcX * aspect * tanHalf) + uy * (ndcY * tanHalf);
+        const dz = fz + rz * (ndcX * aspect * tanHalf) + uz * (ndcY * tanHalf);
+
+        const tPlane = Math.abs(dz) > 0.0001 ? -currentCamPos[2] / dz : 4.2;
+        return [
+          currentCamPos[0] + dx * tPlane,
+          currentCamPos[1] + dy * tPlane,
+        ];
+      }
+
+      function pokeClothAt(worldX, worldY) {
+        const radius = 0.72;
+        for (let l = 0; l < letters.length; l++) {
+          const pts = letters[l].particles;
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            if (p.pinned) continue;
+            const dx = p.x - worldX;
+            const dy = p.y - worldY;
+            const dist = Math.hypot(dx, dy);
+            if (dist < radius) {
+              const f = Math.pow(1 - dist / radius, 2);
+              // Push inward along -Z (in Verlet, increasing oz gives -Z velocity) + subtle radial ripple
+              p.oz += 0.13 * f;
+              if (dist > 0.001) {
+                p.ox -= (dx / dist) * 0.018 * f;
+                p.oy -= (dy / dist) * 0.018 * f;
+              }
+            }
+          }
+        }
+      }
+
+      // Occasional brief drop to 10% brightness for a few ms
+      let nextDipAt = 2.4;
+      let dipEndAt = 0;
+
+      function scheduleNextDip(nowRevealTime) {
+        const gap = 2.0 + Math.random() * 3.8; // every ~2–5.8s
+        const duration = 0.045 + Math.random() * 0.085; // 45–130ms
+        nextDipAt = nowRevealTime + gap;
+        dipEndAt = nextDipAt + duration;
+      }
+
+      function amberTubeBrightness(t) {
+        if (t <= 0) return 0;
+        // Initial ballast startup flicker
+        if (t < 0.05) return 0.90;
+        if (t < 0.11) return 0.06;
+        if (t < 0.16) return 0.78;
+        if (t < 0.23) return 0.10;
+        if (t < 0.30) return 1.04;
+
+        // Occasional drop to 10% brightness for a few ms
+        if (t >= nextDipAt && t <= dipEndAt) {
+          return 0.10;
+        }
+        if (t > dipEndAt) {
+          scheduleNextDip(t);
+        }
+        return 1.0;
+      }
+
+      function layoutAll(regenerateProps = true) {
+        const trackingPx = REF_FONT_PX * TRACKING;
+        let totalAdvancePx = 0;
+        for (let i = 0; i < glyphData.length; i++) {
+          totalAdvancePx += glyphData[i].advancePx;
+          if (i < glyphData.length - 1) totalAdvancePx += trackingPx;
+        }
+
+        const visH = 2 * CAM_START[2] * Math.tan(FOV_RAD * 0.5);
+        const visW = visH * aspect;
+
+        const targetWordWorldW = visW * 1.20;
+        const pxToWorld = targetWordWorldW / totalAdvancePx;
+
+        const quadH = TEX_H * pxToWorld;
+        const topY = Math.min(1.65, 0.25 + quadH * 0.54);
+
+        let cursorX = -targetWordWorldW * 0.5;
+        for (let i = 0; i < letters.length; i++) {
+          const g = glyphData[i];
+          const advW = g.advancePx * pxToWorld;
+          const quadW = g.texW * pxToWorld;
+          const centerX = cursorX + advW * 0.5;
+          letters[i].layout(centerX, topY, quadW, quadH);
+          cursorX += advW + trackingPx * pxToWorld;
+        }
+
+        if (regenerateProps) {
+          generateScatteredObjects(visW);
+        }
+
+        sequenceActive = false;
+        nextLetterIndex = 0;
+        sequenceTimer = 0;
+        postCollapseTimer = 0;
+        revealActive = false;
+        revealTime = 0;
+        touchCount = 0;
+        resetGiantBall();
+        scheduleNextDip(0.5);
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+        const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        aspect = w / h;
+        gl.viewport(0, 0, w, h);
+        layoutAll(colliders.length === 0);
+      }
+
+      window.addEventListener("resize", resize);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === "Shift" || e.key === "Control" || e.key === "Alt" || e.key === "Meta") return;
+
+        if (!sequenceActive && nextLetterIndex === 0) {
+          sequenceActive = true;
+          sequenceTimer = STEP_INTERVAL;
+        } else if (revealActive && revealTime > 1.2) {
+          layoutAll(true);
+        }
+      });
+
+      const isCoarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      canvas.addEventListener("pointerdown", (e) => {
+        const [wx, wy] = screenToClothPlane(e.clientX, e.clientY);
+        pokeClothAt(wx, wy);
+
+        const isMobileTouch = e.pointerType === "touch" || isCoarsePointer;
+        if (!isMobileTouch) return;
+
+        if (!sequenceActive && nextLetterIndex === 0) {
+          touchCount++;
+          if (touchCount >= 3) {
+            sequenceActive = true;
+            sequenceTimer = STEP_INTERVAL;
+          }
+        } else if (revealActive && revealTime > 1.2) {
+          layoutAll(true);
+        }
+      });
+
+      measureAndUploadGlyphs();
+      resize();
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.load(`${FONT_WEIGHT} ${REF_FONT_PX}px "Archivo"`).catch(() => {}).then(() => {
+          measureAndUploadGlyphs();
+          if (!sequenceActive && nextLetterIndex === 0) {
+            layoutAll(false);
+          }
+        });
+      }
+
+      // =========================================================================
+      // Render Loop
+      // =========================================================================
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+      const cycModel = mat4Identity();
+      const cycNormalMat = mat3NormalFromMat4(cycModel);
+      // Shiny dark satin cloth background
+      const clothBgMat = { color: [0.068, 0.064, 0.072], rough: 0.24, metal: 0.16, tex: false, texScale: 1.0, clothBg: 1.0 };
+      const brightMarbleMat = { color: [1.0, 1.0, 1.0], rough: 0.15, metal: 0.04, tex: true, texScale: 1.6, clothBg: 0.0 };
+      const darkMarbleMat   = { color: [1.0, 1.0, 1.0], rough: 0.13, metal: 0.08, tex: true, texScale: 1.6, clothBg: 0.0 };
+
+      function drawMesh(mesh, model, normalMat, mat, emissiveVec) {
+        gl.uniformMatrix4fv(su.model, false, model);
+        gl.uniformMatrix3fv(su.normalMat, false, normalMat);
+        gl.uniform3fv(su.baseColor, mat.color);
+        gl.uniform1f(su.roughness, mat.rough);
+        gl.uniform1f(su.metallic, mat.metal);
+        gl.uniform1f(su.useTex, mat.tex ? 1.0 : 0.0);
+        gl.uniform1f(su.texScale, mat.texScale || 1.0);
+        gl.uniform1f(su.clothBg, mat.clothBg || 0.0);
+        gl.uniform3fv(su.emissive, emissiveVec);
+        gl.bindVertexArray(mesh.vao);
+        gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+
+      const zeroVec = [0, 0, 0];
+      let lastTime = performance.now();
+
+      function frame(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.025);
+        lastTime = now;
+        const t = now * 0.001;
+
+        if (sequenceActive) {
+          sequenceTimer += dt;
+          if (sequenceTimer >= STEP_INTERVAL && nextLetterIndex < letters.length) {
+            sequenceTimer = 0;
+            letters[nextLetterIndex].triggerCollapse();
+            nextLetterIndex++;
+            if (nextLetterIndex >= letters.length) {
+              sequenceActive = false;
+            }
+          }
+        } else if (nextLetterIndex >= letters.length) {
+          postCollapseTimer += dt;
+          if (!revealActive && postCollapseTimer >= NEON_DELAY_AFTER_LAST_LETTER) {
+            revealActive = true;
+            revealTime = 0;
+            scheduleNextDip(0.8);
+          }
+        }
+
+        if (revealActive) {
+          revealTime += dt;
+          // After 7 seconds of reveal, roll the large ball from behind the background cloth towards the camera
+          if (!giantBall.active && revealTime >= BALL_ROLL_DELAY) {
+            giantBall.active = true;
+            giantBall.vz = 0.55;
+          }
+        }
+
+        if (giantBall.active) {
+          // Steady, heavy roll underneath the studio cloth towards the camera
+          giantBall.vz = Math.min(2.65, giantBall.vz + dt * 0.85);
+          giantBall.z += giantBall.vz * dt;
+
+          // When the rolling mound hits & engulfs the camera, reset the scene
+          if (giantBall.z + giantBall.r * 0.7 >= currentCamPos[2]) {
+            layoutAll(true);
+          } else {
+            updateBackdropForBall();
+
+            // Lift, tilt, and gently slide the marble floor shapes on top of the rolling satin wave
+            for (let i = 0; i < colliders.length; i++) {
+              const o = colliders[i];
+              const lift = getFloorLift(o.x, o.z);
+              const [gx, gz] = getFloorGrad(o.x, o.z);
+
+              // Downhill acceleration from the lifted cloth slope
+              o.vx += -gx * 3.8 * dt;
+              o.vz += -gz * 3.8 * dt;
+              o.x += o.vx * dt;
+              o.z += o.vz * dt;
+
+              const drag = Math.pow(0.14, dt);
+              o.vx *= drag;
+              o.vz *= drag;
+
+              // Rest right on top of the lifted satin floor cloth
+              const baseOffset = o.type === "sphere" ? o.r : (o.type === "box" ? o.hy : 0);
+              o.y = FLOOR_Y + baseOffset + getFloorLift(o.x, o.z);
+
+              // Tilt along the curved satin mound slope
+              const targetTiltX = Math.atan(gz) * 0.85;
+              const targetTiltZ = -Math.atan(gx) * 0.85;
+              const tiltLerp = Math.min(1, dt * 10);
+              o.tiltX += (targetTiltX - o.tiltX) * tiltLerp;
+              o.tiltZ += (targetTiltZ - o.tiltZ) * tiltLerp;
+            }
+          }
+        }
+
+        const substeps = 2;
+        const subDt = dt / substeps;
+        for (let s = 0; s < substeps; s++) {
+          for (let i = 0; i < letters.length; i++) {
+            letters[i].step(subDt, t);
+          }
+        }
+
+        const env = revealActive ? amberTubeBrightness(revealTime) : 0.0;
+        const hum = env > 0.5 ? 0.99 + 0.01 * Math.sin(t * 28.0) : 1.0;
+        const neonIntensity = env * hum;
+        const rectColor = [
+          RECT_PEAK_COLOR[0] * neonIntensity,
+          RECT_PEAK_COLOR[1] * neonIntensity,
+          RECT_PEAK_COLOR[2] * neonIntensity,
+        ];
+
+        const camEase = revealActive
+          ? 1 - Math.pow(1 - Math.min(1, revealTime / 2.4), 3)
+          : 0;
+        const camPos = [
+          CAM_START[0] + (CAM_REVEAL[0] - CAM_START[0]) * camEase,
+          CAM_START[1] + (CAM_REVEAL[1] - CAM_START[1]) * camEase,
+          CAM_START[2] + (CAM_REVEAL[2] - CAM_START[2]) * camEase,
+        ];
+        const targetPos = [
+          TARGET_START[0] + (TARGET_REVEAL[0] - TARGET_START[0]) * camEase,
+          TARGET_START[1] + (TARGET_REVEAL[1] - TARGET_START[1]) * camEase,
+          TARGET_START[2] + (TARGET_REVEAL[2] - TARGET_START[2]) * camEase,
+        ];
+        currentCamPos = camPos;
+        currentTargetPos = targetPos;
+
+        const proj = mat4Perspective(FOV_RAD, aspect, 0.1, 40.0);
+        const view = mat4LookAt(camPos, targetPos, [0, 1, 0]);
+
+        gl.clearColor(0.0, 0.0, 0.0, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+        // --- Pass A: Shiny Cloth Studio Background, Marble Shapes & Amber Tube ---
+        gl.useProgram(studioProg);
+        gl.uniformMatrix4fv(su.proj, false, proj);
+        gl.uniformMatrix4fv(su.view, false, view);
+        gl.uniform3fv(su.camPos, camPos);
+        gl.uniform1f(su.ambient, 0.004 + 0.032 * neonIntensity);
+        gl.uniform1f(su.floorY, FLOOR_Y);
+        gl.uniform1i(su.tex, 0);
+
+        gl.uniform3fv(su.rectPos, RECT_POS);
+        gl.uniform3fv(su.rectRight, RECT_RIGHT);
+        gl.uniform3fv(su.rectUp, RECT_UP);
+        gl.uniform3fv(su.rectNormal, RECT_NORMAL);
+        gl.uniform2fv(su.rectHalfSize, RECT_HALF_SIZE);
+        gl.uniform3fv(su.rectColor, rectColor);
+
+        // Shiny satin cloth studio backdrop
+        drawMesh(cycMesh, cycModel, cycNormalMat, clothBgMat, zeroVec);
+
+        // Scattered bright & dark Italian marble cones, boxes, spheres
+        gl.activeTexture(gl.TEXTURE0);
+        for (let i = 0; i < colliders.length; i++) {
+          const o = colliders[i];
+          gl.bindTexture(gl.TEXTURE_2D, o.marble === "bright" ? brightMarbleTex : darkMarbleTex);
+          const mat = o.marble === "bright" ? brightMarbleMat : darkMarbleMat;
+          let mesh, model;
+          if (o.type === "sphere") {
+            mesh = sphereMesh;
+            model = mat4TRS(o.x, o.y, o.z, o.tiltX, o.rotY, o.tiltZ, o.r, o.r, o.r);
+          } else if (o.type === "box") {
+            mesh = boxMesh;
+            model = mat4TRS(o.x, o.y, o.z, o.tiltX, o.rotY, o.tiltZ, o.w, o.h, o.d);
+          } else {
+            mesh = coneMesh;
+            model = mat4TRS(o.x, o.y, o.z, o.tiltX, o.rotY, o.tiltZ, o.r, o.h, o.r);
+          }
+          drawMesh(mesh, model, mat3NormalFromMat4(model), mat, zeroVec);
+        }
+
+        // High horizontal amber neon tube fixture
+        if (neonIntensity > 0.01) {
+          drawMesh(
+            tubeMesh,
+            rectTubeModel,
+            rectTubeNormalMat,
+            { color: [0.08, 0.05, 0.02], rough: 0.2, metal: 0.0, tex: false, texScale: 1.0, clothBg: 0.0 },
+            [rectColor[0] * 1.35, rectColor[1] * 1.35, rectColor[2] * 1.35]
+          );
+        }
+
+        // --- Pass B: "Experiments" Cloth Letters ---
+        gl.useProgram(clothProg);
+        gl.uniformMatrix4fv(cu.proj, false, proj);
+        gl.uniformMatrix4fv(cu.view, false, view);
+        gl.uniform3fv(cu.camPos, camPos);
+        gl.uniform1f(cu.keyLight, 1.0 - 0.78 * neonIntensity);
+        gl.uniform1i(cu.tex, 0);
+
+        gl.uniform3fv(cu.rectPos, RECT_POS);
+        gl.uniform3fv(cu.rectRight, RECT_RIGHT);
+        gl.uniform3fv(cu.rectUp, RECT_UP);
+        gl.uniform3fv(cu.rectNormal, RECT_NORMAL);
+        gl.uniform2fv(cu.rectHalfSize, RECT_HALF_SIZE);
+        gl.uniform3fv(cu.rectColor, rectColor);
+
+        gl.bindVertexArray(clothVao);
+        for (let i = 0; i < letters.length; i++) {
+          letters[i].draw();
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

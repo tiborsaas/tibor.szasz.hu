@@ -49,9 +49,99 @@
       background: transparent;
       padding: 0 0.08em;
     }
+
+    /* Minimalist Synth Parameter Tuner */
+    #tuner-toggle {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 30;
+      background: rgba(8, 8, 10, 0.78);
+      color: #c8ccd4;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font: 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 9px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    #tuner {
+      position: fixed;
+      top: 40px;
+      right: 12px;
+      z-index: 30;
+      width: 256px;
+      max-height: calc(100vh - 54px);
+      overflow-y: auto;
+      background: rgba(6, 6, 8, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 12px;
+      color: #cfd3dc;
+      font: 10px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
+      backdrop-filter: blur(8px);
+      user-select: none;
+    }
+
+    #tuner.hidden {
+      display: none;
+    }
+
+    .tuner-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2px 8px;
+      margin-bottom: 7px;
+      align-items: center;
+    }
+
+    .tuner-row label {
+      color: #9aa0ad;
+      letter-spacing: 0.04em;
+    }
+
+    .tuner-row span {
+      color: #f0b265;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tuner-row input[type="range"] {
+      grid-column: 1 / -1;
+      width: 100%;
+      height: 14px;
+      accent-color: #e69d45;
+      cursor: pointer;
+    }
+
+    .tuner-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .tuner-actions button {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      color: #d6dae2;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font: 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.06em;
+      padding: 6px 4px;
+      cursor: pointer;
+    }
+
+    .tuner-actions button:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
   </style>
 </head>
 <body>
+  <button id="tuner-toggle" type="button">SYNTH</button>
+  <aside id="tuner" aria-label="Audio synthesis parameters"></aside>
+
   <canvas id="canvas" layoutsubtree="true" aria-label="Experiments">
     <div id="html-source">
       <span class="glyph">E</span>
@@ -1092,12 +1182,14 @@
           const minR = obj.r + COLLIDE_MARGIN;
           if (dist < minR) {
             const nx = dx / dist, ny = dy / dist, nz = dz / dist;
+            const impact = Math.hypot(p.x - p.ox, p.y - p.oy, p.z - p.oz);
             p.x = obj.x + nx * minR;
             p.y = obj.y + ny * minR;
             p.z = obj.z + nz * minR;
             p.ox = p.x - (p.x - p.ox) * 0.65;
             p.oy = p.y - (p.y - p.oy) * 0.65;
             p.oz = p.z - (p.z - p.oz) * 0.65;
+            return impact;
           }
         } else if (obj.type === "box") {
           const cosR = Math.cos(-obj.rotY);
@@ -1113,6 +1205,7 @@
           const hz = obj.hz + COLLIDE_MARGIN;
 
           if (Math.abs(lx) < hx && Math.abs(ry) < hy && Math.abs(lz) < hz) {
+            const impact = Math.hypot(p.x - p.ox, p.y - p.oy, p.z - p.oz);
             const px = hx - Math.abs(lx);
             const py = hy - Math.abs(ry);
             const pz = hz - Math.abs(lz);
@@ -1135,16 +1228,18 @@
             p.ox = p.x - (p.x - p.ox) * 0.62;
             p.oy = p.y - (p.y - p.oy) * 0.62;
             p.oz = p.z - (p.z - p.oz) * 0.62;
+            return impact;
           }
         } else if (obj.type === "cone") {
           const relY = p.y - obj.y;
-          if (relY < -COLLIDE_MARGIN || relY > obj.h + COLLIDE_MARGIN) return;
+          if (relY < -COLLIDE_MARGIN || relY > obj.h + COLLIDE_MARGIN) return 0;
           const dx = p.x - obj.x;
           const dz = p.z - obj.z;
           const radial = Math.hypot(dx, dz) || 0.0001;
           const frac = Math.max(0, Math.min(1, relY / obj.h));
           const allowedR = obj.r * (1 - frac) + COLLIDE_MARGIN;
           if (radial < allowedR) {
+            const impact = Math.hypot(p.x - p.ox, p.y - p.oy, p.z - p.oz);
             const nx = dx / radial;
             const nz = dz / radial;
             const push = allowedR - radial;
@@ -1157,8 +1252,10 @@
             p.ox = p.x - (p.x - p.ox) * 0.64;
             p.oy = p.y - (p.y - p.oy) * 0.64;
             p.oz = p.z - (p.z - p.oz) * 0.64;
+            return impact;
           }
         }
+        return 0;
       }
 
       class ClothLetter {
@@ -1172,6 +1269,19 @@
           this.collapsing = false;
           this.collapseAge = 0;
           this.unpinnedCols = 0;
+          // Physical acoustic telemetry (calibrated to 1.0 m letter height)
+          this.heightW = 1.0;
+          this.widthW = 0.7;
+          this.widthM = 0.7;
+          this.centerX = 0;
+          this.prevCurvature = 0;
+          this.prevShear = 0;
+          this.meanZ = 0;
+          this.flapSpeedMps = 0;
+          this.fallSpeedMps = 0;
+          this.bendRate = 0;
+          this.shearRate = 0;
+          this.impactEnergy = 0;
         }
 
         layout(centerX, topY, widthW, heightW) {
@@ -1180,6 +1290,19 @@
           this.collapsing = false;
           this.collapseAge = 0;
           this.unpinnedCols = 0;
+          this.centerX = centerX;
+          this.widthW = widthW;
+          this.heightW = heightW;
+          // Physical scale: letter height = 1.0 meter
+          this.widthM = Math.max(0.28, (widthW / Math.max(0.001, heightW)) * 1.0);
+          this.prevCurvature = 0;
+          this.prevShear = 0;
+          this.meanZ = 0;
+          this.flapSpeedMps = 0;
+          this.fallSpeedMps = 0;
+          this.bendRate = 0;
+          this.shearRate = 0;
+          this.impactEnergy = 0;
 
           const startX = centerX - widthW * 0.5;
           for (let r = 0; r < ROWS; r++) {
@@ -1297,12 +1420,13 @@
               }
             }
 
+            let stepImpact = 0;
             for (let i = 0; i < this.particles.length; i++) {
               const p = this.particles[i];
               if (p.pinned) continue;
 
               for (let j = 0; j < colliders.length; j++) {
-                resolveCollider(p, colliders[j]);
+                stepImpact += resolveCollider(p, colliders[j]);
               }
               if (giantBall.active) {
                 const dx = p.x - giantBall.x;
@@ -1311,6 +1435,7 @@
                 const dist = Math.hypot(dx, dy, dz) || 0.0001;
                 const minR = giantBall.r + COLLIDE_MARGIN * 1.4;
                 if (dist < minR) {
+                  stepImpact += Math.hypot(p.x - p.ox, p.y - p.oy, p.z - p.oz);
                   const nx = dx / dist, ny = dy / dist, nz = dz / dist;
                   p.x = giantBall.x + nx * minR;
                   p.y = giantBall.y + ny * minR;
@@ -1321,12 +1446,58 @@
 
               const floorLimit = FLOOR_Y + 0.016;
               if (p.y < floorLimit) {
+                stepImpact += Math.abs(p.y - p.oy) * 0.85;
                 p.y = floorLimit;
                 p.ox = p.x - (p.x - p.ox) * 0.58;
                 p.oz = p.z - (p.z - p.oz) * 0.58;
               }
               if (p.z < -1.15) p.z = -1.15;
               if (p.z > 4.5) p.z = 4.5;
+            }
+            if (iter === ITERATIONS - 1) {
+              // Sample physical kinematics in meters & m/s (H = 1.0 m) for modal wave synthesis
+              const mPerW = 1.0 / Math.max(0.001, this.heightW);
+              const invDt = 1.0 / Math.max(0.001, dt);
+              let sumVz2 = 0, sumVyDown = 0, sumZ = 0, sumCurv = 0, sumShear = 0, count = 0;
+              for (let r = 1; r < ROWS - 1; r++) {
+                for (let c = 1; c < COLS - 1; c++) {
+                  const i = r * COLS + c;
+                  const p = this.particles[i];
+                  const vz = (p.z - p.oz) * mPerW * invDt;
+                  const vy = (p.y - p.oy) * mPerW * invDt;
+                  sumVz2 += vz * vz;
+                  sumZ += p.z * mPerW;
+                  if (vy < 0) sumVyDown += -vy;
+                  const pU = this.particles[i - COLS];
+                  const pD = this.particles[i + COLS];
+                  const pL = this.particles[i - 1];
+                  const pR = this.particles[i + 1];
+                  // Bending Laplacian along Z (flexural curvature)
+                  const lapZ = Math.abs(p.z * 4 - (pU.z + pD.z + pL.z + pR.z)) * mPerW;
+                  // Diagonal twist/shear strain (rigid plastic shear)
+                  const pUL = this.particles[i - COLS - 1];
+                  const pDR = this.particles[i + COLS + 1];
+                  const pUR = this.particles[i - COLS + 1];
+                  const pDL = this.particles[i + COLS - 1];
+                  const shear = Math.abs((pDR.z - pUL.z) - (pDL.z - pUR.z)) * mPerW;
+                  sumCurv += lapZ;
+                  sumShear += shear;
+                  count++;
+                }
+              }
+              const meanCurv = sumCurv / Math.max(1, count);
+              const meanShear = sumShear / Math.max(1, count);
+              const newFlapSpeed = Math.sqrt(sumVz2 / Math.max(1, count));
+              this.meanZ = sumZ / Math.max(1, count);
+              // Positive acceleration & positive strain rates ONLY (active force excitation, silent on passive return swing)
+              this.accelMps2 = Math.max(0, (newFlapSpeed - this.flapSpeedMps) * invDt);
+              this.flapSpeedMps = newFlapSpeed;
+              this.fallSpeedMps = sumVyDown / Math.max(1, count);
+              this.bendRate = Math.max(0, (meanCurv - this.prevCurvature) * invDt);
+              this.shearRate = Math.max(0, (meanShear - this.prevShear) * invDt);
+              this.prevCurvature = meanCurv;
+              this.prevShear = meanShear;
+              this.impactEnergy = Math.max(this.impactEnergy, stepImpact * mPerW * invDt * 0.08);
             }
           }
         }
@@ -1370,6 +1541,386 @@
       }
 
       const letters = glyphData.map((g, i) => new ClothLetter(i, g));
+
+      // =========================================================================
+      // Pure-Wave Physical Plastic Wobble Audio Engine (H = 1.0 m Letter Scale)
+      // Modeled on real rigid-plastic sheet wobble acoustics:
+      // bending increases stiffness so resonant pitch sweeps UPWARD (180 -> 650 Hz)
+      // and oscillates back & forth ("bwooo-waaaow-wub") with a subtle ~30 Hz air sub.
+      // Zero white-noise FX, zero kick-drum downward thumps.
+      // =========================================================================
+      // Tunable physical synthesis parameters (also exposed on window.audioParams)
+      const audioParams = {
+        baseFreq: 112,       // 1m sheet base resonance scale (Hz)
+        bendRatio: 4,        // upward pitch multiplier when bent
+        harmonicRatio: 1.76, // 2nd partial ratio
+        harmonicMix: 0.6,    // 2nd partial amplitude mix
+        filterQ: 6.6,        // resonant lowpass Q on pitch bend
+        filterTrack: 2.3,    // filter cutoff multiplier vs live pitch
+        lfoRate: 14,         // wobble LFO rate (Hz)
+        lfoDepth: 0.11,      // wobble LFO pitch modulation depth
+        ringdownMs: 290,     // transient burst duration (ms)
+        releaseMs: 59,       // continuous voice release time constant (ms)
+        motionGate: 0.25,    // resting velocity silence gate
+        subMix: 0.156,       // 25-48 Hz air-displacement sub level
+        reverbWet: 0.27,     // studio early-reflection wet mix
+        masterGain: 0.68,    // overall output level
+      };
+      window.audioParams = audioParams;
+
+      class PlasticAudioEngine {
+        constructor(letterCount) {
+          this.letterCount = letterCount;
+          this.ctx = null;
+          this.master = null;
+          this.wetGain = null;
+          this.reverbSend = null;
+          this.voices = [];
+          this.wobbleCooldowns = new Float32Array(letterCount);
+          this.ready = false;
+        }
+
+        ensureStarted() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+            this._buildGraph();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
+        applyLiveParams() {
+          if (!this.ready) return;
+          const now = this.ctx.currentTime;
+          this.master.gain.setTargetAtTime(audioParams.masterGain, now, 0.02);
+          this.wetGain.gain.setTargetAtTime(audioParams.reverbWet, now, 0.02);
+          for (const v of this.voices) {
+            v.formant.Q.setTargetAtTime(audioParams.filterQ, now, 0.02);
+          }
+        }
+
+        _buildGraph() {
+          const ctx = this.ctx;
+          const sr = ctx.sampleRate;
+
+          const comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -14;
+          comp.knee.value = 18;
+          comp.ratio.value = 4.5;
+          comp.attack.value = 0.004;
+          comp.release.value = 0.16;
+
+          this.master = ctx.createGain();
+          this.master.gain.value = audioParams.masterGain;
+          this.master.connect(comp);
+          comp.connect(ctx.destination);
+
+          // Very short, dry studio room early reflections (prevents long ringdown)
+          const irLen = Math.floor(sr * 0.32);
+          const irBuf = ctx.createBuffer(2, irLen, sr);
+          const taps = [
+            { t: 0.012, g: 0.24, ch: 0 }, { t: 0.017, g: 0.22, ch: 1 },
+            { t: 0.034, g: 0.14, ch: 0 }, { t: 0.041, g: 0.13, ch: 1 },
+            { t: 0.068, g: 0.07, ch: 0 }, { t: 0.079, g: 0.06, ch: 1 },
+            { t: 0.115, g: 0.03, ch: 0 }, { t: 0.132, g: 0.025, ch: 1 },
+          ];
+          for (const tap of taps) {
+            const idx = Math.floor(tap.t * sr);
+            const data = irBuf.getChannelData(tap.ch);
+            for (let k = 0; k < 20 && idx + k < irLen; k++) {
+              data[idx + k] += tap.g * Math.exp(-k * 0.30) * Math.cos(k * 0.38);
+            }
+          }
+          const convolver = ctx.createConvolver();
+          convolver.buffer = irBuf;
+          this.wetGain = ctx.createGain();
+          this.wetGain.gain.value = audioParams.reverbWet;
+          convolver.connect(this.wetGain);
+          this.wetGain.connect(this.master);
+          this.reverbSend = convolver;
+
+          // Per-letter continuous hollow-plastic wobble voice
+          this.voices = [];
+          for (let i = 0; i < this.letterCount; i++) {
+            const pan = this.letterCount > 1 ? (i / (this.letterCount - 1)) * 1.6 - 0.8 : 0;
+            const panner = ctx.createStereoPanner();
+            panner.pan.value = pan;
+            panner.connect(this.master);
+            panner.connect(this.reverbSend);
+
+            const formant = ctx.createBiquadFilter();
+            formant.type = "lowpass";
+            formant.frequency.value = 210;
+            formant.Q.value = audioParams.filterQ;
+            formant.connect(panner);
+
+            // Primary bending-sheet tone (~135 -> 480 Hz)
+            const osc1 = ctx.createOscillator();
+            osc1.type = "sine";
+            osc1.frequency.value = 160;
+            const gain1 = ctx.createGain();
+            gain1.gain.value = 0.0;
+            osc1.connect(gain1);
+            gain1.connect(formant);
+
+            // Exact 2:1 octave harmonic (matches 190/380 Hz & 300/600 Hz in plastic-wobble-05.wav)
+            const osc2 = ctx.createOscillator();
+            osc2.type = "sine";
+            osc2.frequency.value = 320;
+            const gain2 = ctx.createGain();
+            gain2.gain.value = 0.0;
+            osc2.connect(gain2);
+            gain2.connect(formant);
+
+            // Strong 25–55 Hz air-displacement sub-wave (gives physical 1m sheet weight)
+            const oscSub = ctx.createOscillator();
+            oscSub.type = "sine";
+            oscSub.frequency.value = 32;
+            const gainSub = ctx.createGain();
+            gainSub.gain.value = 0.0;
+            oscSub.connect(gainSub);
+            gainSub.connect(panner);
+
+            osc1.start();
+            osc2.start();
+            oscSub.start();
+
+            this.voices.push({ panner, formant, osc1, gain1, osc2, gain2, oscSub, gainSub });
+          }
+
+          this.ready = true;
+        }
+
+        // 1.0 m plastic sheet resonant frequencies driven by live audioParams
+        _sheetFreqs(widthM) {
+          const Lx = Math.max(0.28, widthM);
+          const fBase = Math.min(340, Math.max(55, audioParams.baseFreq / Math.sqrt(Lx)));
+          const fPeak = fBase * audioParams.bendRatio;
+          const fSub = Math.min(48, Math.max(22, (audioParams.baseFreq * 0.18) / Math.sqrt(Lx)));
+          return { fBase, fPeak, fSub };
+        }
+
+        // Symmetric arch plastic-wobble burst driven by audioParams
+        triggerSnap(letter, strength, isImpact = false) {
+          if (!this.ready || this.ctx.state !== "running") return;
+          const ctx = this.ctx;
+          const now = ctx.currentTime;
+          const s = Math.min(1.0, Math.max(0.06, strength));
+          const { fBase, fPeak, fSub } = this._sheetFreqs(letter.widthM);
+          const voice = this.voices[letter.index];
+          if (!voice) return;
+
+          const baseDur = audioParams.ringdownMs * 0.001;
+          const dur = Math.max(0.035, baseDur * (0.85 + s * 0.45));
+          const jitter = 0.92 + Math.random() * 0.16;
+          const fStart = fBase * jitter;
+          const fHigh = Math.min(900, fPeak * jitter * (0.90 + s * 0.22));
+
+          const panner = ctx.createStereoPanner();
+          panner.pan.value = voice.panner.pan.value;
+          panner.connect(this.master);
+          panner.connect(this.reverbSend);
+
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.Q.value = audioParams.filterQ;
+          lp.frequency.setValueAtTime(fStart * audioParams.filterTrack, now);
+          lp.frequency.exponentialRampToValueAtTime(fHigh * audioParams.filterTrack, now + dur * 0.32);
+          lp.frequency.exponentialRampToValueAtTime(fStart * audioParams.filterTrack, now + dur);
+
+          const lfo = ctx.createOscillator();
+          lfo.type = "sine";
+          lfo.frequency.value = Math.max(0.5, audioParams.lfoRate * (0.85 + Math.random() * 0.3));
+          const lfoGain = ctx.createGain();
+          lfoGain.gain.setValueAtTime(Math.max(0.01, fHigh * audioParams.lfoDepth * s), now);
+          lfoGain.gain.exponentialRampToValueAtTime(0.5, now + dur);
+          lfo.connect(lfoGain);
+
+          const osc1 = ctx.createOscillator();
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(fStart, now);
+          osc1.frequency.exponentialRampToValueAtTime(fHigh, now + dur * 0.32);
+          osc1.frequency.exponentialRampToValueAtTime(fStart * 1.04, now + dur);
+          lfoGain.connect(osc1.frequency);
+
+          const osc2 = ctx.createOscillator();
+          osc2.type = "sine";
+          osc2.frequency.setValueAtTime(fStart * audioParams.harmonicRatio, now);
+          osc2.frequency.exponentialRampToValueAtTime(fHigh * audioParams.harmonicRatio, now + dur * 0.32);
+          osc2.frequency.exponentialRampToValueAtTime(fStart * 1.04 * audioParams.harmonicRatio, now + dur);
+
+          const g1 = ctx.createGain();
+          const g2 = ctx.createGain();
+          g1.gain.value = 1.0;
+          g2.gain.value = audioParams.harmonicMix;
+
+          const env = ctx.createGain();
+          const peakGain = s * (isImpact ? 0.13 : 0.10);
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(peakGain, now + Math.min(0.016, dur * 0.18));
+          env.gain.exponentialRampToValueAtTime(peakGain * 0.28, now + dur * 0.48);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          osc1.connect(g1); g1.connect(lp);
+          osc2.connect(g2); g2.connect(lp);
+          lp.connect(env);
+          env.connect(panner);
+
+          const sub = ctx.createOscillator();
+          sub.type = "sine";
+          sub.frequency.setValueAtTime(fSub, now);
+          sub.frequency.linearRampToValueAtTime(fSub * 1.45, now + dur * 0.32);
+          sub.frequency.linearRampToValueAtTime(fSub * 0.92, now + dur);
+          const subEnv = ctx.createGain();
+          subEnv.gain.setValueAtTime(0.0001, now);
+          subEnv.gain.linearRampToValueAtTime(Math.max(0.0001, s * audioParams.subMix * 2.4), now + 0.02);
+          subEnv.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          sub.connect(subEnv);
+          subEnv.connect(panner);
+
+          lfo.start(now);
+          osc1.start(now);
+          osc2.start(now);
+          sub.start(now);
+          const stopAt = now + dur + 0.02;
+          lfo.stop(stopAt);
+          osc1.stop(stopAt);
+          osc2.stop(stopAt);
+          sub.stop(stopAt);
+        }
+
+        update(letterList, dt) {
+          if (!this.ready || this.ctx.state !== "running") return;
+          const now = this.ctx.currentTime;
+
+          for (let i = 0; i < letterList.length; i++) {
+            const l = letterList[i];
+            const v = this.voices[i];
+            if (!v) continue;
+
+            this.wobbleCooldowns[i] = Math.max(0, this.wobbleCooldowns[i] - dt);
+
+            const { fBase, fPeak, fSub } = this._sheetFreqs(l.widthM);
+
+            // Only active applied force (positive acceleration / positive bend & shear increase)
+            // excites the sheet—passive return swings under gravity stay silent (no reverse wobble).
+            const flex = Math.min(1.0, Math.abs(l.meanZ) * 4.2 + l.prevCurvature * 1.8);
+            const accelNorm = Math.min(1.4, (l.accelMps2 || 0) * 0.14);
+            const rateNorm = Math.min(1.4, (l.bendRate + l.shearRate) * 0.42);
+
+            const fLive = fBase + (fPeak - fBase) * Math.min(1.0, flex * 0.72 + accelNorm * 0.25);
+            v.osc1.frequency.setTargetAtTime(fLive, now, 0.038);
+            v.osc2.frequency.setTargetAtTime(fLive * audioParams.harmonicRatio, now, 0.038);
+            v.formant.frequency.setTargetAtTime(fLive * audioParams.filterTrack, now, 0.038);
+            v.oscSub.frequency.setTargetAtTime(fSub * (1.0 + flex * 0.45), now, 0.04);
+
+            const rawForce = accelNorm * 0.75 + rateNorm * 0.85;
+            const gate = audioParams.motionGate;
+            const motion = rawForce > gate ? Math.min(1.2, (rawForce - gate) * 1.15) : 0.0;
+            const tc = motion < 0.01 ? Math.max(0.004, audioParams.releaseMs * 0.001) : 0.024;
+            v.gain1.gain.setTargetAtTime(motion * 0.028, now, tc);
+            v.gain2.gain.setTargetAtTime(motion * 0.028 * audioParams.harmonicMix, now, tc);
+            v.gainSub.gain.setTargetAtTime(motion * audioParams.subMix, now, tc);
+
+            // Fire resonant wobble ONLY on direct force impulses: impacts or sudden positive bend/shear
+            if (this.wobbleCooldowns[i] <= 0) {
+              if (l.impactEnergy > 0.16) {
+                const str = Math.min(1.0, l.impactEnergy * 0.55);
+                this.triggerSnap(l, str, true);
+                this.wobbleCooldowns[i] = 0.09 + Math.random() * 0.07;
+              } else if (l.shearRate > 0.52 || l.bendRate > 0.58) {
+                const str = Math.min(0.95, Math.max(l.shearRate - 0.45, l.bendRate - 0.52) * 0.32);
+                this.triggerSnap(l, str, false);
+                this.wobbleCooldowns[i] = 0.12 + Math.random() * 0.09;
+              }
+            }
+
+            l.impactEnergy *= 0.25;
+          }
+        }
+      }
+
+      const plasticAudio = new PlasticAudioEngine(letters.length);
+      // Attempt immediate start for the initial breezing animation, and unlock on any early gesture
+      plasticAudio.ensureStarted();
+      const unlockAudio = () => plasticAudio.ensureStarted();
+      window.addEventListener("pointermove", unlockAudio, { once: true, passive: true });
+      window.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
+
+      // Build minimalist live Synth Parameter Tuner UI
+      (() => {
+        const panel = document.getElementById("tuner");
+        const toggle = document.getElementById("tuner-toggle");
+        const defs = [
+          { key: "baseFreq",      label: "Base Freq (Hz)", min: 60,   max: 280,  step: 1 },
+          { key: "bendRatio",     label: "Bend Ratio",     min: 1.2,  max: 4.0,  step: 0.05 },
+          { key: "harmonicRatio", label: "Harmonic Ratio", min: 1.2,  max: 3.0,  step: 0.02 },
+          { key: "harmonicMix",   label: "Harmonic Mix",   min: 0.0,  max: 0.8,  step: 0.02 },
+          { key: "filterQ",       label: "Filter Q",       min: 0.5,  max: 12.0, step: 0.1 },
+          { key: "filterTrack",   label: "Filter Track",   min: 0.8,  max: 2.5,  step: 0.02 },
+          { key: "lfoRate",       label: "Wobble LFO Hz",  min: 1.0,  max: 18.0, step: 0.2 },
+          { key: "lfoDepth",      label: "Wobble Depth",   min: 0.0,  max: 0.25, step: 0.005 },
+          { key: "ringdownMs",    label: "Ringdown (ms)",  min: 40,   max: 380,  step: 5 },
+          { key: "releaseMs",     label: "Release (ms)",   min: 5,    max: 120,  step: 1 },
+          { key: "motionGate",    label: "Motion Gate",    min: 0.0,  max: 0.25, step: 0.005 },
+          { key: "subMix",        label: "Sub Air Mix",    min: 0.0,  max: 0.20, step: 0.004 },
+          { key: "reverbWet",     label: "Reverb Wet",     min: 0.0,  max: 0.50, step: 0.01 },
+          { key: "masterGain",    label: "Master Gain",    min: 0.0,  max: 1.20, step: 0.02 },
+        ];
+
+        for (const d of defs) {
+          const row = document.createElement("div");
+          row.className = "tuner-row";
+          const lbl = document.createElement("label");
+          lbl.textContent = d.label;
+          const val = document.createElement("span");
+          const fmt = (v) => d.step >= 1 ? String(Math.round(v)) : Number(v).toFixed(d.step < 0.01 ? 3 : 2);
+          val.textContent = fmt(audioParams[d.key]);
+          const inp = document.createElement("input");
+          inp.type = "range";
+          inp.min = d.min;
+          inp.max = d.max;
+          inp.step = d.step;
+          inp.value = audioParams[d.key];
+          inp.addEventListener("input", () => {
+            plasticAudio.ensureStarted();
+            audioParams[d.key] = parseFloat(inp.value);
+            val.textContent = fmt(audioParams[d.key]);
+            plasticAudio.applyLiveParams();
+          });
+          row.append(lbl, val, inp);
+          panel.appendChild(row);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "tuner-actions";
+        const btnTest = document.createElement("button");
+        btnTest.type = "button";
+        btnTest.textContent = "TEST";
+        btnTest.addEventListener("click", () => {
+          plasticAudio.ensureStarted();
+          plasticAudio.triggerSnap(letters[Math.floor(letters.length / 2)], 0.85, false);
+        });
+
+        const btnCopy = document.createElement("button");
+        btnCopy.type = "button";
+        btnCopy.textContent = "COPY JSON";
+        btnCopy.addEventListener("click", () => {
+          const json = JSON.stringify(audioParams, null, 2);
+          navigator.clipboard?.writeText(json).catch(() => {});
+          btnCopy.textContent = "COPIED";
+          setTimeout(() => { btnCopy.textContent = "COPY JSON"; }, 900);
+        });
+        actions.append(btnTest, btnCopy);
+        panel.appendChild(actions);
+
+        toggle.addEventListener("click", () => {
+          panel.classList.toggle("hidden");
+        });
+      })();
 
       // =========================================================================
       // Scene State, Camera Framing & Dim Amber Tube Ignition + 10% Dips
@@ -1591,6 +2142,7 @@
         const radius = 0.72;
         for (let l = 0; l < letters.length; l++) {
           const pts = letters[l].particles;
+          let maxHit = 0;
           for (let i = 0; i < pts.length; i++) {
             const p = pts[i];
             if (p.pinned) continue;
@@ -1599,6 +2151,7 @@
             const dist = Math.hypot(dx, dy);
             if (dist < radius) {
               const f = Math.pow(1 - dist / radius, 2);
+              if (f > maxHit) maxHit = f;
               // Push inward along -Z (in Verlet, increasing oz gives -Z velocity) + subtle radial ripple
               p.oz += 0.13 * f;
               if (dist > 0.001) {
@@ -1606,6 +2159,9 @@
                 p.oy -= (dy / dist) * 0.018 * f;
               }
             }
+          }
+          if (maxHit > 0.08) {
+            plasticAudio.triggerSnap(letters[l], Math.min(1.0, maxHit * 0.9), true);
           }
         }
       }
@@ -1701,6 +2257,8 @@
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         if (e.key === "Shift" || e.key === "Control" || e.key === "Alt" || e.key === "Meta") return;
 
+        plasticAudio.ensureStarted();
+
         if (!sequenceActive && nextLetterIndex === 0) {
           sequenceActive = true;
           sequenceTimer = STEP_INTERVAL;
@@ -1709,22 +2267,15 @@
         }
       });
 
-      const isCoarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
       canvas.addEventListener("pointerdown", (e) => {
+        plasticAudio.ensureStarted();
+
         const [wx, wy] = screenToClothPlane(e.clientX, e.clientY);
         pokeClothAt(wx, wy);
 
-        const isMobileTouch = e.pointerType === "touch" || isCoarsePointer;
-
         if (!sequenceActive && nextLetterIndex === 0) {
-          if (isMobileTouch) {
-            touchCount++;
-            if (touchCount >= 3) {
-              sequenceActive = true;
-              sequenceTimer = STEP_INTERVAL;
-            }
-          } else {
-            // Mouse click immediately triggers collapse
+          touchCount++;
+          if (touchCount >= 3) {
             sequenceActive = true;
             sequenceTimer = STEP_INTERVAL;
           }
@@ -1861,6 +2412,7 @@
             letters[i].step(subDt, t);
           }
         }
+        plasticAudio.update(letters, dt);
 
         const env = revealActive ? amberTubeBrightness(revealTime) : 0.0;
         const hum = env > 0.5 ? 0.99 + 0.01 * Math.sin(t * 28.0) : 1.0;

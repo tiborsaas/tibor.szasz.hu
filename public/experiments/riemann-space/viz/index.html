@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var params = new URLSearchParams(location.search);
+      var qScheme = params.get("scheme");
+      var saved = localStorage.getItem("color-scheme");
+      var resolved = (qScheme === "light" || qScheme === "dark") ? qScheme : (saved || "light dark");
+      document.querySelector('meta[name="color-scheme"]').content = resolved;
+    } catch (e) {}
+  </script>
+  <title>riemann-space — Comparative Proof Artworks</title>
+  <link rel="stylesheet" href="./shared/theme.css">
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+  <div class="catalog-shell">
+    <header class="catalog-header">
+      <div class="catalog-title-block">
+        <div class="catalog-kicker">MULTI-CODEBASE ARTWORK SUITE · LEAN 4 RH / GRH</div>
+        <h1 class="catalog-title" id="series-title">riemann-space</h1>
+        <p class="catalog-sub" id="series-subtitle">Comparative Cartographic &amp; Abstract Artworks of Lean 4 Riemann Hypothesis Proofs</p>
+      </div>
+      <div class="catalog-actions">
+        <button type="button" class="tb-btn" id="btn-theme" title="Switch paper/obsidian polarity">
+          <span class="theme-label-dark">Obsidian</span>
+          <span class="theme-label-light">Vellum</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="compare-strip" id="compare-strip" aria-label="Corpus comparison summary">
+      <div class="compare-loading">Loading extracted proof datasets…</div>
+    </section>
+
+    <main>
+      <section class="plate-grid" id="plate-grid" aria-label="Available visualization plates"></section>
+    </main>
+
+    <footer class="catalog-footer">
+      <span>DATASETS: <code>datasets/original/</code> · <code>datasets/grh-compact/</code></span>
+      <span>FORMAT: <code>viz/01-[name]</code> · SIDE-BY-SIDE COMPARISON SUPPORTED</span>
+    </footer>
+  </div>
+
+  <p id="toolbar-status" role="status" class="sr-only"></p>
+
+  <script type="module">
+    import { wireThemeToggle } from "./shared/chrome.js";
+    import { loadCatalog } from "./shared/data.js";
+
+    const EMBLEMS = {
+      "01-topographic-map": `
+        <svg viewBox="0 0 240 120" width="240" height="120" aria-hidden="true">
+          <ellipse cx="115" cy="62" rx="88" ry="44" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <ellipse cx="112" cy="60" rx="68" ry="33" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
+          <ellipse cx="105" cy="58" rx="46" ry="22" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.8"/>
+          <ellipse cx="152" cy="56" rx="22" ry="13" fill="none" stroke="currentColor" stroke-width="0.8"/>
+          <path d="M46,66 C82,40 132,42 186,58" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="186" cy="58" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <polygon points="186,51 190,61 182,61" fill="currentColor"/>
+        </svg>`,
+      "02-relief-map-3d": `
+        <svg viewBox="0 0 240 120" width="240" height="120" aria-hidden="true">
+          <path d="M24,84 L82,94 L216,74 L160,64 Z" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>
+          <path d="M36,76 Q74,74 96,46 T148,54 T202,62" fill="none" stroke="currentColor" stroke-width="1.0" opacity="0.6"/>
+          <path d="M32,82 Q70,79 92,38 T144,44 T198,68" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.85"/>
+          <path d="M28,88 Q68,84 88,52 T140,34 T194,74" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M92,38 C118,10 156,12 186,44" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <line x1="186" y1="68" x2="186" y2="34" stroke="currentColor" stroke-width="1.1"/>
+          <polygon points="186,28 190,36 182,36" fill="currentColor"/>
+        </svg>`,
+      "03-neobrutalist-blocks": `
+        <svg viewBox="0 0 240 120" width="240" height="120" aria-hidden="true">
+          <rect x="28" y="24" width="46" height="72" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <rect x="33" y="29" width="46" height="72" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+          <rect x="92" y="18" width="58" height="44" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="2.5"/>
+          <rect x="92" y="70" width="58" height="28" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <rect x="168" y="24" width="42" height="72" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M74,56 L84,56 L84,40 L92,40 M150,40 L159,40 L159,60 L168,60" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        </svg>`,
+      "04-op-art-kinetics": `
+        <svg viewBox="0 0 240 120" width="240" height="120" aria-hidden="true">
+          <defs>
+            <pattern id="op4h" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="3" fill="currentColor"/></pattern>
+            <pattern id="op4v" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="2.5" height="5" fill="currentColor"/></pattern>
+            <pattern id="op4d" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="currentColor"/></pattern>
+          </defs>
+          <rect x="30" y="66" width="70" height="40" fill="url(#op4v)"/>
+          <rect x="104" y="66" width="46" height="40" fill="url(#op4d)"/>
+          <rect x="154" y="66" width="56" height="40" fill="url(#op4h)"/>
+          <rect x="30" y="30" width="44" height="32" fill="url(#op4d)"/>
+          <rect x="78" y="30" width="84" height="32" fill="url(#op4h)"/>
+          <rect x="166" y="30" width="44" height="32" fill="url(#op4v)"/>
+          <rect x="30" y="14" width="180" height="12" fill="url(#op4v)"/>
+        </svg>`,
+      "05-riemann-globe": `
+        <svg viewBox="0 0 240 120" width="240" height="120" aria-hidden="true">
+          <circle cx="120" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <ellipse cx="120" cy="60" rx="22" ry="44" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.65"/>
+          <ellipse cx="120" cy="60" rx="44" ry="15" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.65"/>
+          <path d="M84,42 C106,36 134,36 156,42" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.5"/>
+          <path d="M88,78 C110,84 130,84 152,78" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.5"/>
+          <path d="M86,70 C104,24 136,24 154,68" fill="none" stroke="currentColor" stroke-width="1.35" stroke-dasharray="3 2"/>
+          <line x1="120" y1="16" x2="120" y2="7" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="120" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          <polygon points="120,4 123,9 117,9" fill="currentColor"/>
+        </svg>`
+    };
+
+    wireThemeToggle(document.getElementById("btn-theme"), document.getElementById("toolbar-status"));
+
+    async function loadSeries() {
+      const [reg, { catalog, comparison }] = await Promise.all([
+        fetch("./registry.json").then((r) => r.json()),
+        loadCatalog("../datasets")
+      ]);
+
+      document.getElementById("series-title").textContent = reg.series_title;
+      document.getElementById("series-subtitle").textContent = reg.subtitle;
+
+      const strip = document.getElementById("compare-strip");
+      const dsCards = catalog.datasets
+        .map(
+          (d) => `
+          <div class="ds-card">
+            <div class="ds-head">
+              <span class="ds-id">${d.short_label.toUpperCase()}</span>
+              <span class="ds-ver">${d.lean_version}</span>
+            </div>
+            <div class="ds-title">${d.label}</div>
+            <div class="ds-metrics">
+              <span><strong>${d.totals.modules.toLocaleString()}</strong> files</span>
+              <span><strong>${d.totals.code_loc.toLocaleString()}</strong> code LOC</span>
+              <span><strong>${d.totals.theorem_lemma.toLocaleString()}</strong> thms</span>
+              <span><strong>${d.totals.max_topo_depth}</strong> max depth</span>
+              <span><strong>${d.component_counts.macro_components}</strong> macro</span>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      let deltaHtml = "";
+      if (comparison?.pairwise) {
+        const sc = comparison.pairwise.scale_comparison;
+        const ont = comparison.pairwise.ontology_comparison;
+        const a = comparison.pairwise.baseline_id;
+        const b = comparison.pairwise.target_id;
+        deltaHtml = `
+          <div class="ds-card ds-delta">
+            <div class="ds-head">
+              <span class="ds-id">SIMPLIFICATION DELTA</span>
+              <span class="ds-ver">${a} → ${b}</span>
+            </div>
+            <div class="ds-title">${sc.code_loc.factor_a_over_b}× Code Compression · ${sc.modules.factor_a_over_b}× Fewer Files</div>
+            <div class="ds-metrics">
+              <span><strong>${sc.internal_imports.factor_a_over_b}×</strong> fewer imports</span>
+              <span><strong>${sc.max_topo_depth.factor_a_over_b}×</strong> shallower</span>
+              <span>Term mode <strong>${(ont[a].term_mode_ratio * 100).toFixed(0)}% → ${(ont[b].term_mode_ratio * 100).toFixed(0)}%</strong></span>
+              <span>Instances <strong>${(ont[a].instance_ratio * 100).toFixed(1)}% → ${(ont[b].instance_ratio * 100).toFixed(1)}%</strong></span>
+            </div>
+          </div>`;
+      }
+      strip.innerHTML = dsCards + deltaHtml;
+
+      const grid = document.getElementById("plate-grid");
+      grid.innerHTML = reg.plates
+        .map((p) => {
+          const isPlate03 = p.slug === "03-neobrutalist-blocks";
+          const qOrig = isPlate03 ? "?dataset=first" : "?dataset=original";
+          const qComp = isPlate03 ? "?dataset=new" : "?dataset=grh-compact";
+          const qBoth = isPlate03 ? "?dataset=both" : "?dataset=compare";
+          return `
+          <article class="plate-card">
+            <div class="plate-head">
+              <span class="plate-num">PLATE ${p.number}</span>
+              <code class="plate-slug">viz/${p.slug}</code>
+            </div>
+            <div class="plate-emblem">${EMBLEMS[p.slug] || ""}</div>
+            <h2 class="plate-title">${p.title}</h2>
+            <div class="plate-medium">${p.medium}</div>
+            <p class="plate-summary">${p.summary}</p>
+            <div class="plate-tags">${p.tags.map((t) => `<span class="plate-tag">${t}</span>`).join("")}</div>
+            <div class="plate-actions">
+              <a class="plate-launch" href="${p.path}${qBoth}">Compare Both →</a>
+              <div class="plate-sublinks">
+                <a class="plate-sublink" href="${p.path}${qOrig}">Original</a>
+                <a class="plate-sublink" href="${p.path}${qComp}">GRH-Compact</a>
+              </div>
+            </div>
+          </article>`;
+        })
+        .join("");
+    }
+
+    loadSeries();
+  </script>
+</body>
+</html>

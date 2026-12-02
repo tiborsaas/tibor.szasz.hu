@@ -1,0 +1,240 @@
+/* Plate 04 — Optical Proof. Toolbar on top, canvas in the middle, step markers and captions below. */
+
+html,
+body.op-body {
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body.op-body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+body[data-chrome-hidden] .op-bar {
+  display: none;
+}
+
+/* ---- stage ------------------------------------------------------------- */
+
+.op-stage {
+  position: relative;
+  min-height: 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100vw auto 80vh;
+}
+
+.op-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.op-stage[data-error]::after {
+  content: attr(data-error);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* ---- bars -------------------------------------------------------------- */
+
+.op-bar {
+  padding-inline: 24px;
+}
+
+.op-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+}
+
+.op-bottom {
+  padding-block: 0 14px;
+}
+
+.op-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.op-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.op-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  border-inline-start: 1px solid var(--border-subtle);
+}
+
+/* ---- icon buttons ------------------------------------------------------ */
+
+.op-icon-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 34px;
+  min-block-size: 34px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.op-icon-btn svg {
+  display: block;
+  pointer-events: none;
+}
+
+.op-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (pointer: coarse) {
+  .op-icon-btn {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+@media (hover: hover) {
+  .op-icon-btn:not(:disabled):hover {
+    border-color: var(--ink);
+    background: var(--ink-faint);
+  }
+}
+
+.op-icon-btn:focus-visible,
+.op-marker:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.op-icon-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+#btn-motion .icon-play,
+#btn-motion[aria-pressed="false"] .icon-pause {
+  display: none;
+}
+
+#btn-motion[aria-pressed="false"] .icon-play {
+  display: block;
+}
+
+/* ---- step markers ------------------------------------------------------ */
+
+.op-markers {
+  display: flex;
+  gap: 2px;
+}
+
+.op-marker {
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.op-marker::before {
+  content: "";
+  display: block;
+  height: 3px;
+  margin-top: 7px;
+  background: var(--border-subtle);
+}
+
+.op-marker.is-board {
+  flex-grow: 3;
+}
+
+.op-marker[aria-current="step"]::before {
+  height: 5px;
+  margin-top: 6px;
+  background: var(--ink);
+}
+
+/* ---- captions (kept apart from the artwork) ---------------------------- */
+
+.op-caption {
+  display: grid;
+  gap: 2px;
+  margin: 6px 0 0;
+  min-width: 0;
+}
+
+.op-caption-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.op-caption-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 2.4vw, 28px);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.op-caption-links {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (forced-colors: active) {
+  .op-icon-btn,
+  .op-sep {
+    border-color: ButtonText;
+    color: ButtonText;
+  }
+
+  .op-icon-btn[aria-pressed="true"],
+  .op-marker[aria-current="step"]::before {
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (max-width: 560px) {
+  .op-bar {
+    padding-inline: 16px;
+  }
+}

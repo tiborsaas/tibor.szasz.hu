@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One True Line</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-mode="plain" data-dataset="new">
+  <header class="poster-bar">
+    <div class="bar-left">
+      <a href="../" class="nb-btn nb-home" aria-label="home"><h2>HOME</h2></a>
+      <h1 class="poster-title">ONE TRUE LINE</h1>
+    </div>
+
+    <div role="toolbar" focusgroup="toolbar wrap" aria-label="plain way" id="nb-toolbar" class="nb-toolbar">
+      <div role="group" aria-label="set" class="nb-group">
+        <button type="button" class="nb-btn" data-ds="first" aria-pressed="false"><h2>FIRST</h2></button>
+        <button type="button" class="nb-btn" data-ds="new" aria-pressed="true"><h2>NEW</h2></button>
+        <button type="button" class="nb-btn" data-ds="both" aria-pressed="false"><h2>BOTH</h2></button>
+      </div>
+      <div class="nb-sep" role="separator" aria-orientation="vertical"></div>
+      <div role="group" aria-label="way" class="nb-group">
+        <button type="button" class="nb-btn" data-mode="plain" aria-pressed="true"><h2>PLAIN</h2></button>
+        <button type="button" class="nb-btn" data-mode="way" aria-pressed="false"><h2>WAY</h2></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="exhibition" id="exhibition" role="region" aria-roledescription="carousel" aria-label="One True Line exhibition">
+    <div class="step-controls">
+      <button type="button" class="nb-btn step-btn step-prev" id="btn-prev" data-direction="previous" aria-label="Previous artwork"><h2>BACK</h2></button>
+      <button type="button" class="nb-btn step-btn step-next" id="btn-next" data-direction="next" aria-label="Next artwork"><h2>NEXT</h2></button>
+    </div>
+
+    <div class="exhibition-track" id="exhibition-track" tabindex="0" role="group" aria-label="Artwork steps"></div>
+
+    <p id="step-status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <nav class="step-markers" id="step-markers" aria-label="Choose a step"></nav>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

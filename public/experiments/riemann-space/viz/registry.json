@@ -1,0 +1,81 @@
+{
+  "series_title": "riemann-space",
+  "subtitle": "Comparative Cartographic & Abstract Artworks of Lean 4 Riemann Hypothesis Proofs",
+  "plates": [
+    {
+      "number": "01",
+      "slug": "01-topographic-map",
+      "path": "./01-topographic-map/",
+      "title": "Topographic Watershed Map",
+      "medium": "2D Bird's-Eye Cartography · Marching Squares Contours",
+      "summary": "Aerial topographic survey of macro continents, meso provinces, reasoning-signature engravings, and dependency rivers, with synchronized side-by-side comparison.",
+      "tags": [
+        "2D",
+        "Contours",
+        "Watershed",
+        "Summit",
+        "Compare"
+      ]
+    },
+    {
+      "number": "02",
+      "slug": "02-relief-map-3d",
+      "path": "./02-relief-map-3d/",
+      "title": "Sculpted 3D Relief Map",
+      "medium": "3D Perspective Terrain · Ridges, Hillshaded Mesh & Contour Strata",
+      "summary": "Interactive 3D topographic relief block where proof depth rises as physical altitude, bridged by elevated dependency arches and lockstep dual-corpus orbit.",
+      "tags": [
+        "3D",
+        "Ridges",
+        "Hillshade",
+        "Strata",
+        "Compare"
+      ]
+    },
+    {
+      "number": "03",
+      "slug": "03-neobrutalist-blocks",
+      "path": "./03-neobrutalist-blocks/",
+      "title": "One True Line (Neobrutalist Blocks)",
+      "medium": "Neobrutalist Abstract Art · Step-by-Step Fullscreen Artworks & Stepped Circuits",
+      "summary": "Step-by-step fullscreen Neobrutalist artworks of each proof block, culminating in the full four-column poster view with stepped circuit pipes and top-1000-word headings.",
+      "tags": [
+        "Abstract",
+        "Neobrutalism",
+        "Blocks",
+        "Simple Words",
+        "Compare"
+      ]
+    },
+    {
+      "number": "04",
+      "slug": "04-op-art-kinetics",
+      "path": "./04-op-art-kinetics/",
+      "title": "Optical Proof",
+      "medium": "Op Art · Step-by-Step Fullscreen Blocks, Import Bands & Strip-Treemap Board",
+      "summary": "Step through each macro block as a fullscreen WebGL2 grating at its board aspect ratio, framed by bands of the blocks it imports from (below) and that import it (above), ending on the full strip-treemap board. Cell edge bars show cross-block imports and consumers.",
+      "tags": [
+        "Op Art",
+        "Treemap",
+        "Steps",
+        "Imports",
+        "Kinetic"
+      ]
+    },
+    {
+      "number": "05",
+      "slug": "05-riemann-globe",
+      "path": "./05-riemann-globe/",
+      "title": "Riemann Proof Globe",
+      "medium": "Hybrid WebGL2 + 2D Sphere · Sculpted Relief, Engraved & Armillary Modes",
+      "summary": "Polar-stratified Riemann sphere and West-to-East globe projection with sculpted radial terrain, reasoning-engraved continents, interior armillary dependency chords, semantic zoom, and lockstep twin-globe comparison.",
+      "tags": [
+        "3D",
+        "Sphere",
+        "WebGL2",
+        "Armillary",
+        "Compare"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var params = new URLSearchParams(location.search);
+      var qScheme = params.get("scheme");
+      var saved = localStorage.getItem("color-scheme");
+      var resolved = (qScheme === "light" || qScheme === "dark") ? qScheme : (saved || "light dark");
+      document.querySelector('meta[name="color-scheme"]').content = resolved;
+    } catch (e) {}
+  </script>
+  <title>Plate 05 · Riemann Proof Globe — riemann-space</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="plate-viewport">
+  <main class="map-stage" id="map-stage">
+    <div class="map-pane" id="pane-left">
+      <div class="pane-badge" id="badge-left">ORIGINAL · 175,187 FILES · EL 202</div>
+      <canvas id="globe-gl-left" class="globe-gl-canvas" aria-hidden="true"></canvas>
+      <canvas id="globe-2d-left" class="globe-2d-canvas map-canvas" aria-label="Interactive spherical projection of the Riemann Hypothesis Lean proof">
+        Spherical projection of Lean 4 Riemann Hypothesis proof metadata.
+      </canvas>
+    </div>
+    <div class="map-pane" id="pane-right" hidden>
+      <div class="pane-badge" id="badge-right">COMPACT · 794 FILES · EL 54</div>
+      <canvas id="globe-gl-right" class="globe-gl-canvas" aria-hidden="true"></canvas>
+      <canvas id="globe-2d-right" class="globe-2d-canvas map-canvas" aria-label="Comparison spherical projection of the compact Lean proof edition"></canvas>
+    </div>
+  </main>
+
+  <div class="webgl-fallback" id="webgl-fallback" hidden role="alert">
+    WebGL2 is unavailable in this browser; the globe surface requires WebGL2 support.
+  </div>
+
+  <header class="map-header" aria-label="Survey telemetry">
+    <nav class="series-nav" aria-label="Visualization series">
+      <a href="../">← Series Index</a>
+      <span aria-hidden="true">·</span>
+      <a href="../01-topographic-map/">01 2D Map</a>
+      <span aria-hidden="true">·</span>
+      <a href="../02-relief-map-3d/">02 3D Relief</a>
+      <span aria-hidden="true">·</span>
+      <a href="../03-neobrutalist-blocks/">03 Abstract</a>
+      <span aria-hidden="true">·</span>
+      <a href="../04-op-art-kinetics/">04 Op Art</a>
+      <span aria-hidden="true">·</span>
+      <span>PLATE 05</span>
+    </nav>
+    <h1 class="header-title">Riemann Proof Globe</h1>
+    <p class="header-telemetry" id="telemetry-line">Loading spherical projection…</p>
+  </header>
+
+  <div class="toolbar-shell">
+    <div role="toolbar" focusgroup="toolbar wrap" aria-label="Globe controls" aria-controls="map-stage" id="map-toolbar">
+      <div role="group" aria-label="About">
+        <button type="button" class="tb-btn" id="btn-about" commandfor="about-dialog" command="show-modal" title="About the Riemann Proof Globe">About</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Dataset">
+        <button type="button" class="tb-btn" data-dataset="original" aria-pressed="true" title="Original submission (175,187 modules)">Original</button>
+        <button type="button" class="tb-btn" data-dataset="grh-compact" aria-pressed="false" title="GRH Compact edition (794 modules)">Compact</button>
+        <button type="button" class="tb-btn" data-dataset="compare" aria-pressed="false" title="Lockstep twin-globe comparison">Compare</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Surface style">
+        <button type="button" class="tb-btn" data-style="relief" aria-pressed="true" title="Radially sculpted monochrome relief globe">Relief</button>
+        <button type="button" class="tb-btn" data-style="engraved" aria-pressed="false" title="Engraved cartographic globe with reasoning textures">Engraved</button>
+        <button type="button" class="tb-btn" data-style="armillary" aria-pressed="false" title="Translucent armillary sphere with interior chords &amp; floating strata">Armillary</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Projection">
+        <button type="button" class="tb-btn" data-proj="riemann" aria-pressed="true" title="Polar stratigraphy rising from South (EL 0) to North Pole (Main)">Riemann</button>
+        <button type="button" class="tb-btn" data-proj="atlas" aria-pressed="false" title="Full-globe West-to-East watershed atlas">Atlas</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Layers">
+        <button type="button" class="tb-btn" data-layer="contours" aria-pressed="true" title="Toggle 3D Marching-Triangles elevation contours">Contours</button>
+        <button type="button" class="tb-btn" data-layer="rivers" aria-pressed="true" title="Toggle orbital arches / interior chords">Rivers</button>
+        <button type="button" class="tb-btn" data-layer="meso" aria-pressed="true" title="Toggle meso settlements &amp; focus filaments">Meso</button>
+        <button type="button" class="tb-btn" data-layer="spine" aria-pressed="true" title="Toggle radial RH dominator spine">Spine</button>
+        <button type="button" class="tb-btn" data-layer="graticule" aria-pressed="true" title="Toggle spherical latitude/longitude grid">Graticule</button>
+        <button type="button" class="tb-btn" data-layer="labels" aria-pressed="true" title="Toggle continent &amp; progressive meso labels">Labels</button>
+        <button type="button" class="tb-btn" id="btn-spin" aria-pressed="false" title="Toggle gentle orbital auto-spin">Spin</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Camera and relief">
+        <button type="button" class="tb-btn" id="btn-view" title="Cycle spherical camera viewpoints">View: Overview</button>
+        <button type="button" class="tb-btn" id="btn-relief" title="Cycle radial relief exaggeration">Relief 1.0×</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Appearance and actions">
+        <button type="button" class="tb-btn" id="btn-theme" title="Switch paper/obsidian polarity">
+          <span class="theme-label-dark">Obsidian</span>
+          <span class="theme-label-light">Vellum</span>
+        </button>
+        <button type="button" class="tb-btn" id="btn-reset" title="Reset globe camera (0)">Reset</button>
+        <button type="button" class="tb-btn" id="btn-export" title="Export high-resolution PNG">Export PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="toolbar-status" role="status" class="sr-only"></p>
+
+  <dialog id="about-dialog" class="about-modal" closedby="any" aria-labelledby="about-title">
+    <div class="about-head">
+      <div>
+        <div class="about-kicker">PLATE 05 · SPHERICAL PROOF CARTOGRAPHY</div>
+        <h1 id="about-title">About This Globe</h1>
+      </div>
+      <button type="button" class="about-close" commandfor="about-dialog" command="close" aria-label="Close about dialog" title="Close (Esc)" autofocus>×</button>
+    </div>
+
+    <div class="about-body">
+      <p class="about-lead">
+        Inspired by Plates 01 and 02, the <strong>Riemann Proof Globe</strong> projects the Lean 4 formalizations of the <strong>Riemann Hypothesis &amp; Generalized Riemann Hypothesis (RH / GRH)</strong> onto the sphere (S²) using a hybrid WebGL2 icosphere terrain engine and crisp Canvas 2D cartographic overlay.
+      </p>
+
+      <div class="about-editions">
+        <div class="about-edition">
+          <div class="about-edition-label">ORIGINAL · LEAN v4.33.1</div>
+          <div class="about-edition-title">Original Submission (Alpöge)</div>
+          <div class="about-edition-stats">175,187 modules · 15.5M code LOC · 818,755 theorems · 16 pillars · 429 meso · EL 202</div>
+        </div>
+        <div class="about-edition">
+          <div class="about-edition-label">COMPACT · LEAN v4.35.0</div>
+          <div class="about-edition-title">GRH Compact Edition</div>
+          <div class="about-edition-stats">794 modules · 76.1k code LOC (204×) · 7,088 theorems · 39 pillars · 351 meso · EL 54</div>
+        </div>
+      </div>
+
+      <section class="about-section" aria-labelledby="about-layers-heading">
+        <h2 id="about-layers-heading">Spherical Projections &amp; Surface Modes</h2>
+        <dl class="legend-grid">
+          <dt>Riemann Projection</dt>
+          <dd>Foundational pillars (<code>EL 0</code>) ring the southern hemisphere; latitude rises with topological depth toward the arctic ring and crowns at <code>Main.lean</code> on the North Pole.</dd>
+
+          <dt>Atlas Projection</dt>
+          <dd>Maps West-to-East topological depth across longitude (with an open ocean seam) and spectral clustering across latitude.</dd>
+
+          <dt>Relief / Engraved / Armillary</dt>
+          <dd><strong>Relief</strong> extrudes continents radially off the sphere with hillshading; <strong>Engraved</strong> renders Plate 01's reasoning-signature hatching and coastal stipple on a smooth sphere; <strong>Armillary</strong> opens a translucent sphere with floating contour strata and <strong>interior geodesic chords</strong>.</dd>
+
+          <dt>Semantic Zoom &amp; Focus</dt>
+          <dd>Click any continent or meso dot to spin smoothly toward it, reveal its <strong>meso-to-meso dependency filaments</strong>, and inspect its Component Dossier. Double-click or zoom past <code>1.55×</code> to reveal meso province labels.</dd>
+        </dl>
+      </section>
+    </div>
+
+    <div class="about-foot">Drag to spin · Scroll to zoom · Click to inspect · Double-click to zoom in · Press Esc or click outside to close.</div>
+  </dialog>
+
+  <aside id="dossier" class="dossier" aria-label="Component Dossier" hidden>
+    <div class="dossier-head">
+      <div>
+        <div class="dossier-kicker" id="dossier-kicker">MACRO CONTINENT</div>
+        <h2 class="dossier-title" id="dossier-title">—</h2>
+      </div>
+      <button type="button" class="dossier-close" id="dossier-close" aria-label="Close dossier" title="Close (Esc)">×</button>
+    </div>
+    <div class="dossier-body" id="dossier-body"></div>
+  </aside>
+
+  <footer class="cartouche" aria-label="Globe scale and summary">
+    <div class="cartouche-box">
+      <div class="cartouche-title" id="cartouche-title">PLATE 05 · RIEMANN PROOF GLOBE</div>
+      <div class="cartouche-meta" id="cartouche-meta">—</div>
+      <div class="scale-bar" aria-hidden="true">
+        <span class="sb-seg sb-fill"></span>
+        <span class="sb-seg"></span>
+        <span class="sb-seg sb-fill"></span>
+        <span class="sb-label" id="scale-label">LATITUDE · EL 0 → MAIN</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="compass-rose" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="40" height="40">
+      <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <ellipse cx="32" cy="32" rx="11" ry="24" fill="none" stroke="currentColor" stroke-width="0.75"/>
+      <line x1="8" y1="32" x2="56" y2="32" stroke="currentColor" stroke-width="0.75"/>
+      <polygon points="32,4 35,14 32,11 29,14" fill="currentColor"/>
+    </svg>
+    <div class="compass-note" id="camera-readout">24°N · 20°W · 1.00×</div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

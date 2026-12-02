@@ -1,0 +1,10 @@
+/* Plate 02 overrides (base cartographic theme lives in ../shared/theme.css) */
+.dossier {
+  top: 108px;
+}
+
+@media (max-width: 1220px) {
+  .toolbar-shell {
+    max-width: min(68vw, 720px);
+  }
+}

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var params = new URLSearchParams(location.search);
+      var qScheme = params.get("scheme");
+      var saved = localStorage.getItem("color-scheme");
+      var resolved = (qScheme === "light" || qScheme === "dark") ? qScheme : (saved || "light dark");
+      document.querySelector('meta[name="color-scheme"]').content = resolved;
+    } catch (e) {}
+  </script>
+  <title>Plate 02 · Sculpted 3D Relief Map — riemann-space</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="plate-viewport">
+  <main class="map-stage" id="map-stage">
+    <div class="map-pane" id="pane-left">
+      <div class="pane-badge" id="badge-left">ORIGINAL · 175,187 FILES · EL 202</div>
+      <canvas id="proof-map-3d-left" class="map-canvas" aria-label="Interactive 3D monochrome relief map of the Riemann Hypothesis Lean proof">
+        Sculpted 3D topographic relief block of Lean 4 Riemann Hypothesis proof metadata.
+      </canvas>
+    </div>
+    <div class="map-pane" id="pane-right" hidden>
+      <div class="pane-badge" id="badge-right">COMPACT · 794 FILES · EL 54</div>
+      <canvas id="proof-map-3d-right" class="map-canvas" aria-label="Comparison 3D relief map of the compact Lean proof edition"></canvas>
+    </div>
+  </main>
+
+  <header class="map-header" aria-label="Survey telemetry">
+    <nav class="series-nav" aria-label="Visualization series">
+      <a href="../">← Series Index</a>
+      <span aria-hidden="true">·</span>
+      <a href="../01-topographic-map/">01 2D Map</a>
+      <span aria-hidden="true">·</span>
+      <span>PLATE 02</span>
+      <span aria-hidden="true">·</span>
+      <a href="../03-neobrutalist-blocks/">03 Abstract</a>
+      <span aria-hidden="true">·</span>
+      <a href="../05-riemann-globe/">05 Globe →</a>
+    </nav>
+    <h1 class="header-title">Sculpted 3D Relief Map</h1>
+    <p class="header-telemetry" id="telemetry-line">Loading 3D relief…</p>
+  </header>
+
+  <div class="toolbar-shell">
+    <div role="toolbar" focusgroup="toolbar wrap" aria-label="3D relief controls" aria-controls="map-stage" id="map-toolbar">
+      <div role="group" aria-label="About">
+        <button type="button" class="tb-btn" id="btn-about" commandfor="about-dialog" command="show-modal" title="About this 3D relief and proof anatomy">About</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Dataset">
+        <button type="button" class="tb-btn" data-dataset="original" aria-pressed="true" title="Original submission (175,187 modules)">Original</button>
+        <button type="button" class="tb-btn" data-dataset="grh-compact" aria-pressed="false" title="GRH Compact edition (794 modules)">Compact</button>
+        <button type="button" class="tb-btn" data-dataset="compare" aria-pressed="false" title="Lockstep side-by-side 3D comparison">Compare</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Terrain style">
+        <button type="button" class="tb-btn" data-style="ridges" aria-pressed="true" title="Stacked topographic ridge slices">Ridges</button>
+        <button type="button" class="tb-btn" data-style="mesh" aria-pressed="false" title="Faceted hillshaded monochrome terrain mesh">Mesh</button>
+        <button type="button" class="tb-btn" data-style="strata" aria-pressed="false" title="Floating 3D contour elevation stack">Strata</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Projection">
+        <button type="button" class="tb-btn" data-proj="watershed" aria-pressed="true" title="West-to-East stratified relief">Watershed</button>
+        <button type="button" class="tb-btn" data-proj="summit" aria-pressed="false" title="Concentric mountain centered on Main">Summit</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Layers">
+        <button type="button" class="tb-btn" data-layer="rivers" aria-pressed="true" title="Toggle 3D arched dependency rivers">Rivers</button>
+        <button type="button" class="tb-btn" data-layer="meso" aria-pressed="true" title="Toggle meso surface settlements">Meso</button>
+        <button type="button" class="tb-btn" data-layer="spine" aria-pressed="true" title="Toggle RH dominator survey masts">Spine</button>
+        <button type="button" class="tb-btn" data-layer="labels" aria-pressed="true" title="Toggle peak and continent labels">Labels</button>
+        <button type="button" class="tb-btn" id="btn-orbit" aria-pressed="false" title="Toggle slow turntable orbit">Orbit</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Camera and relief">
+        <button type="button" class="tb-btn" id="btn-tilt" title="Cycle bird's-eye camera tilt angle">Tilt 36°</button>
+        <button type="button" class="tb-btn" id="btn-relief" title="Cycle vertical elevation exaggeration">Relief 1.0×</button>
+      </div>
+      <span role="separator" aria-orientation="vertical"></span>
+      <div role="group" aria-label="Appearance and actions">
+        <button type="button" class="tb-btn" id="btn-theme" title="Switch paper/obsidian polarity">
+          <span class="theme-label-dark">Obsidian</span>
+          <span class="theme-label-light">Vellum</span>
+        </button>
+        <button type="button" class="tb-btn" id="btn-reset" title="Reset 3D camera (0)">Reset</button>
+        <button type="button" class="tb-btn" id="btn-export" title="Export high-resolution 3D PNG">Export PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="toolbar-status" role="status" class="sr-only"></p>
+
+  <dialog id="about-dialog" class="about-modal" closedby="any" aria-labelledby="about-title">
+    <div class="about-head">
+      <div>
+        <div class="about-kicker">PLATE 02 · SCULPTED 3D RELIEF BLOCK</div>
+        <h1 id="about-title">About This Relief</h1>
+      </div>
+      <button type="button" class="about-close" commandfor="about-dialog" command="close" aria-label="Close about dialog" title="Close (Esc)" autofocus>×</button>
+    </div>
+
+    <div class="about-body">
+      <p class="about-lead">
+        This interactive 3D relief block sculpts the topological height and dependency architecture of Lean 4 formalizations of the <strong>Riemann Hypothesis &amp; Generalized Riemann Hypothesis (RH / GRH)</strong>, lifting each mathematical pillar by its proof depth from foundational libraries (<code>EL 0</code>) to <code>Main.lean</code>.
+      </p>
+
+      <div class="about-editions">
+        <div class="about-edition">
+          <div class="about-edition-label">ORIGINAL · LEAN v4.33.1</div>
+          <div class="about-edition-title">Original Submission (Alpöge)</div>
+          <div class="about-edition-stats">175,187 modules · 15.5M code LOC · 818,755 theorems · 16 pillars · 429 meso · EL 202</div>
+        </div>
+        <div class="about-edition">
+          <div class="about-edition-label">COMPACT · LEAN v4.35.0</div>
+          <div class="about-edition-title">GRH Compact Edition</div>
+          <div class="about-edition-stats">794 modules · 76.1k code LOC (204×) · 7,088 theorems · 39 pillars · 351 meso · EL 54</div>
+        </div>
+      </div>
+
+      <section class="about-section" aria-labelledby="about-layers-heading">
+        <h2 id="about-layers-heading">Proof Layers — Rivers, Meso &amp; Spine</h2>
+        <div class="anatomy-list">
+          <article class="anatomy-item">
+            <div class="anatomy-glyph" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28">
+                <path d="M4,22 C8,5 20,5 24,20" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <polyline points="20.5,19 24.1,20.4 25.1,16.7" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                <circle cx="14" cy="9.5" r="2.1" fill="currentColor"/>
+                <path d="M4,23 C10,14 18,14 24,22" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 2" opacity="0.7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="anatomy-title-row">
+                <span class="anatomy-name">Rivers</span>
+                <span class="anatomy-tag">3D DEPENDENCY ARCHES</span>
+              </div>
+              <p class="anatomy-desc"><span class="anatomy-label">Visual:</span>Parabolic 3D arches vaulting across the relief block from foundation peaks to consumer peaks with directional arrowheads and moving particles. Solid arches mark the <strong>transitive reduction</strong> (direct load-bearing skeleton); dashed arches mark secondary shortcuts; paired opposing arches reveal mutual coupling.</p>
+              <p class="anatomy-desc"><span class="anatomy-label">In the proof:</span>Represent <strong>cross-pillar Lean <code>import</code> dependencies</strong> flowing bottom-up from foundational definitions into higher-level theorem consumers (753,261 imports in Original; 1,398 in Compact). Solid arches highlight irreducible logical bridges, while opposing twin arches expose bidirectional domain coupling (e.g., <code>AutomorphicSpectrum ↔ WeilBound</code> in Original, <code>PadicComparison ↔ Cohomology</code> in Compact) within a globally acyclic file graph.</p>
+            </div>
+          </article>
+
+          <article class="anatomy-item">
+            <div class="anatomy-glyph" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28">
+                <path d="M3,22 Q11,11 25,18" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.45"/>
+                <circle cx="9" cy="14" r="3" fill="currentColor"/>
+                <circle cx="16.5" cy="12" r="2.4" fill="var(--paper)" stroke="currentColor" stroke-width="1.35"/>
+                <circle cx="21" cy="16.5" r="2.9" fill="currentColor"/>
+                <circle cx="13" cy="18.5" r="2.1" fill="var(--paper)" stroke="currentColor" stroke-width="1.25"/>
+              </svg>
+            </div>
+            <div>
+              <div class="anatomy-title-row">
+                <span class="anatomy-name">Meso</span>
+                <span class="anatomy-tag">SURFACE SETTLEMENTS</span>
+              </div>
+              <p class="anatomy-desc"><span class="anatomy-label">Visual:</span>Circular markers seated directly on the 3D terrain surface inside each continent, sized logarithmically by file count. <strong>Filled dots</strong> denote theorem/lemma-heavy subdomains (<code>≥ 65%</code> theorems); <strong>hollow rings</strong> denote definition-, structure-, or type-class-heavy subdomains. Click any dot to open its dossier.</p>
+              <p class="anatomy-desc"><span class="anatomy-label">In the proof:</span>Represent <strong>meso-level mathematical subdomains (provinces)</strong>—cohesive directory/namespace clusters of Lean modules inside each pillar (429 provinces in Original; 351 in Compact, such as <code>CharacterBoxes</code>, <code>ThetaCorrespondence</code>, or <code>New.Selmer</code>, <code>New.Filling</code>). Filled vs. hollow dots distinguish machinery-building subdomains (definitions, structures, instances) from proof-heavy theorem clusters.</p>
+            </div>
+          </article>
+
+          <article class="anatomy-item">
+            <div class="anatomy-glyph" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="28" height="28">
+                <line x1="3" y1="24" x2="25" y2="24" stroke="currentColor" stroke-width="0.9" opacity="0.45"/>
+                <line x1="6" y1="24" x2="6" y2="19" stroke="currentColor" stroke-width="1.1"/>
+                <line x1="14" y1="24" x2="14" y2="14" stroke="currentColor" stroke-width="1.1"/>
+                <line x1="22" y1="24" x2="22" y2="8" stroke="currentColor" stroke-width="1.3"/>
+                <polyline points="6,19 14,14 22,8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+                <polygon points="6,17 8,20.5 4,20.5" fill="var(--paper)" stroke="currentColor" stroke-width="1.15"/>
+                <polygon points="14,11.5 16.5,16 11.5,16" fill="var(--paper)" stroke="currentColor" stroke-width="1.25"/>
+                <circle cx="22" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="0.95"/>
+                <polygon points="22,5.3 24.5,9.8 19.5,9.8" fill="var(--paper)" stroke="currentColor" stroke-width="1.25"/>
+              </svg>
+            </div>
+            <div>
+              <div class="anatomy-title-row">
+                <span class="anatomy-name">Spine</span>
+                <span class="anatomy-tag">DOMINATOR SURVEY MASTS</span>
+              </div>
+              <p class="anatomy-desc"><span class="anatomy-label">Visual:</span>Vertical survey masts rising above the terrain, capped with triangular beacons (<code>△</code>) and joined overhead by a dashed triangulation line ascending to the tallest circled summit mast (<code>◎△</code>) at <code>Main</code>.</p>
+              <p class="anatomy-desc"><span class="anatomy-label">In the proof:</span>Represents the <strong>RH / GRH dominator chokepoint chain</strong>—the top 10 graph-theoretic <strong>dominator modules</strong> in the core proof cone (<code>Supplements.Kernels.MainTheorems</code> in Original; <code>New.Main</code> in Compact) leading to <code>Main</code>. A dominator is a mandatory logical bottleneck that every upstream dependency path must cross (e.g., <code>CharacterBoxes.MainConclusion</code> dominates 160,875 modules at <code>EL 198</code> in Original; <code>New.Endgame.LongForms</code> dominates 582 of 794 modules at <code>EL 52</code> in Compact).</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-key-heading">
+        <h2 id="about-key-heading">3D Relief Key &amp; Controls</h2>
+        <dl class="legend-grid">
+          <dt>Vertical Altitude</dt>
+          <dd>Peak elevation scales with normalized topological depth (<code>EL 0</code> base foundations on the plinth up to each edition's summit); the side gauge reads absolute depth layers.</dd>
+
+          <dt>Ridges / Mesh / Strata</dt>
+          <dd><strong>Ridges</strong> slices opaque back-to-front cross sections; <strong>Mesh</strong> shades 3D facets under NW lighting; <strong>Strata</strong> suspends Marching Squares contours in 3D space.</dd>
+
+          <dt>Watershed / Summit</dt>
+          <dd><strong>Watershed</strong> spans foundations (West) to <code>Main</code> (East) across the slab; <strong>Summit</strong> sculpts a concentric central mountain around <code>Main</code>.</dd>
+
+          <dt>Navigation &amp; Compare</dt>
+          <dd>Drag to orbit, Shift+drag (or right-drag) to pan, scroll to zoom, arrow keys to nudge camera. In <strong>Compare</strong> mode, both 3D slabs orbit and tilt in lockstep.</dd>
+        </dl>
+      </section>
+    </div>
+
+    <div class="about-foot">Click any peak or meso dot to open its Component Dossier · Press Esc or click outside to close.</div>
+  </dialog>
+
+  <aside id="dossier" class="dossier" aria-label="Component Dossier" hidden>
+    <div class="dossier-head">
+      <div>
+        <div class="dossier-kicker" id="dossier-kicker">MACRO CONTINENT</div>
+        <h2 class="dossier-title" id="dossier-title">—</h2>
+      </div>
+      <button type="button" class="dossier-close" id="dossier-close" aria-label="Close dossier" title="Close (Esc)">×</button>
+    </div>
+    <div class="dossier-body" id="dossier-body"></div>
+  </aside>
+
+  <footer class="cartouche" aria-label="Map scale and summary">
+    <div class="cartouche-box">
+      <div class="cartouche-title" id="cartouche-title">PLATE 02 · 3D SCULPTED PROOF RELIEF</div>
+      <div class="cartouche-meta" id="cartouche-meta">—</div>
+      <div class="scale-bar" aria-hidden="true">
+        <span class="sb-seg sb-fill"></span>
+        <span class="sb-seg"></span>
+        <span class="sb-seg sb-fill"></span>
+        <span class="sb-label" id="scale-label">ALTITUDE 0 → MAX LAYERS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="compass-rose" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="40" height="40">
+      <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <polygon points="32,6 36,28 32,24 28,28" fill="currentColor"/>
+      <line x1="8" y1="32" x2="56" y2="32" stroke="currentColor" stroke-width="0.8"/>
+      <text x="32" y="15" text-anchor="middle" font-size="7" font-family="ui-monospace, monospace" fill="currentColor">3D</text>
+    </svg>
+    <div class="compass-note" id="camera-readout">36° · 1.00×</div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

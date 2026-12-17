@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>TX-7 Terminal</title>
+  <base href="/experiments/tx7-terminal/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <main>
+    <h1 class="visually-hidden">TX-7 terminal</h1>
+
+    <!--
+      The whole scene is one WebGL canvas. With HTML-in-Canvas, the two
+      `drawable` panes below are laid out and kept in the accessibility tree,
+      painted into textures and drawn onto the CRT inside the 3D scene. Hit
+      testing and focus rings are mapped back onto their warped pixels with
+      canvas.updateElementGeometry().
+    -->
+    <canvas id="stage" content="drawable" aria-label="A retro-futuristic computer terminal under a glass dome, in a dark studio">
+      <section id="pane-term" class="pane pane-term" drawable aria-labelledby="term-title">
+        <h2 id="term-title" class="pane-title">TX-7 // SHELL</h2>
+        <div id="log" class="log" role="log" aria-labelledby="term-title" tabindex="0"></div>
+        <form id="prompt-form" class="prompt" autocomplete="off">
+          <label id="prompt-label" for="cmd" class="prompt-label">guest@tx7:~$</label>
+          <textarea id="cmd" class="cmd" rows="1" spellcheck="false" autocapitalize="off"
+            autocomplete="off" enterkeyhint="send" aria-describedby="cmd-hint"></textarea>
+          <p id="cmd-hint" class="visually-hidden">Type a command such as help, then press Enter. Shift+Enter adds a new line. Arrow up and down recall earlier commands.</p>
+        </form>
+      </section>
+
+      <section id="pane-ctrl" class="pane pane-ctrl" drawable aria-labelledby="ctrl-title">
+        <h2 id="ctrl-title" class="pane-title">CONTROL</h2>
+        <div class="ctrl-buttons" role="group" aria-labelledby="ctrl-title">
+          <button type="button" class="ctrl-btn" data-cmd="hello"><span class="ctrl-key" aria-hidden="true">01</span>Hello</button>
+          <button type="button" class="ctrl-btn" data-cmd="about"><span class="ctrl-key" aria-hidden="true">02</span>About</button>
+          <button type="button" class="ctrl-btn" data-cmd="contact"><span class="ctrl-key" aria-hidden="true">03</span>Contact</button>
+        </div>
+        <dl class="ctrl-status">
+          <div><dt>LINK</dt><dd id="stat-link">OK</dd></div>
+          <div><dt>MEM</dt><dd>64K</dd></div>
+          <div><dt>CLK</dt><dd id="stat-clock">--:--</dd></div>
+        </dl>
+      </section>
+
+      <!-- Physical knobs on the device's right column. Real toggle buttons,
+           mapped onto the knob faces in 3D; their focus ring is drawn on
+           the knob. Top knob = left (red) lamp, bottom knob = right (green). -->
+      <!-- Stepped knob: 0 = off at 6 o'clock, then one detent per clock
+           hour up to level 9 at 3 o'clock. A native range input, so arrow
+           keys, Home/End and the announced value come for free; a click
+           steps it one detent (wrapping from 9 back to off). -->
+      <label for="knob-distort" class="visually-hidden">Screen distortion</label>
+      <input id="knob-distort" class="knob-btn knob-range" drawable type="range"
+        min="0" max="9" step="1" value="0" aria-valuetext="Off">
+      <button id="knob-drone" class="knob-btn" drawable type="button" aria-pressed="false">
+        <span class="visually-hidden">Drone audio</span>
+      </button>
+    </canvas>
+
+    <p id="support-note" class="support-note" hidden></p>
+  </main>
+</body>
+</html>

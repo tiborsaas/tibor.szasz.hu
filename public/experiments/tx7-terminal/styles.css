@@ -1,0 +1,373 @@
+/* ------------------------------------------------------------------
+   Page
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+  --bg: #030304;
+
+  /* P1 phosphor palette. Text and the focus ring are well above 3:1
+     against the near-black tube. */
+  --phos: #7dffa6;
+  --phos-hi: #d4ffe2;
+  --phos-dim: #3fbf6a;
+  --phos-faint: #164d2a;
+  --tube: transparent;
+
+  /* Virtual screen size in CSS px, set from JS so that one CSS px of the
+     panes lands on roughly one CSS px of the projected screen. */
+  --screen-w: 800px;
+  --screen-h: 560px;
+  --term-w: 600px;
+  --ctrl-w: 200px;
+
+  --mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  block-size: 100%;
+  background: var(--bg);
+  color: var(--phos);
+  font-family: var(--mono);
+}
+
+main {
+  position: relative;
+  block-size: 100dvh;
+  overflow: hidden;
+}
+
+#stage {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  /* The canvas forwards pointer input to the drawable panes. */
+  touch-action: manipulation;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.support-note {
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-end: 16px;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  max-inline-size: 60ch;
+  font-size: 0.8125rem;
+  color: #c9c9c9;
+  background: rgb(0 0 0 / 0.6);
+  border: 1px solid #333;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------
+   CRT panes (drawn into the canvas)
+   ------------------------------------------------------------------ */
+.pane {
+  position: absolute;
+  inset-block-start: 0;
+  block-size: var(--screen-h);
+  margin: 0;
+  /* Transparent so the shader's tube glass shows through; the shader
+     composites the pane over its own phosphor black. */
+  background: var(--tube);
+  color: var(--phos);
+  font: 500 15px/1.4 var(--mono);
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 1px rgb(125 255 166 / 0.8), 0 0 6px rgb(125 255 166 / 0.25);
+  /* The dome magnifies the centre, so keep content inside the curved
+     "safe area" of the tube. */
+  padding-block: 44px 40px;
+}
+
+.pane-term {
+  inset-inline-start: 0;
+  inline-size: var(--term-w);
+  padding-inline: 52px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pane-ctrl {
+  inset-inline-start: var(--term-w);
+  inline-size: var(--ctrl-w);
+  padding-inline: 10px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-inline-start: 1px solid var(--phos-faint);
+}
+
+.pane-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--phos-dim);
+  text-shadow: 0 0 6px rgb(63 191 106 / 0.6);
+}
+
+/* ---------- Log ---------- */
+.log {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--phos-dim) transparent;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 2px;
+}
+
+.log p { margin: 0; }
+.log .echo { color: var(--phos-hi); }
+.log .echo::before { content: "> "; color: var(--phos-dim); }
+.log .dim { color: var(--phos-dim); }
+.log .err { color: #ffd27d; text-shadow: 0 0 6px rgb(255 210 125 / 0.5); }
+.log .hi { color: var(--phos-hi); font-weight: 600; }
+
+.log a {
+  color: var(--phos-hi);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.log a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Prompt ---------- */
+.prompt {
+  display: flex;
+  align-items: baseline;
+  gap: 1ch;
+  border-block-start: 1px dashed var(--phos-faint);
+  padding-block-start: 8px;
+}
+
+.prompt-label {
+  flex: none;
+  color: var(--phos-dim);
+}
+
+.cmd {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 2px 4px;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--phos-hi);
+  text-shadow: inherit;
+  caret-color: var(--phos-hi);
+  caret-shape: block;
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+  resize: none;
+  field-sizing: content;
+  max-block-size: 5lh;
+  outline: 1px solid transparent; /* keeps a ring in forced colors */
+}
+
+.cmd::selection,
+.log ::selection { background: var(--phos); color: #021407; text-shadow: none; }
+
+/* ---------- Control buttons ---------- */
+.ctrl-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ctrl-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: start;
+  color: var(--phos);
+  text-shadow: inherit;
+  background: rgb(125 255 166 / 0.04);
+  border: 1px solid var(--phos-dim);
+  border-radius: 3px;
+  box-shadow: inset 0 0 12px rgb(125 255 166 / 0.08), 0 0 8px rgb(125 255 166 / 0.12);
+  cursor: pointer;
+  transition: background-color 120ms ease-out, box-shadow 120ms ease-out, color 120ms ease-out, scale 120ms ease-out;
+}
+
+.ctrl-key {
+  font-size: 11px;
+  color: var(--phos-dim);
+  letter-spacing: 0.1em;
+}
+
+/* Hover: the cell fills with phosphor. */
+.ctrl-btn:hover {
+  background: rgb(125 255 166 / 0.16);
+  box-shadow: inset 0 0 18px rgb(125 255 166 / 0.25), 0 0 14px rgb(125 255 166 / 0.3);
+}
+
+/* Press: inverse video, like a latched key. */
+.ctrl-btn:active {
+  background: var(--phos);
+  color: #021407;
+  text-shadow: none;
+  scale: 0.97;
+}
+.ctrl-btn:active .ctrl-key { color: #0a3a1b; }
+
+/* ---------- Focus rings ----------
+   Bright phosphor outline with an offset and a bloom-like halo. The
+   outline itself carries the contrast (over 10:1 on the tube black); the
+   shadow is decoration only. The bright ring also trips the bloom pass, so
+   focus reads as a glowing cursor frame on the CRT. */
+:where(.pane) :where(a, button, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--phos-hi);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgb(125 255 166 / 0.14), 0 0 18px rgb(212 255 226 / 0.45);
+}
+
+/* The prompt is always the place you type, so give the field a softer
+   ring that does not fight with the caret. */
+.cmd:focus-visible {
+  outline-offset: 4px;
+}
+
+.log:focus-visible {
+  outline-offset: 2px;
+}
+
+.ctrl-btn:focus-visible {
+  color: var(--phos-hi);
+}
+
+@media (forced-colors: active) {
+  :where(.pane) :where(a, button, textarea, [tabindex]):focus-visible {
+    outline: 3px solid CanvasText;
+    box-shadow: none;
+  }
+  .ctrl-btn { border-color: ButtonText; }
+}
+
+/* ---------- Physical knobs ----------
+   The button box is mapped onto a 56 mm square over the knob; the knob face
+   is ~44 mm across, so the ring is drawn inset to sit on the black knob,
+   where a bright ring has strong contrast (not against the cream body). */
+.knob-btn {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 64px;
+  block-size: 64px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  outline: 3px solid transparent; /* keeps a ring in forced colors */
+  outline-offset: -11px;
+}
+
+.knob-btn:hover {
+  box-shadow: inset 0 0 0 10px transparent, inset 0 0 0 12px rgb(125 255 166 / 0.3);
+}
+
+.knob-btn:focus-visible {
+  outline: 3px solid var(--phos-hi);
+  outline-offset: -11px;
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  .knob-btn:focus-visible { outline-color: CanvasText; }
+}
+
+/* The stepped knob is a range input with its track and thumb hidden: the
+   3D knob is the visual, the input supplies semantics and keyboard. */
+.knob-range {
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: none;
+}
+.knob-range::-webkit-slider-runnable-track { background: transparent; border: 0; }
+.knob-range::-moz-range-track { background: transparent; border: 0; }
+.knob-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; inline-size: 0; block-size: 0; border: 0; }
+.knob-range::-moz-range-thumb { inline-size: 0; block-size: 0; border: 0; background: transparent; }
+
+/* ---------- Status ---------- */
+.ctrl-status {
+  margin: auto 0 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+.ctrl-status div { display: flex; justify-content: space-between; }
+.ctrl-status dt { color: var(--phos-dim); letter-spacing: 0.2em; }
+.ctrl-status dd { margin: 0; }
+
+/* ---------- Boot cursor ---------- */
+.log .cursor {
+  display: inline-block;
+  inline-size: 0.6em;
+  block-size: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--phos);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .log .cursor { animation: blink 1s steps(1) infinite; }
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ctrl-btn { transition: none; }
+  .ctrl-btn:active { scale: none; }
+}
+
+/* ------------------------------------------------------------------
+   Fallback: no HTML-in-Canvas. The panes are moved into an overlay and
+   positioned over the 3D screen with a CSS matrix3d().
+   ------------------------------------------------------------------ */
+.html-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.html-overlay .knob-btn {
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: auto;
+}
+
+.html-overlay .pane {
+  left: 0;
+  top: 0;
+  inset-inline-start: 0;
+  transform-origin: 0 0;
+  pointer-events: auto;
+  /* Lets the screen's scanlines and dome reflections read through. */
+  mix-blend-mode: screen;
+}

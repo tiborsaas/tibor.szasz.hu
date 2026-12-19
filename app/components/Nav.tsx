@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function Nav() {
     return (
-        <nav className="flex items-center justify-between py-6 border-b border-border-subtle">
+        <nav className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6 border-b border-border-subtle">
             <Link
                 href="/"
                 className="font-mono text-sm font-normal tracking-wider text-offwhite hover:text-accent transition-colors"
@@ -10,7 +10,7 @@ export function Nav() {
             >
                 TS://
             </Link>
-            <div className="flex gap-6 sm:gap-8 font-mono text-sm">
+            <div className="flex nav-wrap gap-x-5 gap-y-2 sm:gap-8 font-mono text-sm">
                 <Link
                     href="/"
                     className="text-offwhite-dim hover:text-accent transition-colors"
@@ -28,6 +28,12 @@ export function Nav() {
                     className="text-offwhite-dim hover:text-accent transition-colors"
                 >
                     [Projects]
+                </Link>
+                <Link
+                    href="/experiments"
+                    className="text-offwhite-dim hover:text-accent transition-colors"
+                >
+                    [Experiments]
                 </Link>
             </div>
         </nav>

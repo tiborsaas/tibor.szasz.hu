@@ -28,6 +28,12 @@
   }
 }
 
+/* Evenly wrap compact nav rows on narrow viewports with wrap fallback */
+.nav-wrap {
+  flex-wrap: wrap;
+  flex-wrap: balance;
+}
+
 /* ─── Micrographics ─────────────────────────────────────────── */
 
 /* Micro cross marker */

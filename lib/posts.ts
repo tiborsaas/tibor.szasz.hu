@@ -13,6 +13,8 @@ export interface Post {
   updated_at?: number;
   excerpt?: string;
   tags?: string;
+  category?: string;
+  url?: string;
   cover_image?: string;
   cover_image_id?: string;
   body: string;
@@ -79,6 +81,13 @@ function parsePostFile(fullPath: string, folderName?: string): Post | null {
       tags = tags.join(", ");
     }
 
+    let category = data.category ?? data.categories;
+    if (Array.isArray(category)) {
+      category = category.join(", ");
+    }
+
+    const rawUrl = data.url || data.link;
+
     return {
       id: slug,
       slug,
@@ -88,6 +97,8 @@ function parsePostFile(fullPath: string, folderName?: string): Post | null {
       updated_at: updatedAt,
       excerpt: data.excerpt ? String(data.excerpt).trim() : undefined,
       tags: tags ? String(tags).trim() : undefined,
+      category: category ? String(category).trim() : undefined,
+      url: rawUrl ? String(rawUrl).trim() : undefined,
       cover_image: coverUrl,
       cover_image_id: coverUrl,
       body: content.trim(),
@@ -152,6 +163,8 @@ export interface SavePostInput {
   slug: string;
   excerpt?: string;
   tags?: string;
+  category?: string;
+  url?: string;
   coverImage?: string;
   cover_image?: string;
   body: string;
@@ -167,6 +180,11 @@ export async function savePost(input: SavePostInput): Promise<Post> {
   const dateStr = dateObj.toISOString().split("T")[0];
   const createdAtMs = dateObj.getTime();
 
+  // Check if updating existing post
+  const existingPosts = await getAllPosts(true);
+  const targetSlug = input.originalSlug || input.id || slug;
+  const existing = existingPosts.find((p) => p.slug === targetSlug || p.id === targetSlug);
+
   const frontmatterData: Record<string, any> = {
     title: input.title.trim(),
     slug,
@@ -180,6 +198,14 @@ export async function savePost(input: SavePostInput): Promise<Post> {
   if (input.tags?.trim()) {
     frontmatterData.tags = input.tags.trim();
   }
+  const category = input.category !== undefined ? input.category : existing?.category;
+  if (category?.trim()) {
+    frontmatterData.category = category.trim();
+  }
+  const url = input.url !== undefined ? input.url : existing?.url;
+  if (url?.trim()) {
+    frontmatterData.url = url.trim();
+  }
   const cover = input.coverImage || input.cover_image;
   if (cover?.trim()) {
     frontmatterData.hero = cover.trim();
@@ -187,11 +213,6 @@ export async function savePost(input: SavePostInput): Promise<Post> {
   frontmatterData.updated_at = Date.now();
 
   const fileContent = matter.stringify(input.body || "", frontmatterData);
-
-  // Check if updating existing post
-  const existingPosts = await getAllPosts(true);
-  const targetSlug = input.originalSlug || input.id || slug;
-  const existing = existingPosts.find((p) => p.slug === targetSlug || p.id === targetSlug);
 
   let targetPath = path.join(POSTS_DIR, `${slug}.md`);
 

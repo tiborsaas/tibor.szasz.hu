@@ -1,17 +1,14 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
+  skipTrailingSlashRedirect: true,
   images: {
     formats: ["image/avif", "image/webp"],
   },
   async rewrites() {
     return [
       {
-        source: "/experiments/",
-        destination: "/experiments/index.html",
-      },
-      {
-        source: "/experiments/:path*",
-        destination: "/experiments/:path*/index.html",
+        source: "/experiments/:path+/",
+        destination: "/experiments/:path+/index.html",
       },
     ];
   },

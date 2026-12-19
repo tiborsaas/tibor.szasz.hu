@@ -4,6 +4,30 @@ import { CMS_COOKIE_NAME, verifySessionToken } from "./lib/auth";
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Serve static sub-apps under /experiments/<name>/... like a standard static file server:
+  // directory URLs get a trailing slash so relative asset/navigation paths work natively,
+  // while /experiments itself is served by the Next.js Experiments listing page.
+  if (pathname.startsWith("/experiments/") && pathname !== "/experiments/") {
+    if (/\/[^/]+\.[^/]+\/$/.test(pathname)) {
+      const url = new URL(request.url);
+      url.pathname = pathname.slice(0, -1);
+      return NextResponse.redirect(url, 308);
+    }
+    if (!pathname.endsWith("/") && !/\/[^/]+\.[^/]+$/.test(pathname)) {
+      const url = new URL(request.url);
+      url.pathname = `${pathname}/`;
+      return NextResponse.redirect(url, 308);
+    }
+    return NextResponse.next();
+  }
+
+  // Keep Next.js's default slashless canonical URLs for the rest of the site.
+  if (pathname !== "/" && pathname.endsWith("/")) {
+    const url = new URL(request.url);
+    url.pathname = pathname.slice(0, -1);
+    return NextResponse.redirect(url, 308);
+  }
+
   const isCmsPage = pathname.startsWith("/cms");
   const isCmsApi = pathname.startsWith("/api/cms");
 
@@ -40,5 +64,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/cms/:path*", "/api/cms/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };

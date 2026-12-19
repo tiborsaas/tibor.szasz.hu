@@ -59,6 +59,56 @@ main {
   white-space: nowrap !important;
 }
 
+.zoom-btn {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-start: 16px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-block-size: 36px;
+  padding: 6px 11px;
+  font: 500 0.75rem/1 var(--mono);
+  letter-spacing: 0.06em;
+  color: rgb(224 232 226 / 0.72);
+  background: rgb(6 8 7 / 0.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color 160ms ease-out, border-color 160ms ease-out, background-color 160ms ease-out;
+}
+
+.zoom-btn:hover {
+  color: var(--phos-hi);
+  border-color: rgb(125 255 166 / 0.42);
+  background: rgb(8 14 10 / 0.72);
+}
+
+.zoom-btn[aria-pressed="true"] {
+  color: var(--phos);
+  border-color: rgb(125 255 166 / 0.5);
+  background: rgb(8 18 11 / 0.78);
+}
+
+.zoom-btn[aria-pressed="true"] .zoom-plus-v {
+  opacity: 0;
+}
+
+.zoom-btn:focus-visible {
+  outline: 2px solid var(--phos-hi);
+  outline-offset: 3px;
+  color: var(--phos-hi);
+}
+
+@media (pointer: coarse) {
+  .zoom-btn {
+    min-block-size: 44px;
+    padding-inline: 14px;
+  }
+}
+
 .support-note {
   position: absolute;
   inset-inline: 16px;
@@ -260,11 +310,13 @@ main {
 }
 
 @media (forced-colors: active) {
-  :where(.pane) :where(a, button, textarea, [tabindex]):focus-visible {
+  :where(.pane) :where(a, button, textarea, [tabindex]):focus-visible,
+  .zoom-btn:focus-visible {
     outline: 3px solid CanvasText;
     box-shadow: none;
   }
-  .ctrl-btn { border-color: ButtonText; }
+  .ctrl-btn,
+  .zoom-btn { border-color: ButtonText; }
 }
 
 /* ---------- Physical knobs ----------
@@ -287,18 +339,14 @@ main {
   outline-offset: -11px;
 }
 
-.knob-btn:hover {
-  box-shadow: inset 0 0 0 10px transparent, inset 0 0 0 12px rgb(125 255 166 / 0.3);
-}
-
-.knob-btn:focus-visible {
+.knob-btn:focus-visible:not([data-pointer]) {
   outline: 3px solid var(--phos-hi);
   outline-offset: -11px;
   box-shadow: none;
 }
 
 @media (forced-colors: active) {
-  .knob-btn:focus-visible { outline-color: CanvasText; }
+  .knob-btn:focus-visible:not([data-pointer]) { outline-color: CanvasText; }
 }
 
 /* The stepped knob is a range input with its track and thumb hidden: the
@@ -340,7 +388,8 @@ main {
 @keyframes blink { 50% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ctrl-btn { transition: none; }
+  .ctrl-btn,
+  .zoom-btn { transition: none; }
   .ctrl-btn:active { scale: none; }
 }
 

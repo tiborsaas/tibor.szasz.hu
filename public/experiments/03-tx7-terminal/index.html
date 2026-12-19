@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>TX-7 Terminal</title>
-  <base href="/experiments/tx7-terminal/">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">
@@ -69,6 +68,16 @@
         <span class="visually-hidden">Drone audio</span>
       </button>
     </canvas>
+
+    <button id="zoom-btn" class="zoom-btn" type="button" aria-pressed="false">
+      <svg class="zoom-icon" width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <circle cx="6" cy="6" r="4.25" stroke="currentColor" stroke-width="1.25"/>
+        <path d="M9.2 9.2L12.5 12.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        <path class="zoom-plus-v" d="M6 4.25V7.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+        <path d="M4.25 6H7.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+      </svg>
+      <span>Look closer</span>
+    </button>
 
     <p id="support-note" class="support-note" hidden></p>
   </main>

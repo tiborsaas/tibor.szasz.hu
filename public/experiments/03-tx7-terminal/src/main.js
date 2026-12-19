@@ -82,6 +82,7 @@ knobs.distort.el.addEventListener('input', () => setDistortLevel(Number(knobs.di
 knobs.distort.el.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return;
   e.preventDefault();
+  knobs.distort.el.dataset.pointer = 'true';
   knobs.distort.el.focus({ preventScroll: true, focusVisible: false });
   setDistortLevel((knobs.distort.level + 1) % (DISTORT_STEPS + 1));
 });
@@ -102,7 +103,15 @@ async function setDrone(on) {
     drone.pause();
   }
 }
+knobs.drone.el.addEventListener('pointerdown', () => {
+  knobs.drone.el.dataset.pointer = 'true';
+});
 knobs.drone.el.addEventListener('click', () => setDrone(!knobs.drone.on));
+
+for (const knob of Object.values(knobs)) {
+  knob.el.addEventListener('blur', () => delete knob.el.dataset.pointer);
+  knob.el.addEventListener('keydown', () => delete knob.el.dataset.pointer);
+}
 
 // Zener-card shape flashed on the tube for 0.6 s at every detent:
 // circle, cross, waves, square, star.
@@ -663,7 +672,23 @@ const layout = {
   rects: { term: null, ctrl: null },
   H: { term: null, ctrl: null },
   dist: 3,
+  zoomDist: 1.5,
 };
+
+const zoomBtn = document.getElementById('zoom-btn');
+const zoomState = { active: false, value: 0, lastTime: 0 };
+
+function setZoomed(active) {
+  zoomState.active = active;
+  if (zoomBtn) zoomBtn.setAttribute('aria-pressed', String(active));
+}
+
+if (zoomBtn) {
+  zoomBtn.addEventListener('click', () => setZoomed(!zoomState.active));
+}
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && zoomState.active) setZoomed(false);
+});
 
 function frameCamera() {
   const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -672,6 +697,12 @@ function frameCamera() {
   const byDeviceWidth = 0.78 / (2 * t * aspect * 0.9);
   const byScreenWidth = SCREEN.width / (2 * t * aspect * 0.96);
   layout.dist = Math.max(byHeight, Math.min(byDeviceWidth, byScreenWidth));
+
+  // Close-up framing: pull in squarely onto the CRT screen for legibility.
+  const zoomByHeight = SCREEN.height / (2 * t * 0.88);
+  const zoomByWidth = SCREEN.width / (2 * t * aspect * 0.92);
+  layout.zoomDist = Math.min(layout.dist * 0.82, Math.max(zoomByHeight, zoomByWidth));
+
   // Projected width of the screen in CSS px.
   return (SCREEN.width / (2 * layout.dist * t * aspect)) * layout.cssW;
 }
@@ -884,15 +915,25 @@ const clockStart = performance.now();
 let ready = false;
 
 function updateCamera(time) {
+  const dt = Math.min(0.1, Math.max(0, time - zoomState.lastTime));
+  zoomState.lastTime = time;
+  const targetZoom = zoomState.active ? 1 : 0;
+  const zEase = motion() ? 1 - Math.exp(-dt * 7) : 1;
+  zoomState.value += (targetZoom - zoomState.value) * zEase;
+  const z = zoomState.value;
+
   const m = motion() ? 1 : 0;
   screenMesh.getWorldPosition(target);
-  target.y -= 0.02;
-  const az = m * 0.07 * Math.sin(time * 0.06);
-  const el = 0.15 + m * 0.025 * Math.sin(time * 0.045 + 1.3);
+  target.y -= 0.02 * (1 - z);
+  const normalAz = m * 0.07 * Math.sin(time * 0.06);
+  const normalEl = 0.15 + m * 0.025 * Math.sin(time * 0.045 + 1.3);
+  const az = THREE.MathUtils.lerp(normalAz, device.rotation.y, z);
+  const el = THREE.MathUtils.lerp(normalEl, 0.015, z);
+  const dist = THREE.MathUtils.lerp(layout.dist, layout.zoomDist, z);
   camera.position.set(
-    target.x + Math.sin(az) * layout.dist,
-    target.y + el * layout.dist,
-    target.z + Math.cos(az) * layout.dist,
+    target.x + Math.sin(az) * dist,
+    target.y + el * dist,
+    target.z + Math.cos(az) * dist,
   );
   camera.lookAt(target);
   camera.updateMatrixWorld();

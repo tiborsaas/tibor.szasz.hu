@@ -80,7 +80,7 @@ export default async function Page() {
                 <img
                   src={featuredCoverUrl}
                   alt={`Cover for ${featuredPost.title}`}
-                  className="w-full h-full object-cover absolute inset-0 opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                  className="w-full h-full object-cover object-left-top absolute inset-0 opacity-80 group-hover:opacity-100 transition-opacity duration-300"
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center micro-grid-bg">

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind the gap between 2026 and 2027</title>
+<meta name="description" content="A train ride through the twelve months of 2026, leaving from platform 6 and arriving at platform 7.">
+<meta name="theme-color" content="#10142b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310142b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffc44d'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="assets/HammersmithOne-latin.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#departures">Skip the journey</a>
+<button class="motion" id="motion" type="button">Pause motion</button>
+
+<main>
+<div class="journey" id="journey">
+  <div class="stage" id="stage">
+
+    <div class="carriage" id="carriage">
+      <canvas class="scene" id="scene" role="img" aria-label="The view from a train window. The landscape changes with each month, and a round object keeps pace with the train: a coin, a medal, the Moon, a football, an eclipse."></canvas>
+      <div class="band" id="band">
+        <nav class="line" aria-label="Months of 2026"><ol id="line"></ol><span class="marker" id="marker" aria-hidden="true"></span></nav>
+        <div class="stops" id="stops">
+
+          <article class="stop">
+            <header><h2>January</h2><p>In the sky: a one-euro coin</p></header>
+            <ul>
+              <li><time datetime="2026-01-01">1 Jan</time>Bulgaria gives up the lev and becomes the 21st country to use the euro.</li>
+              <li><time datetime="2026-01-03">3 Jan</time>US forces strike Venezuela and capture President Nicolás Maduro. He is still awaiting trial.</li>
+              <li><time datetime="2026-01-28">28 Jan</time>Sarah Mullally becomes the first woman to be Archbishop of Canterbury.</li>
+            </ul>
+          </article>
+
+          <article class="stop">
+            <header><h2>February</h2><p>In the sky: a gold medal</p></header>
+            <ul>
+              <li><time datetime="2026-02-05">5 Feb</time>New START, the last treaty limiting US and Russian nuclear weapons, expires.</li>
+              <li><time datetime="2026-02-22">22 Feb</time>Norway leaves the Winter Olympics with a record 18 golds. Johannes Klæbo won six, from six races.</li>
+              <li><time datetime="2026-02-28">28 Feb</time>The US and Israel attack Iran and kill its Supreme Leader, Ali Khamenei. A war begins.</li>
+            </ul>
+          </article>
+
+          <article class="stop">
+            <header><h2>March</h2><p>In the sky: the lid of an oil drum</p></header>
+            <ul>
+              <li><time datetime="2026-03">March</time>With the Strait of Hormuz all but closed, tankers sit and wait. Crude prices jump.</li>
+              <li><time datetime="2026-03-02">2 Mar</time>Hezbollah and Israel return to open war, and the fighting spreads across Lebanon.</li>
+              <li><time datetime="2026-03-08">8 Mar</time>India beat New Zealand to win the men’s T20 World Cup for the third time.</li>
+            </ul>
+          </article>
+
+          <article class="stop">
+            <header><h2>April</h2><p>In the sky: the Moon, with visitors</p></header>
+            <ul>
+              <li><time datetime="2026-04-06">6 Apr</time>Four Artemis II astronauts round the Moon, 252,756 miles out. Nobody has ever been further from home.</li>
+              <li><time datetime="2026-04-12">12 Apr</time>Hungary votes out Viktor Orbán after 16 years. Péter Magyar’s Tisza party wins by a landslide.</li>
+              <li><time datetime="2026-04-26">26 Apr</time>Sabastian Sawe runs the London Marathon in 1:59:30, the first under two hours in a race.</li>
+            </ul>
+          </article>
+
+          <article class="stop">
+            <header><h2>May</h2><p>In the sky: a mirror ball</p></header>
+            <ul>
+              <li><time datetime="2026-05-16">16 May</time>Dara wins Eurovision in Vienna with “Bangaranga”. It is Bulgaria’s first victory.</li>
+              <li><time datetime="2026-05">Mid-May</time>The WHO declares an international emergency over Ebola in DR Congo and Uganda.</li>
+              <li><time datetime="2026-05-22">22 May</time>The first of the summer’s heatwaves settles on Europe. They will kill many thousands of people.</li>
+            </ul>
+          </article>
+
+          <article class="stop">
+            <header><h2>June</h2><p>In the sky: a stained-glass window</p></header>
+            <ul>
+              <li><time datetime="2026-06-10">10 Jun</time>A century after Gaudí’s death, the Sagrada Família’s highest tower is blessed. It is now the world’s tallest church.</li>
+              <li><time datetime="2026-06-11">11 Jun</time>The first 48-team World Cup kicks off across Mexico, Canada and the US.</li>
+              <li><time datetime="2026-06-24">24 Jun</time>Two earthquakes devastate Venezuela. The official toll is 6,500 dead.</li>
+            </ul>
+          </article>
+
+          <article class="stop">
+            <header><h2>July</h2><p>In the sky: the match ball</p></header>
+            <ul>
+              <li><time datetime="2026-07-04">4 Jul</time>The United States turns 250, with flotillas, flyovers and a great many fireworks.</li>
+              <li><time datetime="2026-07-19">19 Jul</time>Ferran Torres scores in the 106th minute. Spain 1, Argentina 0, and a second World Cup.</li>
+              <li><time datetime="2026-07-20">20 Jul</time>Andy Burnham becomes UK prime minister after Keir Starmer steps down.</li>
+            </ul>
+          </article>
+
+          <article class="stop">
+            <header><h2>August</h2><p>In the sky: the Moon again, in the way</p></header>
+            <ul>
+              <li><time datetime="2026-08-12">12 Aug</time>Totality crosses Iceland and Spain. Millions carry lawn chairs outside to watch the day go dark.</li>
+              <li><time datetime="2026-08-26">26 Aug</time>A glacial collapse sends floods down the Nepal–Tibet border, killing thousands.</li>
+              <li><time datetime="2026-08-30">30 Aug</time>NASA launches the Roman Space Telescope to look for dark energy and distant planets.</li>
+            </ul>
+          </article>
+
+          <article class="stop">
+            <header><h2>September</h2><p>In the sky: a very small cat, looking at you</p></header>
+            <ul>
+              <li><time datetime="2026-09-04">4 Sep</time>The UN backs a world map that shows Africa at its true size. The vote is 164 to 1.</li>
+              <li><time datetime="2026-09-11">11 Sep</time>Twenty-five years since the September 11 attacks.</li>
+              <li><time datetime="2026-09-17">17 Sep</time>Meet the tilcayo, from Bolivia’s cloud forest: the first new living cat species described in a century.</li>
+            </ul>
+          </article>
+
+          <article class="stop">
+            <header><h2>October</h2><p>In the sky: a clock, losing a second</p></header>
+            <ul>
+              <li><time datetime="2026-10-09">9 Oct</time>Navi Pillay, the South African human rights lawyer, wins the Nobel Peace Prize.</li>
+              <li><time datetime="2026-10-15">15 Oct</time>The world’s timekeepers vote to scrap the leap second. From May 2027, every minute lasts 60 seconds.</li>
+              <li><time datetime="2026-10-17">17 Oct</time>Hundreds of thousands march in France over living costs and the state of schools.</li>
+            </ul>
+          </article>
+
+          <article class="stop">
+            <header><h2>November</h2><p>In the sky: Voyager’s golden record</p></header>
+            <ul>
+              <li><time datetime="2026-11-03">3 Nov</time>Democrats win both the House and the Senate in the US midterms.</li>
+              <li><time datetime="2026-11-18">18 Nov</time>Voyager 1 is one light-day away. Say hello, and it hears you tomorrow.</li>
+              <li><time datetime="2026-11-19">19 Nov</time>The UN’s top court rules that Myanmar committed genocide against the Rohingya.</li>
+            </ul>
+          </article>
+
+          <article class="stop">
+            <header><h2>December</h2><p>In the sky: the light at the end of the tunnel</p></header>
+            <ul>
+              <li><time datetime="2026-12-03">3 Dec</time>This El Niño is declared the strongest since records began in 1950.</li>
+              <li><time datetime="2026-12-22">22 Dec</time>A tower in Texas catches Starship out of the air, a day after catching its booster.</li>
+              <li><time datetime="2026-12-30">30 Dec</time>Russia and Ukraine begin a two-day truce and swap prisoners. Each accuses the other of breaking it.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="station" id="station">
+      <canvas id="photo" role="img" aria-label="Platforms 6 and 7 at King’s Cross station in London, under its arched glass roof, with fireworks in the sky above."></canvas>
+      <div class="floor" id="floorA"><h1><span>Mind the gap</span> <small>between 2026 and 2027</small></h1></div>
+      <div class="floor" id="floorB"><h2><span>Happy new year</span> <small id="eta">Platform 7 for 2027</small></h2></div>
+    </div>
+
+    <p class="cue" id="cue">Scroll to board at platform 6</p>
+    <button class="light" id="light" type="button">Light a firework</button>
+  </div>
+</div>
+
+<section class="departures" id="departures" tabindex="-1" aria-labelledby="dep-h">
+  <h2 id="dep-h">Next departures</h2>
+  <table>
+    <thead><tr><th scope="col">Date</th><th scope="col">Calling at</th><th scope="col">Where</th></tr></thead>
+    <tbody>
+      <tr><td>20 May</td><td>The end of the leap second</td><td>Everywhere at once</td></tr>
+      <tr><td>24 Jun</td><td>Women’s World Cup</td><td>Brazil</td></tr>
+      <tr><td>2 Aug</td><td>Total solar eclipse, over six minutes</td><td>Spain to Egypt and beyond</td></tr>
+      <tr><td>5 Sep</td><td>Voyager 1 turns 50</td><td>A light-day away</td></tr>
+      <tr><td>1 Oct</td><td>Men’s Rugby World Cup</td><td>Australia</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <p>Photograph: <a href="https://unsplash.com/photos/people-near-train-station-dmH3NWhYTHQ">King’s Cross by Michał Parzuchowski</a>, on Unsplash. The night, the fireworks and the clocks were added.</p>
+  <details>
+    <summary>Where the year came from</summary>
+    <ul class="sources">
+      <li><a href="https://www.cbsnews.com/news/top-news-headlines-of-2026-month-by-month/">CBS News, 2026 month by month</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/2026">Wikipedia, 2026</a></li>
+      <li><a href="https://www.cbssports.com/olympics/news/2026-winter-olympics-medal-count">CBS Sports, Winter Olympics medals</a></li>
+      <li><a href="https://www.opb.org/article/2026/04/10/artemis-ii-astronauts-return-from-moon-with-a-splashdown-to-close-out-a-record-breaking-lunar-voyage">AP, Artemis II</a></li>
+      <li><a href="https://worldathletics.org/news/report/sawe-two-hour-assefa-world-record-london-marathon">World Athletics, London Marathon</a></li>
+      <li><a href="https://www.npr.org/2026/05/16/nx-s1-5824393/eurovision-winner-dara-bangaranga-bulgaria-vienna-austria">NPR, Eurovision</a></li>
+      <li><a href="https://www.euronews.com/culture/2026/06/11/sagrada-familia-opens-new-tower-before-120000-people">Euronews, Sagrada Família</a></li>
+      <li><a href="https://www.npr.org/2026/07/19/nx-s1-5899071/spain-2026-world-cup-champion">NPR, World Cup final</a></li>
+      <li><a href="https://www.pbs.org/newshour/world/photos-millions-gather-to-watch-europes-first-total-solar-eclipse-in-decades">PBS, the eclipse</a></li>
+      <li><a href="https://www.npr.org/2026/09/04/nx-s1-5958611/africa-world-map-un-vote">NPR, the UN map vote</a></li>
+      <li><a href="https://www.nationalgeographic.com/animals/article/meet-the-first-new-cat-species-discovered-in-100-years">National Geographic, the tilcayo</a></li>
+      <li><a href="https://www.nobelprize.org/prizes/peace/2026/press-release/">Nobel Prize, Navi Pillay</a></li>
+      <li><a href="https://www.euronews.com/next/2026/10/16/global-timekeeping-rules-change-leap-second-scrapped-from-2027">Euronews, the leap second</a></li>
+      <li><a href="https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/">NASA JPL, Voyager 1</a></li>
+      <li><a href="https://www.opb.org/article/2026/11/19/top-u-n-court-rules-myanmar-committed-genocide-against-rohingya/">AP, the ICJ ruling</a></li>
+      <li><a href="https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027">WMO, El Niño</a></li>
+      <li><a href="https://payloadspace.com/spacex-starships-first-double-catch-marks-start-of-full-reusability/">Payload, Starship</a></li>
+      <li><a href="https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange/">CBS News, the New Year truce</a></li>
+    </ul>
+  </details>
+</footer>
+</main>
+<script src="discs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

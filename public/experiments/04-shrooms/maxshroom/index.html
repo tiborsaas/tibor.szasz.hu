@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2026, all stops</title>
+<meta name="claude:search" content="A New Year's Eve look back at 2026 as a train ride. Scroll to leave the station, pass one illustrated stop for each month with its main events, and arrive back at midnight with a live countdown and fireworks over the station roof.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The year 2026 as a train ride: twelve stops, then midnight.">
+<meta name="theme-color" content="#10272c">
+<link rel="preload" as="image" href="img/station-day.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="station" id="depart">
+    <div class="shot">
+      <div class="photo">
+        <img src="img/station-day.jpg" width="2400" height="1600" fetchpriority="high" alt="King’s Cross station in London: two trains either side of a long platform under an arched glass roof.">
+        <div class="led led-l" aria-hidden="true"><b></b><small></small></div><div class="led led-r" aria-hidden="true"><b></b><small></small></div>
+        <h1 class="floor">2026</h1>
+      </div>
+      <div class="veil"></div>
+      <div class="sign">
+        <p class="big">This year calls at all twelve months.</p>
+        <p>Scroll to depart. The clocks on the platform show your time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ride" aria-label="The year, month by month">
+    <div class="stage">
+      <canvas id="world" aria-hidden="true"></canvas>
+      <div class="track">
+      <article class="stop" id="january" style="--i:0" data-i="0">
+        <h2>January</h2>
+        <h3>Caracas, three days in</h3>
+        <p>On 3 January the United States strikes Venezuela and captures its president, Nicolás Maduro.</p>
+        <ul><li><b>1</b><span>Bulgaria adopts the euro, the 21st country to use it.</span></li><li><b>14</b><span>Denmark and its European allies send troops to Greenland as Trump threatens to annex it.</span></li><li><b>28</b><span>Sarah Mullally becomes the first woman to be Archbishop of Canterbury.</span></li></ul>
+        <p class="view">Nuuk, Greenland</p>
+      </article>
+      <article class="stop" id="february" style="--i:1" data-i="1">
+        <h2>February</h2>
+        <h3>One Winter Games, two host cities</h3>
+        <p>Milan and Cortina d’Ampezzo share the Olympics from 6 to 22 February, a first for the Games.</p>
+        <ul><li><b>5</b><span>New START, the last nuclear arms treaty between the US and Russia, runs out.</span></li><li><b>8</b><span>Sanae Takaichi wins a landslide in Japan.</span></li><li><b>28</b><span>The US and Israel attack Iran and kill its supreme leader, Ali Khamenei. A war begins.</span></li></ul>
+        <p class="view">Tre Cime, near Cortina</p>
+      </article>
+      <article class="stop" id="march" style="--i:2" data-i="2">
+        <h2>March</h2>
+        <h3>Everything stops at Hormuz</h3>
+        <p>Iran blocks the strait. Before the war, about a quarter of the world’s seaborne oil passed through it.</p>
+        <ul><li><b>2</b><span>The war spreads to Lebanon.</span></li><li><b>8</b><span>India win the men’s T20 World Cup for the third time.</span></li><li><b>17</b><span>Venezuela win the World Baseball Classic for the first time.</span></li></ul>
+        <p class="view">Tankers waiting, Persian Gulf</p>
+      </article>
+      <article class="stop" id="april" style="--i:3" data-i="3">
+        <h2>April</h2>
+        <h3>Four people go around the Moon</h3>
+        <p>Artemis II launches on 1 April and reaches 406,771 km from Earth, farther out than anyone has ever been.</p>
+        <ul><li><b>7</b><span>The US and Iran agree a two-week ceasefire.</span></li><li><b>12</b><span>Hungary votes out Viktor Orbán after 16 years.</span></li><li><b>26</b><span>Sabastian Sawe runs the London Marathon in 1:59:30, the first race ever won in under two hours.</span></li></ul>
+        <p class="view">Artemis II, outbound</p>
+      </article>
+      <article class="stop" id="may" style="--i:4" data-i="4">
+        <h2>May</h2>
+        <h3>Bulgaria wins Eurovision</h3>
+        <p>Dara takes the final in Vienna on 16 May with “Bangaranga”. It is her country’s first win.</p>
+        <ul><li><b>1</b><span>The United Arab Emirates leaves OPEC after six decades.</span></li><li><b>16</b><span>The WHO declares an emergency over Ebola in DR Congo and Uganda.</span></li><li><b>22</b><span>The first of Europe’s record heatwaves arrives.</span></li></ul>
+        <p class="view">The Riesenrad, Vienna</p>
+      </article>
+      <article class="stop" id="june" style="--i:5" data-i="5">
+        <h2>June</h2>
+        <h3>Gaudí’s tallest tower opens</h3>
+        <p>On 10 June, 100 years to the day after the architect died, Pope Leo XIV blesses the central tower of the Sagrada Família.</p>
+        <ul><li><b>11</b><span>A 48-team World Cup kicks off in Mexico, Canada and the US.</span></li><li><b>12</b><span>SpaceX goes public and Elon Musk becomes the first dollar trillionaire.</span></li><li><b>24</b><span>Two earthquakes, 30 seconds apart, devastate Venezuela.</span></li></ul>
+        <p class="view">Sagrada Família, Barcelona</p>
+      </article>
+      <article class="stop" id="july" style="--i:6" data-i="6">
+        <h2>July</h2>
+        <h3>Spain, in the 106th minute</h3>
+        <p>Ferran Torres scores the only goal of the World Cup final on 19 July. Spain 1, Argentina 0.</p>
+        <ul><li><b>18</b><span>Josh Kerr runs a mile in 3:42.66 and breaks a record set in 1999.</span></li><li><b>20</b><span>Andy Burnham becomes the UK’s prime minister.</span></li><li><b>22</b><span>Wildfires start to drive 300,000 people from their homes in France, Portugal and Spain.</span></li></ul>
+        <p class="view">The final, New Jersey</p>
+      </article>
+      <article class="stop" id="august" style="--i:7" data-i="7">
+        <h2>August</h2>
+        <h3>The day goes dark</h3>
+        <p>A total eclipse crosses Greenland, Iceland and Spain on 12 August, the first over mainland Europe since 1999.</p>
+        <ul><li><b>26</b><span>Floods and debris tear down a valley on the Nepal–Tibet border, killing thousands.</span></li><li><b>28</b><span>King Harald V of Norway dies. His son becomes Haakon VIII.</span></li><li><b>30</b><span>NASA launches the Roman Space Telescope.</span></li></ul>
+        <p class="view">Tower of Hercules, A Coruña</p>
+      </article>
+      <article class="stop" id="september" style="--i:8" data-i="8">
+        <h2>September</h2>
+        <h3>A cat nobody had named</h3>
+        <p>Leopardus tilcayo, from the cloud forest of Bolivia, is the first new living cat species described since 1923.</p>
+        <ul><li><b>4</b><span>The UN votes for a world map that shows Africa at its true size.</span></li><li><b>22</b><span>Denmark, Greenland and the US sign an Arctic deal. Greenland stays Danish.</span></li><li><b>28</b><span>Starship reaches orbit and releases its first working satellites.</span></li></ul>
+        <p class="view">Yungas cloud forest, Bolivia</p>
+      </article>
+      <article class="stop" id="october" style="--i:9" data-i="9">
+        <h2>October</h2>
+        <h3>A ship from the early Bronze Age</h3>
+        <p>Divers off Kekova, Turkey, report jars and stone anchors from what may be the oldest shipwreck ever found.</p>
+        <ul><li><b>15</b><span>The world’s timekeepers vote to abolish the leap second.</span></li><li><b>17</b><span>Hundreds of thousands protest in France over the cost of living.</span></li><li><b>25</b><span>Lula wins a fourth term in Brazil.</span></li></ul>
+        <p class="view">Thirty metres under, Kekova</p>
+      </article>
+      <article class="stop" id="november" style="--i:10" data-i="10">
+        <h2>November</h2>
+        <h3>One light-day from home</h3>
+        <p>On 18 November Voyager 1 gets so far away that its signal needs a full day to reach us. Nothing we made has done that before.</p>
+        <ul><li><b>3</b><span>Democrats win both houses of the US Congress.</span></li><li><b>19</b><span>Grand Theft Auto VI takes an estimated $2.36 billion by the end of its first day.</span></li><li><b>20</b><span>An AI-assisted proof of the Riemann hypothesis is published and passes a computer check.</span></li></ul>
+        <p class="view">Voyager 1, still talking</p>
+      </article>
+      <article class="stop" id="december" style="--i:11" data-i="11">
+        <h2>December</h2>
+        <h3>The strongest El Niño on record</h3>
+        <p>The World Meteorological Organization calls it on 3 December. Floods and landslides follow in Peru and Kinshasa.</p>
+        <ul><li><b>16</b><span>India and the EU sign a trade deal that covers two billion people.</span></li><li><b>22</b><span>SpaceX catches a whole Starship, the first fully recovered flight.</span></li><li><b>28</b><span>The US strikes military sites in Cuba.</span></li></ul>
+        <p class="view">King’s Cross, London. End of the line</p>
+      </article>
+      </div>
+      <nav class="line" aria-label="Months"><a href="#january" data-i="0" aria-label="January"><i></i><span>Jan</span></a><a href="#february" data-i="1" aria-label="February"><i></i><span>Feb</span></a><a href="#march" data-i="2" aria-label="March"><i></i><span>Mar</span></a><a href="#april" data-i="3" aria-label="April"><i></i><span>Apr</span></a><a href="#may" data-i="4" aria-label="May"><i></i><span>May</span></a><a href="#june" data-i="5" aria-label="June"><i></i><span>Jun</span></a><a href="#july" data-i="6" aria-label="July"><i></i><span>Jul</span></a><a href="#august" data-i="7" aria-label="August"><i></i><span>Aug</span></a><a href="#september" data-i="8" aria-label="September"><i></i><span>Sep</span></a><a href="#october" data-i="9" aria-label="October"><i></i><span>Oct</span></a><a href="#november" data-i="10" aria-label="November"><i></i><span>Nov</span></a><a href="#december" data-i="11" aria-label="December"><i></i><span>Dec</span></a></nav>
+      <button class="motion" type="button">Pause motion</button>
+    </div>
+  </section>
+
+  <section id="lost">
+    <div class="words">
+      <h2>The ones who didn’t get here</h2>
+      <p>Each light is one person, for two disasters of 2026. Both counts are official and both are too low: thousands are still missing in Nepal, Tibet and Venezuela.</p>
+      <p>There is no field of lights here for the wars in Iran, Lebanon, Sudan, Ukraine, Gaza and Yemen, because nobody has a full count.</p>
+      <p>Two of the year’s disasters were train crashes in Spain. More than 40 people died at Adamuz on 18 January and 69 near Urda on 28 October.</p>
+    </div>
+    <figure><canvas data-n="6500" aria-hidden="true"></canvas><figcaption><b>6,500</b> Venezuela, 24 June. Independent estimates are above 34,000.</figcaption></figure>
+    <figure><canvas data-n="5409" aria-hidden="true"></canvas><figcaption><b>5,409</b> Nepal and Tibet, 26 August.</figcaption></figure>
+  </section>
+
+  <section class="station" id="arrive" aria-labelledby="arr">
+    <div class="shot">
+      <div class="photo">
+        <img src="img/station-night.jpg" width="2400" height="1600" loading="lazy" alt="The same platform at night, lamps lit under the glass roof.">
+        <img class="flash" src="img/station-day.jpg" width="2400" height="1600" loading="lazy" alt="">
+        <canvas id="sky" width="1200" height="800" aria-hidden="true"></canvas>
+        <div class="led led-l" aria-hidden="true"><b></b><small></small></div><div class="led led-r" aria-hidden="true"><b></b><small></small></div>
+        <div class="floor" aria-hidden="true">2026</div>
+      </div>
+      <div class="sign">
+        <h2 class="big" id="arr">2026 terminates here.</h2>
+        <p><span id="left" role="timer"></span></p>
+        <div class="btns">
+          <button type="button" id="skip">Skip to midnight</button>
+          <button type="button" id="fire">Launch a firework</button>
+          <button type="button" class="motion">Pause motion</button>
+        </div>
+      </div>
+      <p class="sr" id="say" role="status"></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Photo by <a href="https://unsplash.com/photos/people-near-train-station-dmH3NWhYTHQ">Michal Parzuchowski on Unsplash</a>, relit for the night scene. Landscapes are drawn in code. Facts checked on 31 December 2026; death tolls and recent events may still change.</p>
+  <details><summary>Main sources</summary><ul><li><a href="https://en.wikipedia.org/wiki/2026">Wikipedia: 2026</a></li><li><a href="https://www.espn.com/soccer/story/_/id/49402253/">ESPN on the World Cup final</a></li><li><a href="https://aljazeera.com/news/2026/9/18/new-tiger-cat-species-identified-in-bolivia-first-in-over-a-century">Al Jazeera on the tilcayo</a></li><li><a href="https://aljazeera.com/news/2026/10/14/worlds-oldest-shipwreck-found-off-coast-of-turkiye">Al Jazeera on the Kekova wreck</a></li><li><a href="https://www.smithsonianmag.com/smart-news/its-official-timekeepers-have-gotten-rid-of-the-leap-second-and-introduced-the-leap-hour-instead-180989685/">Smithsonian on the leap second</a></li><li><a href="https://spectrum.ieee.org/riemann-ai-proof">IEEE Spectrum on the Riemann proof</a></li><li><a href="https://cp24.com/news/world/2026/08/25/venezuela-quake-death-toll-surpasses-6500">CP24 on the Venezuela earthquakes</a></li></ul></details>
+</footer>
+<script src="scenes.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

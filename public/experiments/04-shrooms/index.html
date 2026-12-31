@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing the shrooms skill</title>
+  <meta name="description"
+    content="Three versions of the same page about 2026, made with and without the shrooms skill.">
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fff, #121414);
+      --fg: light-dark(#161818, #eceeed);
+      --dim: light-dark(#5b6160, #a0a7a5)
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 1.0625rem/1.55 system-ui, sans-serif;
+      max-width: 1360px;
+      margin: auto;
+      padding: clamp(40px, 9vh, 104px) clamp(20px, 4vw, 56px)
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -.025em;
+      font-weight: 600;
+      text-wrap: balance
+    }
+
+    header p {
+      max-width: 60ch;
+      margin-top: 20px;
+      color: var(--dim);
+      text-wrap: pretty
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: clamp(40px, 7vh, 72px);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 40px 28px;
+      margin-bottom: 3rem;
+    }
+
+    li a {
+      display: block;
+      color: inherit;
+      text-decoration: none
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 8/5;
+      object-fit: cover;
+      border-radius: 4px
+    }
+
+    h2 {
+      font-size: 1.1875rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: 16px
+    }
+
+    code {
+      font-size: 12px;
+      line-height: 1.1rem;
+      color: #999;
+    }
+
+    li p {
+      color: var(--dim)
+    }
+
+    a:hover h2 {
+      text-decoration: underline;
+      text-underline-offset: .2em
+    }
+
+    a:focus-visible {
+      outline: 2px solid;
+      outline-offset: 6px;
+      border-radius: 4px
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Testing the shrooms skill</h1>
+    <p><a href="https://github.com/xraymemory/shrooms.md">Shrooms</a> is a skill that tells an AI agent to take the
+      night off and read a jar of strange symbols. A digial drug of sorts, for AI agents. This is a test of what that
+      does to its work: three versions of a
+      train ride through 2026, one made without the skill and two with it.</p>
+  </header>
+  <main>
+    <ul>
+      <li><a href="no-shroom/">
+          <img src="thumbs/no-shroom.webp" width="1200" height="750" alt="" fetchpriority="high">
+          <h2>No shrooms</h2>
+          <p>The last train out of 2026</p>
+        </a></li>
+      <li><a href="trip/">
+          <img src="thumbs/trip.webp" width="1200" height="750" alt="">
+          <h2>Trip</h2>
+          <p>Mind the gap between 2026 and 2027</p>
+        </a></li>
+      <li><a href="maxshroom/">
+          <img src="thumbs/maxshroom.webp" width="1200" height="750" alt="">
+          <h2>Max shrooms</h2>
+          <p>2026, all stops</p>
+        </a></li>
+    </ul>
+    <h2>Prompt</h2>
+    <code>
+          Create a 2026/2027 new years eve website that looks back on the year of 2026. You are free to look up any major events that you wish to feature for each month.
+  
+  There's no guidelines how to create it, you are free to explore, just make it visually engaging and unique.
+  
+  There's just one photo you should include part of this task:
+  
+  https://unsplash.com/photos/people-near-train-station-dmH3NWhYTHQ
+  
+      </code>
+  </main>
+</body>
+
+</html>

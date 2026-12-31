@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The last train out of 2026</title>
+<meta name="description" content="Ride through twelve months of 2026 and arrive in time for midnight.">
+<meta name="theme-color" content="#1c3338">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231d2250' d='M2 8h18c6 0 10 8 10 14H2z'/%3E%3Cpath fill='%23f2b632' d='M20 8c6 0 10 8 10 14h-8z'/%3E%3Cpath fill='%23ffe3a1' d='M5 11h5v5H5zm7 0h5v5h-5z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/station.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="ride">
+<div id="stage">
+  <canvas id="world" aria-hidden="true"></canvas>
+
+  <div id="boards">
+    <section class="board" id="january" aria-label="January">
+      <h2>The high seas get a law of their own</h2>
+      <p>On 17 January the High Seas Treaty took effect. For the first time, countries can create protected areas in the half of the planet that belongs to nobody.</p>
+      <ul>
+        <li><b>1 Jan</b> Bulgaria starts paying in euros.</li>
+        <li><b>3 Jan</b> US forces strike Venezuela and capture Nicolás Maduro.</li>
+        <li><b>28 Jan</b> Sarah Mullally becomes the first woman to serve as Archbishop of Canterbury.</li>
+      </ul>
+      <a href="https://oceana.org/press-releases/high-seas-treaty-enters-into-force/">Source: Oceana</a>
+    </section>
+
+    <section class="board" id="february" aria-label="February">
+      <h2>Klæbo enters six races, wins six golds</h2>
+      <p>Johannes Høsflot Klæbo swept every men’s cross-country event at the Milano Cortina Winter Olympics. Norway went home with 18 golds, more than anyone else.</p>
+      <ul>
+        <li><b>5 Feb</b> New START, the last US–Russia nuclear arms treaty, expires.</li>
+        <li><b>8 Feb</b> Sanae Takaichi wins a landslide in Japan.</li>
+        <li><b>28 Feb</b> The US and Israel attack Iran. Ali Khamenei is killed.</li>
+      </ul>
+      <a href="https://www.cbssports.com/olympics/news/2026-winter-olympics-medal-count">Source: CBS Sports</a>
+    </section>
+
+    <section class="board" id="march" aria-label="March">
+      <h2>The Strait of Hormuz goes quiet</h2>
+      <p>With Iran at war, one of the world’s busiest oil routes shut. In the first days alone, at least 150 tankers dropped anchor and waited. The price of fuel did not.</p>
+      <ul>
+        <li><b>5 Mar</b> Balen Shah’s party wins Nepal’s election in a landslide.</li>
+        <li><b>8 Mar</b> India take their third men’s T20 World Cup.</li>
+        <li><b>16 Mar</b> An airstrike on a Kabul hospital kills at least 400 people.</li>
+      </ul>
+      <a href="https://www.marineinsight.com/150-crude-carriers-lng-ships-drop-anchor-outside-hormuz-strait-as-us-iran-war-escalates/">Source: Marine Insight</a>
+    </section>
+
+    <section class="board" id="april" aria-label="April">
+      <h2>Four people go round the Moon</h2>
+      <p>Artemis II left on 1 April, the first crew to head for the Moon since 1972. Wiseman, Glover, Koch and Hansen got 252,756 miles from home, farther than anyone before them.</p>
+      <ul>
+        <li><b>7 Apr</b> The US and Iran agree a two-week ceasefire.</li>
+        <li><b>12 Apr</b> Hungary votes out Viktor Orbán after 16 years.</li>
+        <li><b>26 Apr</b> Sabastian Sawe runs the London Marathon in 1:59:30.</li>
+      </ul>
+      <a href="https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/">Source: NASA</a>
+    </section>
+
+    <section class="board" id="may" aria-label="May">
+      <h2>Bangaranga!</h2>
+      <p>Nobody had Bulgaria down as a favourite. Then Dara took the stage in Vienna, won both the juries and the public, and gave her country its first Eurovision title.</p>
+      <ul>
+        <li><b>1 May</b> The United Arab Emirates leaves OPEC.</li>
+        <li><b>16 May</b> Ebola in DR Congo and Uganda is declared a global health emergency.</li>
+        <li><b>22 May</b> The first of the summer’s deadly heatwaves reaches Europe.</li>
+      </ul>
+      <a href="https://eurovisionworld.com/esc/bulgaria-wins-the-eurovision-song-contest-2026">Source: Eurovisionworld</a>
+    </section>
+
+    <section class="board" id="june" aria-label="June">
+      <h2>Gaudí’s tallest tower opens</h2>
+      <p>On 10 June, a hundred years to the day after Antoni Gaudí died, the Sagrada Família’s central tower was blessed. At 172.5 metres, it tops the tallest church in the world.</p>
+      <ul>
+        <li><b>11 Jun</b> The first 48-team World Cup kicks off.</li>
+        <li><b>12 Jun</b> SpaceX goes public and Elon Musk becomes the first trillionaire.</li>
+        <li><b>24 Jun</b> Twin earthquakes devastate western Venezuela.</li>
+      </ul>
+      <a href="https://www.euronews.com/culture/2026/06/11/sagrada-familia-opens-new-tower-before-120000-people">Source: Euronews</a>
+    </section>
+
+    <section class="board" id="july" aria-label="July">
+      <h2>Spain 1, Argentina 0</h2>
+      <p>It took until the 106th minute. Ferran Torres scored the only goal of the final on 19 July, and Spain now hold the men’s and women’s World Cups at the same time.</p>
+      <ul>
+        <li><b>18 Jul</b> Josh Kerr runs a 3:42.66 mile, beating a record from 1999.</li>
+        <li><b>20 Jul</b> Andy Burnham becomes UK prime minister.</li>
+        <li><b>22 Jul</b> Wildfires begin to force 300,000 people from homes in France, Spain and Portugal.</li>
+      </ul>
+      <a href="https://www.espn.com/story/_/id/49397462">Source: ESPN</a>
+    </section>
+
+    <section class="board" id="august" aria-label="August">
+      <h2>Millions stop to watch the Sun go out</h2>
+      <p>On 12 August the Moon’s shadow crossed Greenland, Iceland and Spain. Totality came just before sunset and lasted about a minute. Pharmacies ran out of eclipse glasses.</p>
+      <ul>
+        <li><b>26 Aug</b> A glacier collapse floods the Nepal–Tibet border, killing thousands.</li>
+        <li><b>28 Aug</b> King Harald V of Norway dies. Haakon succeeds him.</li>
+        <li><b>30 Aug</b> NASA launches the Roman Space Telescope.</li>
+      </ul>
+      <a href="https://www.npr.org/2026/08/13/g-s1-138556/spain-solar-eclipse">Source: NPR</a>
+    </section>
+
+    <section class="board" id="september" aria-label="September">
+      <h2>Hello, new cat</h2>
+      <p>The tilcayo is smaller than a house cat and lives in Bolivia’s cloud forest. Locals knew it all along. Science caught up in September, naming its first new living cat in a century.</p>
+      <ul>
+        <li><b>4 Sep</b> The UN backs maps that show Africa at its true size.</li>
+        <li><b>22 Sep</b> Denmark, Greenland and the US sign an Arctic security deal.</li>
+        <li><b>28 Sep</b> Starship reaches orbit.</li>
+      </ul>
+      <a href="https://www.nationalgeographic.com/animals/article/meet-the-first-new-cat-species-discovered-in-100-years">Source: National Geographic</a>
+    </section>
+
+    <section class="board" id="october" aria-label="October">
+      <h2>The leap second runs out of time</h2>
+      <p>On 15 October the world’s timekeepers voted to stop adding leap seconds from May 2027. The clocks can drift by up to an hour first, which should take centuries.</p>
+      <ul>
+        <li><b>8 Oct</b> Poet Anne Carson wins the Nobel Prize in Literature.</li>
+        <li><b>9 Oct</b> The Nobel Peace Prize goes to jurist Navi Pillay.</li>
+        <li><b>25 Oct</b> Lula wins a fourth term in Brazil.</li>
+      </ul>
+      <a href="https://www.euronews.com/next/2026/10/16/global-timekeeping-rules-change-leap-second-scrapped-from-2027">Source: Euronews</a>
+    </section>
+
+    <section class="board" id="november" aria-label="November">
+      <h2>Voyager 1 is a whole day away</h2>
+      <p>On 18 November it became the first thing we’ve made to get one light-day from Earth. Say hello, and it hears you tomorrow. It took 49 years to get there.</p>
+      <ul>
+        <li><b>3 Nov</b> Democrats win both the US House and Senate.</li>
+        <li><b>19 Nov</b> Grand Theft Auto VI finally comes out.</li>
+        <li><b>21 Nov</b> A computer-checked proof of the Riemann hypothesis is certified.</li>
+      </ul>
+      <a href="https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/">Source: NASA JPL</a>
+    </section>
+
+    <section class="board" id="december" aria-label="December">
+      <h2>The biggest Moon of the year, right on time</h2>
+      <p>The full Moon of 23–24 December was the closest since 2018. Whatever else the year had been, it was a good night to look up.</p>
+      <ul>
+        <li><b>3 Dec</b> This El Niño is declared the strongest on record.</li>
+        <li><b>16 Dec</b> India and the EU sign a trade deal covering two billion people.</li>
+        <li><b>28 Dec</b> The US launches strikes on Cuba.</li>
+      </ul>
+      <a href="https://www.nationalgeographic.com/science/article/december-2026-supermoon">Source: National Geographic</a>
+    </section>
+  </div>
+
+  <canvas id="front" aria-hidden="true"></canvas>
+  <nav id="train" aria-label="Months"></nav>
+
+  <div id="depart" class="scene">
+    <div class="cam">
+      <div class="photo">
+        <img src="assets/station.jpg" alt="The platform at King’s Cross station in London, with trains on both sides under a curved glass roof" width="3000" height="2000">
+        <canvas class="led l"></canvas><canvas class="led r"></canvas>
+        <div class="paint" aria-hidden="true"><span>2026</span></div>
+      </div>
+      <div class="hang">
+        <h1>The last train out of 2026</h1>
+        <p>One year, twelve stops. We’ll have you back here by midnight.</p>
+        <button type="button" id="go">Board the train</button>
+      </div>
+    </div>
+    <div class="white"></div>
+  </div>
+
+  <div id="arrive" class="scene" inert>
+    <div class="cam">
+      <div class="photo">
+        <img src="assets/station.jpg" alt="The same platform at night" width="3000" height="2000">
+        <div class="night"></div>
+        <div class="glass"><canvas id="sky"></canvas><img src="assets/station.jpg" alt=""></div>
+        <div class="flash"></div>
+        <canvas class="led l"></canvas><canvas class="led r"></canvas>
+        <div class="paint" aria-hidden="true"><span id="paintyear">2026</span></div>
+      </div>
+    </div>
+    <div class="hang">
+      <h2 id="endtitle">2026 terminates here</h2>
+      <canvas id="count" role="img" aria-label="Countdown to midnight"></canvas>
+      <p id="endtext">Please take your belongings with you. 2027 leaves from platform 7 at midnight.</p>
+      <button type="button" id="ring">Ring it in early</button>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </div>
+    <div class="foot">
+      <button type="button" id="again">Ride again</button>
+      <button type="button" id="src">Sources</button>
+      <a href="https://unsplash.com/photos/people-near-train-station-dmH3NWhYTHQ">Photo by Michał Parzuchowski, Unsplash</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<dialog id="sources" aria-labelledby="srch">
+  <h2 id="srch">Sources</h2>
+  <p>Each stop links to the source for its main story. The shorter dated entries come from Wikipedia’s <a href="https://en.wikipedia.org/wiki/2026">2026</a> page, read on 31 December 2026, along with these:</p>
+  <ul>
+    <li><a href="https://worldathletics.org/news/report/sawe-two-hour-assefa-world-record-london-marathon">World Athletics on the London Marathon</a></li>
+    <li><a href="https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude">The Next Web on the Riemann hypothesis proof</a>, which was checked by computer and has not yet been peer reviewed</li>
+    <li><a href="https://www.usnews.com/news/national-news/articles/2026-midterm-results-which-races-are-still-undecided">U.S. News on the midterm results</a></li>
+    <li><a href="https://www.nobelprize.org/all-nobel-prizes-2026/">The Nobel Prizes of 2026</a></li>
+  </ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script src="scenes.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

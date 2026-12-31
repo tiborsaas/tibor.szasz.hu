@@ -1,0 +1,247 @@
+{
+  "generated_at_utc": "2026-11-29T20:20:19.060747+00:00",
+  "schema_version": "1.1.0",
+  "dataset": {
+    "id": "grh-compact",
+    "label": "GRH Compact Edition",
+    "short_label": "Compact",
+    "lean_version": "Lean v4.35.0",
+    "description": "Compact rewriting of the RH/GRH proof (~76k code lines)"
+  },
+  "edge_direction_convention": "source -> target means `source` feeds into / is imported by `target` (bottom-up proof flow from foundations toward Main).",
+  "totals": {
+    "modules": 794,
+    "loc": 112827,
+    "non_blank_loc": 95030,
+    "code_loc": 76149,
+    "byte_size": 7420187,
+    "theorem_lemma": 7088,
+    "def_types": 3845,
+    "internal_imports": 1398,
+    "max_topo_depth": 54
+  },
+  "component_counts": {
+    "macro_components": 39,
+    "macro_edges": 230,
+    "meso_components": 351,
+    "meso_edges": 989
+  },
+  "normalization_bounds": {
+    "macro": {
+      "reasoning": {
+        "constructive_term_ratio": {
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.55672,
+          "std": 0.152252
+        },
+        "algebraic_rewrite": {
+          "min": 0.0,
+          "max": 288.956127,
+          "mean": 210.988894,
+          "std": 58.580519
+        },
+        "analytic_bounds": {
+          "min": 0.0,
+          "max": 200.0,
+          "mean": 32.902956,
+          "std": 41.617367
+        },
+        "case_branching": {
+          "min": 0.0,
+          "max": 222.222222,
+          "mean": 113.351214,
+          "std": 43.374991
+        },
+        "deductive_cadence": {
+          "min": 0.0,
+          "max": 184.313725,
+          "mean": 125.57884,
+          "std": 39.805753
+        },
+        "indirect_classical": {
+          "min": 0.0,
+          "max": 22.222222,
+          "mean": 3.776034,
+          "std": 4.446957
+        },
+        "structural_recursive": {
+          "min": 0.0,
+          "max": 137.724551,
+          "mean": 51.708766,
+          "std": 29.230162
+        },
+        "metaprogramming_accent": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "metrics": {
+        "file_count": {
+          "min": 1.0,
+          "max": 82.0,
+          "mean": 20.358974,
+          "std": 20.911887
+        },
+        "loc": {
+          "min": 29.0,
+          "max": 9502.0,
+          "mean": 2893.0,
+          "std": 2767.277483
+        },
+        "non_blank_loc": {
+          "min": 20.0,
+          "max": 7620.0,
+          "mean": 2436.666667,
+          "std": 2271.451624
+        },
+        "code_loc": {
+          "min": 19.0,
+          "max": 5972.0,
+          "mean": 1952.538462,
+          "std": 1813.496041
+        },
+        "declaration_count": {
+          "min": 1.0,
+          "max": 1220.0,
+          "mean": 280.333333,
+          "std": 330.373552
+        },
+        "topo_depth_median": {
+          "min": 5.0,
+          "max": 53.0,
+          "mean": 23.858974,
+          "std": 11.899121
+        },
+        "rh_core_ratio": {
+          "min": 0.5,
+          "max": 1.0,
+          "mean": 0.987179,
+          "std": 0.079031
+        },
+        "internal_edge_density": {
+          "min": 0.0,
+          "max": 0.6154,
+          "mean": 0.300582,
+          "std": 0.181264
+        },
+        "upstream_cone_files": {
+          "min": 16.0,
+          "max": 794.0,
+          "mean": 369.820513,
+          "std": 228.724431
+        }
+      }
+    },
+    "meso": {
+      "reasoning": {
+        "constructive_term_ratio": {
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.471117,
+          "std": 0.270737
+        },
+        "algebraic_rewrite": {
+          "min": 0.0,
+          "max": 387.096774,
+          "mean": 215.867204,
+          "std": 70.255025
+        },
+        "analytic_bounds": {
+          "min": 0.0,
+          "max": 457.627119,
+          "mean": 26.053023,
+          "std": 45.508618
+        },
+        "case_branching": {
+          "min": 0.0,
+          "max": 458.823529,
+          "mean": 116.566413,
+          "std": 65.236404
+        },
+        "deductive_cadence": {
+          "min": 0.0,
+          "max": 305.882353,
+          "mean": 124.387419,
+          "std": 57.655412
+        },
+        "indirect_classical": {
+          "min": 0.0,
+          "max": 64.516129,
+          "mean": 3.013414,
+          "std": 6.85918
+        },
+        "structural_recursive": {
+          "min": 0.0,
+          "max": 253.623188,
+          "mean": 52.312034,
+          "std": 39.649937
+        },
+        "metaprogramming_accent": {
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "metrics": {
+        "file_count": {
+          "min": 1.0,
+          "max": 19.0,
+          "mean": 2.262108,
+          "std": 3.060588
+        },
+        "loc": {
+          "min": 20.0,
+          "max": 2179.0,
+          "mean": 321.444444,
+          "std": 388.108205
+        },
+        "non_blank_loc": {
+          "min": 15.0,
+          "max": 1809.0,
+          "mean": 270.740741,
+          "std": 312.562324
+        },
+        "code_loc": {
+          "min": 11.0,
+          "max": 1484.0,
+          "mean": 216.948718,
+          "std": 248.189484
+        },
+        "declaration_count": {
+          "min": 1.0,
+          "max": 356.0,
+          "mean": 31.148148,
+          "std": 53.564464
+        },
+        "topo_depth_median": {
+          "min": 1.5,
+          "max": 53.0,
+          "mean": 24.873219,
+          "std": 13.137787
+        },
+        "rh_core_ratio": {
+          "min": 0.5,
+          "max": 1.0,
+          "mean": 0.998575,
+          "std": 0.02665
+        },
+        "internal_edge_density": {
+          "min": 0.0,
+          "max": 0.4615,
+          "mean": 0.04121,
+          "std": 0.09266
+        },
+        "upstream_cone_files": {
+          "min": 3.0,
+          "max": 794.0,
+          "mean": 208.712251,
+          "std": 189.610982
+        }
+      }
+    }
+  }
+}

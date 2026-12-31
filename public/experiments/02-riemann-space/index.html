@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,27 +12,34 @@
       var saved = localStorage.getItem("color-scheme");
       var resolved = (qScheme === "light" || qScheme === "dark") ? qScheme : (saved || "light dark");
       document.querySelector('meta[name="color-scheme"]').content = resolved;
-    } catch (e) {}
+    } catch (e) { }
   </script>
   <title>riemann-space — Comparative Proof Artworks</title>
   <link rel="stylesheet" href="./shared/theme.css">
   <link rel="stylesheet" href="./index.css">
 </head>
+
 <body>
   <div class="catalog-shell">
     <header class="catalog-header">
       <div class="catalog-title-block">
-        <div class="catalog-kicker">MULTI-CODEBASE ARTWORK SUITE · LEAN 4 RH / GRH</div>
-        <h1 class="catalog-title" id="series-title">riemann-space</h1>
-        <p class="catalog-sub" id="series-subtitle">Comparative Cartographic &amp; Abstract Artworks of Lean 4 Riemann Hypothesis Proofs</p>
+        <h1 class="catalog-title" id="series-title">Riemann space</h1>
+        <p class="catalog-sub" id="series-subtitle">Abstract artwork experiments of the Riemann
+          Hypothesis Lean Proofs</p>
       </div>
       <div class="catalog-actions">
         <button type="button" class="tb-btn" id="btn-theme" title="Switch paper/obsidian polarity">
-          <span class="theme-label-dark">Obsidian</span>
-          <span class="theme-label-light">Vellum</span>
+          <span class="theme-label-dark">Dark mode</span>
+          <span class="theme-label-light">Light mode</span>
         </button>
       </div>
     </header>
+
+    <section class="compare-strip columns">
+      <p>This project is about visualization of the Riemann hypothesis proofs. When Alpoge dropped the 17 million line
+        Lean 4 proofs it created massive ripples in the tech and scientific community, because how can anyone possibly
+        understand a massive codebase like this, let alone the mathematical logic behind the proof.</p>
+    </section>
 
     <section class="compare-strip" id="compare-strip" aria-label="Corpus comparison summary">
       <div class="compare-loading">Loading extracted proof datasets…</div>
@@ -42,8 +50,9 @@
     </main>
 
     <footer class="catalog-footer">
-      <span>DATASETS: <code>datasets/original/</code> · <code>datasets/grh-compact/</code></span>
-      <span>FORMAT: <code>viz/01-[name]</code> · SIDE-BY-SIDE COMPARISON SUPPORTED</span>
+      <span>DATASETS:
+        <code><a href="https://github.com/homeowmorphism/riemann-hypothesis-original">original</a></code> ·
+        <code><a href="https://github.com/lsernau/grh-lean/tree/main">grh-compact</a></code></span>
     </footer>
   </div>
 
@@ -74,7 +83,7 @@
           <line x1="186" y1="68" x2="186" y2="34" stroke="currentColor" stroke-width="1.1"/>
           <polygon points="186,28 190,36 182,36" fill="currentColor"/>
         </svg>`,
-      "03-neobrutalist-blocks": `
+      "05-neobrutalist-blocks": `
         <svg viewBox="0 0 240 120" width="240" height="120" aria-hidden="true">
           <rect x="28" y="24" width="46" height="72" fill="none" stroke="currentColor" stroke-width="2.5"/>
           <rect x="33" y="29" width="46" height="72" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
@@ -98,7 +107,7 @@
           <rect x="166" y="30" width="44" height="32" fill="url(#op4v)"/>
           <rect x="30" y="14" width="180" height="12" fill="url(#op4v)"/>
         </svg>`,
-      "05-riemann-globe": `
+      "03-riemann-globe": `
         <svg viewBox="0 0 240 120" width="240" height="120" aria-hidden="true">
           <circle cx="120" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
           <ellipse cx="120" cy="60" rx="22" ry="44" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.65"/>
@@ -117,11 +126,8 @@
     async function loadSeries() {
       const [reg, { catalog, comparison }] = await Promise.all([
         fetch("./registry.json").then((r) => r.json()),
-        loadCatalog("../datasets")
+        loadCatalog("./datasets")
       ]);
-
-      document.getElementById("series-title").textContent = reg.series_title;
-      document.getElementById("series-subtitle").textContent = reg.subtitle;
 
       const strip = document.getElementById("compare-strip");
       const dsCards = catalog.datasets
@@ -144,43 +150,22 @@
         )
         .join("");
 
-      let deltaHtml = "";
-      if (comparison?.pairwise) {
-        const sc = comparison.pairwise.scale_comparison;
-        const ont = comparison.pairwise.ontology_comparison;
-        const a = comparison.pairwise.baseline_id;
-        const b = comparison.pairwise.target_id;
-        deltaHtml = `
-          <div class="ds-card ds-delta">
-            <div class="ds-head">
-              <span class="ds-id">SIMPLIFICATION DELTA</span>
-              <span class="ds-ver">${a} → ${b}</span>
-            </div>
-            <div class="ds-title">${sc.code_loc.factor_a_over_b}× Code Compression · ${sc.modules.factor_a_over_b}× Fewer Files</div>
-            <div class="ds-metrics">
-              <span><strong>${sc.internal_imports.factor_a_over_b}×</strong> fewer imports</span>
-              <span><strong>${sc.max_topo_depth.factor_a_over_b}×</strong> shallower</span>
-              <span>Term mode <strong>${(ont[a].term_mode_ratio * 100).toFixed(0)}% → ${(ont[b].term_mode_ratio * 100).toFixed(0)}%</strong></span>
-              <span>Instances <strong>${(ont[a].instance_ratio * 100).toFixed(1)}% → ${(ont[b].instance_ratio * 100).toFixed(1)}%</strong></span>
-            </div>
-          </div>`;
-      }
-      strip.innerHTML = dsCards + deltaHtml;
+      strip.innerHTML = dsCards;
 
       const grid = document.getElementById("plate-grid");
       grid.innerHTML = reg.plates
         .map((p) => {
-          const isPlate03 = p.slug === "03-neobrutalist-blocks";
-          const qOrig = isPlate03 ? "?dataset=first" : "?dataset=original";
-          const qComp = isPlate03 ? "?dataset=new" : "?dataset=grh-compact";
-          const qBoth = isPlate03 ? "?dataset=both" : "?dataset=compare";
+          const isNeobrutalist = p.slug === "05-neobrutalist-blocks";
+          const qOrig = isNeobrutalist ? "?dataset=first" : "?dataset=original";
+          const qComp = isNeobrutalist ? "?dataset=new" : "?dataset=grh-compact";
+          const qBoth = isNeobrutalist ? "?dataset=both" : "?dataset=compare";
           return `
           <article class="plate-card">
             <div class="plate-head">
               <span class="plate-num">PLATE ${p.number}</span>
-              <code class="plate-slug">viz/${p.slug}</code>
+              <code class="plate-slug">${p.slug}</code>
             </div>
-            <div class="plate-emblem">${EMBLEMS[p.slug] || ""}</div>
+            <a class="plate-emblem" href="${p.path}${qBoth}" aria-label="Open ${p.title}">${EMBLEMS[p.slug] || ""}</a>
             <h2 class="plate-title">${p.title}</h2>
             <div class="plate-medium">${p.medium}</div>
             <p class="plate-summary">${p.summary}</p>
@@ -200,4 +185,5 @@
     loadSeries();
   </script>
 </body>
+
 </html>

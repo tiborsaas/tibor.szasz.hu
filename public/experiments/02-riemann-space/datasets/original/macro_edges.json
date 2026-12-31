@@ -1,0 +1,2198 @@
+[
+  {
+    "source": "Formalism",
+    "target": "Development.AbelianVarietyTheory",
+    "raw_import_count": 39772,
+    "unique_source_files": 2978,
+    "unique_target_files": 19016,
+    "funnel_ratio": 6.3855,
+    "reverse_import_count": 18,
+    "reciprocity": 0.0005,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Formalism.SharpRestriction.Divisibility.GeneratorPowers.ThExprUniqOfChartIndep2",
+        "imported_by_count": 869
+      },
+      {
+        "module": "Formalism.LocalRingCardinality.AdicCompletionLocal.LocTied",
+        "imported_by_count": 738
+      },
+      {
+        "module": "Formalism.LocalRingCardinality.RhoDetPrimeEqMuTildeMulChiPow",
+        "imported_by_count": 723
+      }
+    ]
+  },
+  {
+    "source": "ReciprocityTheory",
+    "target": "Development.AbelianVarietyTheory",
+    "raw_import_count": 31669,
+    "unique_source_files": 1050,
+    "unique_target_files": 12068,
+    "funnel_ratio": 11.4933,
+    "reverse_import_count": 2,
+    "reciprocity": 0.0001,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.ExtensionDescent.UnifUniqSt",
+        "imported_by_count": 2283
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.UniformisationConclusion",
+        "imported_by_count": 2008
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.ExtensionDescent.SecBaseChangeAnySt",
+        "imported_by_count": 1337
+      }
+    ]
+  },
+  {
+    "source": "Development.AbelianVarietyTheory",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 11790,
+    "unique_source_files": 6616,
+    "unique_target_files": 5995,
+    "funnel_ratio": 0.9061,
+    "reverse_import_count": 744,
+    "reciprocity": 0.0631,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.Divisors.IsRecTLocRecT",
+        "imported_by_count": 65
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.Divisors.DivisorSupportCondition",
+        "imported_by_count": 55
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.Divisors.DiscreteSeriesHermitianUnique",
+        "imported_by_count": 46
+      }
+    ]
+  },
+  {
+    "source": "Development.AbelianVarietyTheory",
+    "target": "Development.AutomorphicSpectrum",
+    "raw_import_count": 7076,
+    "unique_source_files": 1720,
+    "unique_target_files": 3133,
+    "funnel_ratio": 1.8215,
+    "reverse_import_count": 30,
+    "reciprocity": 0.0042,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AbelianVarietyTheory.PublishedTheorems.Divisors\u2082.IrreducibleAdmissibleGL",
+        "imported_by_count": 215
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.Uniformization.PointEqOfSubsingleton",
+        "imported_by_count": 177
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.PublishedTheorems.AutomorphicForms\u2082.CuspDiscreteDecompositionGL",
+        "imported_by_count": 122
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicSpectrum",
+    "target": "Development.WeilBound",
+    "raw_import_count": 6183,
+    "unique_source_files": 3457,
+    "unique_target_files": 1731,
+    "funnel_ratio": 0.5007,
+    "reverse_import_count": 6148,
+    "reciprocity": 0.9943,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicSpectrum.Definitions.GlobalGeometry.BdryChart",
+        "imported_by_count": 43
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Definitions.GlobalGeometry.GlueApplyOfNotInFibre",
+        "imported_by_count": 42
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Statements.TowerExistence.GoodTowerExistsX",
+        "imported_by_count": 39
+      }
+    ]
+  },
+  {
+    "source": "Development.WeilBound",
+    "target": "Development.AutomorphicSpectrum",
+    "raw_import_count": 6148,
+    "unique_source_files": 1005,
+    "unique_target_files": 4804,
+    "funnel_ratio": 4.7801,
+    "reverse_import_count": 6183,
+    "reciprocity": 0.9943,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.CechPairings.Imports",
+        "imported_by_count": 209
+      },
+      {
+        "module": "Development.WeilBound.RepresentationTheoryGL.RegularisedSiegelWeil.ThetaIdempotents.HeckeEta",
+        "imported_by_count": 153
+      },
+      {
+        "module": "Development.WeilBound.CoreStatements.TemperedRepresentationTheory.PlaneSupports.PlaneSupp",
+        "imported_by_count": 104
+      }
+    ]
+  },
+  {
+    "source": "ReciprocityTheory",
+    "target": "Development.AutomorphicSpectrum",
+    "raw_import_count": 5165,
+    "unique_source_files": 319,
+    "unique_target_files": 2711,
+    "funnel_ratio": 8.4984,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.BlowupProjections.BlowupProjStatement",
+        "imported_by_count": 495
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.InterSt",
+        "imported_by_count": 427
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.InterNamed",
+        "imported_by_count": 332
+      }
+    ]
+  },
+  {
+    "source": "Development.AbelianVarietyTheory",
+    "target": "Development.WeilBound",
+    "raw_import_count": 5157,
+    "unique_source_files": 2214,
+    "unique_target_files": 1750,
+    "funnel_ratio": 0.7904,
+    "reverse_import_count": 48,
+    "reciprocity": 0.0093,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.Divisors.IsEtCoord",
+        "imported_by_count": 146
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.Divisors.ExistsIsLogMult",
+        "imported_by_count": 82
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.SumOrdSubOneLeOrdWedgeDifferentials",
+        "imported_by_count": 82
+      }
+    ]
+  },
+  {
+    "source": "GroundTheory",
+    "target": "Development.AutomorphicSpectrum",
+    "raw_import_count": 4293,
+    "unique_source_files": 1240,
+    "unique_target_files": 1942,
+    "funnel_ratio": 1.5661,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "GroundTheory.HeightsAndTheta.Heights.DiscreteValuationNumbers.StatementsFlagIndependence",
+        "imported_by_count": 173
+      },
+      {
+        "module": "GroundTheory.HeightsAndTheta.Heights.KernelsLattice",
+        "imported_by_count": 163
+      },
+      {
+        "module": "GroundTheory.HeightsAndTheta.Heights.LatticeLemmas.StatementsBundles",
+        "imported_by_count": 124
+      }
+    ]
+  },
+  {
+    "source": "GroundTheory",
+    "target": "Development.WeilBound",
+    "raw_import_count": 1452,
+    "unique_source_files": 952,
+    "unique_target_files": 479,
+    "funnel_ratio": 0.5032,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "GroundTheory.HeightsAndTheta.Heights.DiscreteValuationNumbers.StatementsFlagIndependence",
+        "imported_by_count": 26
+      },
+      {
+        "module": "GroundTheory.HeightsAndTheta.Heights.Regularisation.BoundedStatements",
+        "imported_by_count": 25
+      },
+      {
+        "module": "GroundTheory.HeightsAndTheta.Heights.Antisymmetric.Statements",
+        "imported_by_count": 20
+      }
+    ]
+  },
+  {
+    "source": "Development.WeilBound",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 1444,
+    "unique_source_files": 903,
+    "unique_target_files": 991,
+    "funnel_ratio": 1.0975,
+    "reverse_import_count": 78,
+    "reciprocity": 0.054,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.WeilBound.RepresentationTheoryGL.TwistedFactors.SelmerRankBounds.EllipticityFromProductFormula",
+        "imported_by_count": 45
+      },
+      {
+        "module": "Development.WeilBound.RepresentationTheoryGL.ArchimedeanBaseChange.ArchimedeanBaseChangeProof.ThetaCellCovers.KernelDiagonalIntegrableHolds",
+        "imported_by_count": 41
+      },
+      {
+        "module": "Development.WeilBound.CoreStatements.PublishedTheorems.JacquetShalikaRigidity.JacquetShalikaRigidity",
+        "imported_by_count": 30
+      }
+    ]
+  },
+  {
+    "source": "Development.AbelianVarietyTheory",
+    "target": "CompanionTheory",
+    "raw_import_count": 1222,
+    "unique_source_files": 442,
+    "unique_target_files": 545,
+    "funnel_ratio": 1.233,
+    "reverse_import_count": 590,
+    "reciprocity": 0.4828,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.Jets.SumIoPr",
+        "imported_by_count": 167
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Proofs.AbelianSchemeLawProofs.GlobalFnsHolds",
+        "imported_by_count": 23
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.StarDepthToFunNonneg",
+        "imported_by_count": 23
+      }
+    ]
+  },
+  {
+    "source": "ReciprocityTheory",
+    "target": "GroundTheory",
+    "raw_import_count": 1161,
+    "unique_source_files": 215,
+    "unique_target_files": 716,
+    "funnel_ratio": 3.3302,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.InterSt",
+        "imported_by_count": 46
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.InterDivSupp",
+        "imported_by_count": 44
+      },
+      {
+        "module": "ReciprocityTheory.AnalyticForms.PotentialTheory.PshShiftA",
+        "imported_by_count": 42
+      }
+    ]
+  },
+  {
+    "source": "CompanionTheory",
+    "target": "Development.AutomorphicSpectrum",
+    "raw_import_count": 1035,
+    "unique_source_files": 242,
+    "unique_target_files": 417,
+    "funnel_ratio": 1.7231,
+    "reverse_import_count": 169,
+    "reciprocity": 0.1633,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "CompanionTheory.SpectralGeometry.CountingDefinitions.AdelicEulerProducts.IsEulerProd",
+        "imported_by_count": 103
+      },
+      {
+        "module": "CompanionTheory.SpectralGeometry.LocalGlobalProofs.AdelicAnalysis.TensorLocallyCompactRingStatement",
+        "imported_by_count": 94
+      },
+      {
+        "module": "CompanionTheory.SpectralGeometry.LocalGlobalProofs.AdelicAnalysis.FiniteAdeleTopologyStatement",
+        "imported_by_count": 44
+      }
+    ]
+  },
+  {
+    "source": "ReciprocityTheory",
+    "target": "Development.WeilBound",
+    "raw_import_count": 969,
+    "unique_source_files": 253,
+    "unique_target_files": 501,
+    "funnel_ratio": 1.9802,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.InterSt",
+        "imported_by_count": 80
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.BlowupProjections.BlowupProjStatement",
+        "imported_by_count": 51
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.UniformisationConclusion",
+        "imported_by_count": 50
+      }
+    ]
+  },
+  {
+    "source": "Formalism",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 948,
+    "unique_source_files": 473,
+    "unique_target_files": 493,
+    "funnel_ratio": 1.0423,
+    "reverse_import_count": 213,
+    "reciprocity": 0.2247,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Formalism.LocalRingCardinality.DataHost",
+        "imported_by_count": 39
+      },
+      {
+        "module": "Formalism.SharpRestriction.RamificationFrobenius.TotientGaloisClasses.HostFacts",
+        "imported_by_count": 28
+      },
+      {
+        "module": "Formalism.SharpRestriction.RamificationFrobenius.TotientGaloisClasses.ConjEMemHostFIff",
+        "imported_by_count": 23
+      }
+    ]
+  },
+  {
+    "source": "GroundTheory",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 914,
+    "unique_source_files": 295,
+    "unique_target_files": 579,
+    "funnel_ratio": 1.9627,
+    "reverse_import_count": 57,
+    "reciprocity": 0.0624,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "GroundTheory.AutomorphicForms.TraceNormComp",
+        "imported_by_count": 50
+      },
+      {
+        "module": "GroundTheory.GlobalFields.TateThesis.AdeleScaling",
+        "imported_by_count": 32
+      },
+      {
+        "module": "GroundTheory.AutomorphicForms.CuspidalDiscreteness.CuspFormsHeight",
+        "imported_by_count": 26
+      }
+    ]
+  },
+  {
+    "source": "GroundTheory",
+    "target": "Development.AbelianVarietyTheory",
+    "raw_import_count": 855,
+    "unique_source_files": 164,
+    "unique_target_files": 578,
+    "funnel_ratio": 3.5244,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "GroundTheory.AutomorphicForms.MultiplicityOne.Injective",
+        "imported_by_count": 124
+      },
+      {
+        "module": "GroundTheory.GlobalFields.IdeleGroups.IdeleNorms",
+        "imported_by_count": 44
+      },
+      {
+        "module": "GroundTheory.AutomorphicForms.GKModules.Casimir",
+        "imported_by_count": 42
+      }
+    ]
+  },
+  {
+    "source": "Formalism",
+    "target": "Development.AutomorphicSpectrum",
+    "raw_import_count": 851,
+    "unique_source_files": 220,
+    "unique_target_files": 470,
+    "funnel_ratio": 2.1364,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Formalism.LocalToGlobal.ProjectiveLattices.CompHt",
+        "imported_by_count": 67
+      },
+      {
+        "module": "Formalism.RealPlaceAnalysis.ThirdArithmeticHolds",
+        "imported_by_count": 53
+      },
+      {
+        "module": "Formalism.LocalToGlobal.BesselHermitianTheta.LemmasWeil",
+        "imported_by_count": 53
+      }
+    ]
+  },
+  {
+    "source": "PositivityTheory",
+    "target": "Development.AutomorphicSpectrum",
+    "raw_import_count": 818,
+    "unique_source_files": 44,
+    "unique_target_files": 723,
+    "funnel_ratio": 16.4318,
+    "reverse_import_count": 120,
+    "reciprocity": 0.1467,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "PositivityTheory.AutomorphicForms.PublishedInputs.CuspidalContinuity.ArchimedeanCuspidal.KFiniteVectors.KFiniteThetaLifts.RationalPrimesBelowPlaces",
+        "imported_by_count": 160
+      },
+      {
+        "module": "PositivityTheory.AutomorphicForms.PublishedInputs.CuspidalContinuity.ArchimedeanCuspidal.VerticalStrips.UnramifiedEulerProductIntegral",
+        "imported_by_count": 128
+      },
+      {
+        "module": "PositivityTheory.AutomorphicForms.PublishedInputs.CuspidalContinuity.ArchimedeanCuspidal.SquareIntegrable.SSmooth",
+        "imported_by_count": 81
+      }
+    ]
+  },
+  {
+    "source": "Formalism",
+    "target": "CompanionTheory",
+    "raw_import_count": 762,
+    "unique_source_files": 336,
+    "unique_target_files": 388,
+    "funnel_ratio": 1.1548,
+    "reverse_import_count": 1,
+    "reciprocity": 0.0013,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Formalism.RealPlaceAnalysis.ThirdArithmeticHolds",
+        "imported_by_count": 59
+      },
+      {
+        "module": "Formalism.RealPlaceAnalysis.StatementE",
+        "imported_by_count": 39
+      },
+      {
+        "module": "Formalism.RealPlaceAnalysis.StatementKT",
+        "imported_by_count": 35
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "Development.AbelianVarietyTheory",
+    "raw_import_count": 744,
+    "unique_source_files": 467,
+    "unique_target_files": 421,
+    "funnel_ratio": 0.9015,
+    "reverse_import_count": 11790,
+    "reciprocity": 0.0631,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.CyclotomicBounds.RamifiedDiscriminants.OffSmall",
+        "imported_by_count": 20
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.CMTraceForms.Places",
+        "imported_by_count": 14
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.CyclotomicBounds.RamifiedDiscriminants.FunKit",
+        "imported_by_count": 13
+      }
+    ]
+  },
+  {
+    "source": "Development.EtaleCohomology",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 694,
+    "unique_source_files": 536,
+    "unique_target_files": 164,
+    "funnel_ratio": 0.306,
+    "reverse_import_count": 18,
+    "reciprocity": 0.0259,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Development.EtaleCohomology.EtaleSheaves.H0TwistOverClosedField",
+        "imported_by_count": 31
+      },
+      {
+        "module": "Development.EtaleCohomology.EtaleTrace.LRingPf",
+        "imported_by_count": 15
+      },
+      {
+        "module": "Development.EtaleCohomology.EtaleTrace.LPdCut",
+        "imported_by_count": 13
+      }
+    ]
+  },
+  {
+    "source": "Formalism",
+    "target": "Lemmata",
+    "raw_import_count": 634,
+    "unique_source_files": 270,
+    "unique_target_files": 18,
+    "funnel_ratio": 0.0667,
+    "reverse_import_count": 118,
+    "reciprocity": 0.1861,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Formalism.LocalRingCardinality.DataSpaces",
+        "imported_by_count": 9
+      },
+      {
+        "module": "Formalism.LocalRingCardinality.Params",
+        "imported_by_count": 8
+      },
+      {
+        "module": "Formalism.LocalRingCardinality.DataCoeff",
+        "imported_by_count": 8
+      }
+    ]
+  },
+  {
+    "source": "CompanionTheory",
+    "target": "Development.AbelianVarietyTheory",
+    "raw_import_count": 590,
+    "unique_source_files": 96,
+    "unique_target_files": 459,
+    "funnel_ratio": 4.7812,
+    "reverse_import_count": 1222,
+    "reciprocity": 0.4828,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "CompanionTheory.EightfoldTheory.VariationTheory.AutomorphicForms.Newform",
+        "imported_by_count": 248
+      },
+      {
+        "module": "CompanionTheory.HarishChandraModules.LowKTypeMultiplicity.DiscreteSeriesCharacters.DiscreteSeriesInfinitesimalCharacter",
+        "imported_by_count": 42
+      },
+      {
+        "module": "CompanionTheory.HarishChandraModules.LowKTypeMultiplicity.EigenspaceCyclicDensity.LowKMultOneP",
+        "imported_by_count": 40
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicSpectrum",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 422,
+    "unique_source_files": 277,
+    "unique_target_files": 200,
+    "funnel_ratio": 0.722,
+    "reverse_import_count": 135,
+    "reciprocity": 0.3199,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.CuspidalSatakeAlmostAll",
+        "imported_by_count": 11
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.GlobalProofs.HasSupportOfIsSubquotientProdIrr",
+        "imported_by_count": 11
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.CuspRapidDecaySiegelGL",
+        "imported_by_count": 10
+      }
+    ]
+  },
+  {
+    "source": "ReciprocityTheory",
+    "target": "Formalism",
+    "raw_import_count": 348,
+    "unique_source_files": 229,
+    "unique_target_files": 225,
+    "funnel_ratio": 0.9825,
+    "reverse_import_count": 266,
+    "reciprocity": 0.7644,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "ReciprocityTheory.Automorphisms.InstMainA",
+        "imported_by_count": 7
+      },
+      {
+        "module": "ReciprocityTheory.ResidueCardinality.ArtinOntoB",
+        "imported_by_count": 7
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.UniformisationConclusion",
+        "imported_by_count": 5
+      }
+    ]
+  },
+  {
+    "source": "Formalism",
+    "target": "Development.WeilBound",
+    "raw_import_count": 285,
+    "unique_source_files": 167,
+    "unique_target_files": 194,
+    "funnel_ratio": 1.1617,
+    "reverse_import_count": 5,
+    "reciprocity": 0.0175,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Formalism.SharpRestriction.GlobalSchurBounds.StandardLattice",
+        "imported_by_count": 15
+      },
+      {
+        "module": "Formalism.LocalToGlobal.ProjectiveLattices.CompHt",
+        "imported_by_count": 10
+      },
+      {
+        "module": "Formalism.SatakeDualWeyl.StatementF",
+        "imported_by_count": 8
+      }
+    ]
+  },
+  {
+    "source": "Development.AbelianVarietyTheory",
+    "target": "Development.EtaleCohomology",
+    "raw_import_count": 280,
+    "unique_source_files": 32,
+    "unique_target_files": 169,
+    "funnel_ratio": 5.2812,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.Divisors.DivisorSupportCondition",
+        "imported_by_count": 123
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.Divisors.SecClass",
+        "imported_by_count": 107
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.Divisors.IndEtOfForallFinset",
+        "imported_by_count": 8
+      }
+    ]
+  },
+  {
+    "source": "Formalism",
+    "target": "ReciprocityTheory",
+    "raw_import_count": 266,
+    "unique_source_files": 137,
+    "unique_target_files": 196,
+    "funnel_ratio": 1.4307,
+    "reverse_import_count": 348,
+    "reciprocity": 0.7644,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Formalism.SharpRestriction.CuspSpanNormBounds.RelevantZeroGramTerms",
+        "imported_by_count": 14
+      },
+      {
+        "module": "Formalism.SharpRestriction.CuspSpanNormBounds.BridgeCSchur",
+        "imported_by_count": 14
+      },
+      {
+        "module": "Formalism.RealPlaceAnalysis.QuotientSettingHolds",
+        "imported_by_count": 9
+      }
+    ]
+  },
+  {
+    "source": "Development.AbelianVarietyTheory",
+    "target": "PositivityTheory",
+    "raw_import_count": 260,
+    "unique_source_files": 90,
+    "unique_target_files": 112,
+    "funnel_ratio": 1.2444,
+    "reverse_import_count": 30,
+    "reciprocity": 0.1154,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.Brauer",
+        "imported_by_count": 66
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.NonGaloisDescent.Langlands",
+        "imported_by_count": 63
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.Divisors.T2SpaceGeneralLinearGroup",
+        "imported_by_count": 7
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "PositivityTheory",
+    "raw_import_count": 249,
+    "unique_source_files": 95,
+    "unique_target_files": 102,
+    "funnel_ratio": 1.0737,
+    "reverse_import_count": 205,
+    "reciprocity": 0.8233,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.RealTransport.RealTransport",
+        "imported_by_count": 63
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.LocIsotypic",
+        "imported_by_count": 63
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.RTwist",
+        "imported_by_count": 5
+      }
+    ]
+  },
+  {
+    "source": "ReciprocityTheory",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 241,
+    "unique_source_files": 121,
+    "unique_target_files": 106,
+    "funnel_ratio": 0.876,
+    "reverse_import_count": 15,
+    "reciprocity": 0.0622,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "ReciprocityTheory.CommutativeAlgebra.SaturatedChains.IsSaturatedChain",
+        "imported_by_count": 32
+      },
+      {
+        "module": "ReciprocityTheory.CommutativeAlgebra.ChainConnInDim",
+        "imported_by_count": 28
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.PullbackSections.NonemptyUnitAt",
+        "imported_by_count": 12
+      }
+    ]
+  },
+  {
+    "source": "Development.DiscreteGroups",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 231,
+    "unique_source_files": 49,
+    "unique_target_files": 109,
+    "funnel_ratio": 2.2245,
+    "reverse_import_count": 1,
+    "reciprocity": 0.0043,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Development.DiscreteGroups.PiInvariants.CompactSupportTwists.PiInvTop",
+        "imported_by_count": 41
+      },
+      {
+        "module": "Development.DiscreteGroups.PiInvariants.CompactSupportTwists.PiVecExHolds",
+        "imported_by_count": 41
+      },
+      {
+        "module": "Development.DiscreteGroups.PiInvariants.CompactSupportTwists.PiSeenA",
+        "imported_by_count": 30
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "Formalism",
+    "raw_import_count": 213,
+    "unique_source_files": 189,
+    "unique_target_files": 157,
+    "funnel_ratio": 0.8307,
+    "reverse_import_count": 948,
+    "reciprocity": 0.2247,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.ConductorsKronecker.Imports",
+        "imported_by_count": 4
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.OrbitLabellings.EvenAddOrderOfHPOfPowLe",
+        "imported_by_count": 4
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.WeightCongruences.IsRootOfIntegral",
+        "imported_by_count": 3
+      }
+    ]
+  },
+  {
+    "source": "PositivityTheory",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 205,
+    "unique_source_files": 112,
+    "unique_target_files": 77,
+    "funnel_ratio": 0.6875,
+    "reverse_import_count": 249,
+    "reciprocity": 0.8233,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "PositivityTheory.AutomorphicForms.PublishedInputs.CuspidalContinuity.ArchimedeanCuspidal.CyclicCharacterEigen.CoefZero",
+        "imported_by_count": 5
+      },
+      {
+        "module": "PositivityTheory.AutomorphicForms.PublishedInputs.RealGaloisRepresentations.IwahoriSphericalTransfer.InertiaLeRangeOfUnramified",
+        "imported_by_count": 4
+      },
+      {
+        "module": "PositivityTheory.AutomorphicForms.PublishedInputs.RealGaloisRepresentations.IwahoriSphericalTransfer.HasFixedOfHasSat",
+        "imported_by_count": 4
+      }
+    ]
+  },
+  {
+    "source": "CompanionTheory",
+    "target": "Development.WeilBound",
+    "raw_import_count": 200,
+    "unique_source_files": 122,
+    "unique_target_files": 89,
+    "funnel_ratio": 0.7295,
+    "reverse_import_count": 22,
+    "reciprocity": 0.11,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "CompanionTheory.AutomorphicTheory.HeckeStandardModules.EqZeroOfCompAt",
+        "imported_by_count": 12
+      },
+      {
+        "module": "CompanionTheory.SpectralGeometry.LocalGlobalProofs.AdelicAnalysis.TensorLocallyCompactRingStatement",
+        "imported_by_count": 9
+      },
+      {
+        "module": "CompanionTheory.SpectralGeometry.CountingDefinitions.AdelicEulerProducts.IsEulerProd",
+        "imported_by_count": 5
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicSpectrum",
+    "target": "CompanionTheory",
+    "raw_import_count": 169,
+    "unique_source_files": 140,
+    "unique_target_files": 77,
+    "funnel_ratio": 0.55,
+    "reverse_import_count": 1035,
+    "reciprocity": 0.1633,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.ProductIrreducibleFiniteLengthStatement",
+        "imported_by_count": 5
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.IsSmoothIterPhi",
+        "imported_by_count": 5
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.ProductIrreducibleAppendEquivStatement",
+        "imported_by_count": 4
+      }
+    ]
+  },
+  {
+    "source": "ReciprocityTheory",
+    "target": "CompanionTheory",
+    "raw_import_count": 154,
+    "unique_source_files": 85,
+    "unique_target_files": 92,
+    "funnel_ratio": 1.0824,
+    "reverse_import_count": 1,
+    "reciprocity": 0.0065,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.RosVal",
+        "imported_by_count": 21
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.IsGrpPullback",
+        "imported_by_count": 10
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.SemiabelianSchemes.AbelianSchemeQuotients.IsAbelianScheme",
+        "imported_by_count": 10
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "Development.AutomorphicSpectrum",
+    "raw_import_count": 135,
+    "unique_source_files": 134,
+    "unique_target_files": 124,
+    "funnel_ratio": 0.9254,
+    "reverse_import_count": 422,
+    "reciprocity": 0.3199,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.EqOneOfPowNear",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.SchwartzBilinear.IntegerSmulEqAlgebraMapSmul",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.ImportsExtraRest",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicSpectrum",
+    "target": "PositivityTheory",
+    "raw_import_count": 120,
+    "unique_source_files": 120,
+    "unique_target_files": 7,
+    "funnel_ratio": 0.0583,
+    "reverse_import_count": 818,
+    "reciprocity": 0.1467,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.SummableLatticeWeightThreeStatement",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.CompactAdelicColumnNormLowerStatement",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.AdelicNormRatVectorBoundStatement",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lemmata",
+    "target": "Formalism",
+    "raw_import_count": 118,
+    "unique_source_files": 118,
+    "unique_target_files": 109,
+    "funnel_ratio": 0.9237,
+    "reverse_import_count": 634,
+    "reciprocity": 0.1861,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lemmata.SecondBlockLemmaA.Imports",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lemmata.AddValuationProducts.AddValProd",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lemmata.GeneralBFactSecondBis.Imports",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Development.AbelianVarietyTheory",
+    "target": "Development.DiscreteGroups",
+    "raw_import_count": 115,
+    "unique_source_files": 82,
+    "unique_target_files": 64,
+    "funnel_ratio": 0.7805,
+    "reverse_import_count": 2,
+    "reciprocity": 0.0174,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AbelianVarietyTheory.PublishedTheorems.AutomorphicForms\u2082.LocalLanglandsGL",
+        "imported_by_count": 9
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.AlgebraMapIntertwiningMapBijectiveOfIsSmooth",
+        "imported_by_count": 5
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Definitions.TwistedInnerProducts.IsSubquotientDetRepParInd",
+        "imported_by_count": 4
+      }
+    ]
+  },
+  {
+    "source": "GroundTheory",
+    "target": "PositivityTheory",
+    "raw_import_count": 111,
+    "unique_source_files": 59,
+    "unique_target_files": 46,
+    "funnel_ratio": 0.7797,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "GroundTheory.GlobalFields.TateThesis.AdelePoissonUniform",
+        "imported_by_count": 11
+      },
+      {
+        "module": "GroundTheory.GlobalFields.TateThesis.TateThetaDecay",
+        "imported_by_count": 10
+      },
+      {
+        "module": "GroundTheory.GlobalFields.TateThesis.EulerFactorsInfinite",
+        "imported_by_count": 6
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "Development.WeilBound",
+    "raw_import_count": 78,
+    "unique_source_files": 70,
+    "unique_target_files": 70,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1444,
+    "reciprocity": 0.054,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CrystallinePeriods.Period",
+        "imported_by_count": 4
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CrystallinePeriods.DeRhamMap",
+        "imported_by_count": 3
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CrystallinePeriods.Action",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "GroundTheory",
+    "target": "CompanionTheory",
+    "raw_import_count": 65,
+    "unique_source_files": 53,
+    "unique_target_files": 40,
+    "funnel_ratio": 0.7547,
+    "reverse_import_count": 2,
+    "reciprocity": 0.0308,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "GroundTheory.GlobalFields.TateThesis.RootNumberLocalPlace",
+        "imported_by_count": 5
+      },
+      {
+        "module": "GroundTheory.GlobalFields.LocalAtPlace",
+        "imported_by_count": 4
+      },
+      {
+        "module": "GroundTheory.LocalFields.LocalFourier",
+        "imported_by_count": 3
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "GroundTheory",
+    "raw_import_count": 57,
+    "unique_source_files": 56,
+    "unique_target_files": 55,
+    "funnel_ratio": 0.9821,
+    "reverse_import_count": 914,
+    "reciprocity": 0.0624,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.LeOfAddOneLeSucc",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.EqZeroOfForallIntegralCoeff",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.DcAevalIntertwineAlt",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lemmata",
+    "target": "ReciprocityTheory",
+    "raw_import_count": 50,
+    "unique_source_files": 49,
+    "unique_target_files": 44,
+    "funnel_ratio": 0.898,
+    "reverse_import_count": 7,
+    "reciprocity": 0.14,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lemmata.GeneralBFact.Imports",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lemmata.GeneralBFactLeftMore.Imports",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lemmata.PadicNatCastNorm.NormNatCastOfNotDvd",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "CompanionTheory",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 48,
+    "unique_source_files": 22,
+    "unique_target_files": 35,
+    "funnel_ratio": 1.5909,
+    "reverse_import_count": 24,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "CompanionTheory.AutomorphicTheory.UnitriangularMeasure.AdeleCoordinateMeasure.EllipticTorusNorm",
+        "imported_by_count": 11
+      },
+      {
+        "module": "CompanionTheory.AutomorphicTheory.PlaceSeparation.ArtinA",
+        "imported_by_count": 4
+      },
+      {
+        "module": "CompanionTheory.AutomorphicTheory.UnitriangularMeasure.AdeleCoordinateMeasure.GJGlobalModulus",
+        "imported_by_count": 4
+      }
+    ]
+  },
+  {
+    "source": "Development.WeilBound",
+    "target": "Development.AbelianVarietyTheory",
+    "raw_import_count": 48,
+    "unique_source_files": 35,
+    "unique_target_files": 30,
+    "funnel_ratio": 0.8571,
+    "reverse_import_count": 5157,
+    "reciprocity": 0.0093,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.WeilBound.CoreStatements.PublishedTheorems.NefNumerics.NefRiemannRoch.NefLineBundleNumericalTheoremsProof",
+        "imported_by_count": 4
+      },
+      {
+        "module": "Development.WeilBound.CoreStatements.PublishedTheorems.NadelVanishingPairs.NadelVanishingLemmas.ExistsSncChartStatement",
+        "imported_by_count": 3
+      },
+      {
+        "module": "Development.WeilBound.CoreStatements.PublishedTheorems.NadelVanishingPairs.NadelVanishingLemmas.FormOrderBirationalPullback",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "Development.WeilBound",
+    "target": "Development.DiscreteGroups",
+    "raw_import_count": 45,
+    "unique_source_files": 28,
+    "unique_target_files": 21,
+    "funnel_ratio": 0.75,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Development.WeilBound.RepresentationTheoryGL.ArchimedeanBaseChange.ArchimedeanBaseChangeProof.RealDescent.PowerBoundFastDecay",
+        "imported_by_count": 6
+      },
+      {
+        "module": "Development.WeilBound.RepresentationTheoryGL.ArchimedeanBaseChange.ArchimedeanBaseChangeProof.IsotropicMahlerBounds.LogAbsoluteWedges.OnlyIsotropic",
+        "imported_by_count": 4
+      },
+      {
+        "module": "Development.WeilBound.CoreStatements.TemperedRepresentationTheory.CuspRapidDecayGL.CuspRapidDecaySiegelGL",
+        "imported_by_count": 3
+      }
+    ]
+  },
+  {
+    "source": "Development.ResolutionOfSingularities",
+    "target": "Development.WeilBound",
+    "raw_import_count": 39,
+    "unique_source_files": 27,
+    "unique_target_files": 11,
+    "funnel_ratio": 0.4074,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Development.ResolutionOfSingularities.Statements",
+        "imported_by_count": 7
+      },
+      {
+        "module": "Development.ResolutionOfSingularities.HasSimpleNormalCrossingsOfInStrictNormalCrossing",
+        "imported_by_count": 5
+      },
+      {
+        "module": "Development.ResolutionOfSingularities.EmbeddedResolution.EtaleCoordinates.StrictNormalCrossingsClopen",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicSpectrum",
+    "target": "Development.AbelianVarietyTheory",
+    "raw_import_count": 30,
+    "unique_source_files": 26,
+    "unique_target_files": 17,
+    "funnel_ratio": 0.6538,
+    "reverse_import_count": 7076,
+    "reciprocity": 0.0042,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.SchemeModelsSpreadStatement",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.SmoothSpreadsOutStatement",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.IsProperSpreadsOutStatement",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "PositivityTheory",
+    "target": "Development.AbelianVarietyTheory",
+    "raw_import_count": 30,
+    "unique_source_files": 18,
+    "unique_target_files": 18,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 260,
+    "reciprocity": 0.1154,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "PositivityTheory.AutomorphicForms.PublishedInputs.RealGaloisRepresentations.IwahoriSphericalTransfer.RamificationIdxEqOneAndInertiaDegEqOne",
+        "imported_by_count": 5
+      },
+      {
+        "module": "PositivityTheory.AutomorphicForms.PublishedInputs.RealGaloisRepresentations.IwahoriSphericalTransfer.BridgeJMemKwOfDecLe",
+        "imported_by_count": 4
+      },
+      {
+        "module": "PositivityTheory.AutomorphicForms.PublishedInputs.RealGaloisRepresentations.IwahoriSphericalTransfer.DRSstCrysPstJumpsDescend",
+        "imported_by_count": 4
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "CompanionTheory",
+    "raw_import_count": 24,
+    "unique_source_files": 24,
+    "unique_target_files": 24,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 48,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.EvalFg",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.AdTransfer",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.AutomorphicForms.LocIsotypic",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Development.ResolutionOfSingularities",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 23,
+    "unique_source_files": 12,
+    "unique_target_files": 15,
+    "funnel_ratio": 1.25,
+    "reverse_import_count": 1,
+    "reciprocity": 0.0435,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.ResolutionOfSingularities.Foundations.Blowup.AffineBlowupUniversal",
+        "imported_by_count": 7
+      },
+      {
+        "module": "Development.ResolutionOfSingularities.Foundations.Blowup.AffineBlowupCartier",
+        "imported_by_count": 3
+      },
+      {
+        "module": "Development.ResolutionOfSingularities.Foundations.Blowup.BlowupExistence",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "Development.WeilBound",
+    "target": "CompanionTheory",
+    "raw_import_count": 22,
+    "unique_source_files": 17,
+    "unique_target_files": 17,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 200,
+    "reciprocity": 0.11,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.WeilBound.CoreStatements.TemperedRepresentationTheory.MirabolicDerivatives.CuspGenericWhittaker.CuspGeneric",
+        "imported_by_count": 3
+      },
+      {
+        "module": "Development.WeilBound.CoreStatements.TemperedRepresentationTheory.MirabolicDerivatives.SegmentCuspLines.ProdIrrFiniteLength",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Development.WeilBound.CoreStatements.TemperedRepresentationTheory.ZelevinskyJacquet.ZelevinskyInterleaving.LInjective",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "Development.AbelianVarietyTheory",
+    "target": "Formalism",
+    "raw_import_count": 18,
+    "unique_source_files": 18,
+    "unique_target_files": 18,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 39772,
+    "reciprocity": 0.0005,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.WachHypothesisCrystallineLattices",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.AddMulInvMem",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.NormNatCastEqOneOfNotDvd",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "Development.EtaleCohomology",
+    "raw_import_count": 18,
+    "unique_source_files": 11,
+    "unique_target_files": 15,
+    "funnel_ratio": 1.3636,
+    "reverse_import_count": 694,
+    "reciprocity": 0.0259,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ClassCounting.LemmaKOfSteps",
+        "imported_by_count": 7
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.CyclotomicBounds.ClassNumberBounds.SelmerDuality.ZModInj",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.NumberFieldTowers.ExistsDescends",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "GroundTheory",
+    "target": "Development.DiscreteGroups",
+    "raw_import_count": 18,
+    "unique_source_files": 17,
+    "unique_target_files": 13,
+    "funnel_ratio": 0.7647,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "GroundTheory.AutomorphicForms.Iwasawa",
+        "imported_by_count": 2
+      },
+      {
+        "module": "GroundTheory.AutomorphicForms.FiniteBruhat",
+        "imported_by_count": 1
+      },
+      {
+        "module": "GroundTheory.PAdicHodge.AInfGalois",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "BuildAid",
+    "target": "Development.AutomorphicSpectrum",
+    "raw_import_count": 15,
+    "unique_source_files": 1,
+    "unique_target_files": 15,
+    "funnel_ratio": 15.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "BuildAid.D3",
+        "imported_by_count": 15
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "ReciprocityTheory",
+    "raw_import_count": 15,
+    "unique_source_files": 15,
+    "unique_target_files": 15,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 241,
+    "reciprocity": 0.0622,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.MeasurePreservingSwapPi",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.TracePowEqZeroOfLeDim",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.ImportsBisFurther",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "BuildAid",
+    "target": "Development.AbelianVarietyTheory",
+    "raw_import_count": 10,
+    "unique_source_files": 1,
+    "unique_target_files": 10,
+    "funnel_ratio": 10.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "BuildAid.D3",
+        "imported_by_count": 10
+      }
+    ]
+  },
+  {
+    "source": "Formalism",
+    "target": "GroundTheory",
+    "raw_import_count": 10,
+    "unique_source_files": 9,
+    "unique_target_files": 7,
+    "funnel_ratio": 0.7778,
+    "reverse_import_count": 1,
+    "reciprocity": 0.1,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Formalism.UnipotentAdelicQuotients.ThmBInSatake",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Formalism.LocalToGlobal.IndefiniteForms.IndefiniteTree.IndefiniteTreeX",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Formalism.UnipotentAdelicQuotients.SiegelSetsSL2Adelic",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "BuildAid",
+    "target": "Development.WeilBound",
+    "raw_import_count": 9,
+    "unique_source_files": 2,
+    "unique_target_files": 9,
+    "funnel_ratio": 4.5,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "BuildAid.D4",
+        "imported_by_count": 5
+      },
+      {
+        "module": "BuildAid.D2",
+        "imported_by_count": 4
+      }
+    ]
+  },
+  {
+    "source": "Formalism",
+    "target": "PositivityTheory",
+    "raw_import_count": 8,
+    "unique_source_files": 6,
+    "unique_target_files": 8,
+    "funnel_ratio": 1.3333,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Formalism.SharpRestriction.LevelLetterCocycles.DataN",
+        "imported_by_count": 3
+      },
+      {
+        "module": "Formalism.RealPlaceAnalysis.StatementE",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Formalism.PeriodIntegrals.UnitaryGroupMassFormula.CentralCharacters.QdetMemAdjSub",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "ReciprocityTheory",
+    "target": "Lemmata",
+    "raw_import_count": 7,
+    "unique_source_files": 7,
+    "unique_target_files": 4,
+    "funnel_ratio": 0.5714,
+    "reverse_import_count": 50,
+    "reciprocity": 0.14,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "ReciprocityTheory.L2DbarEstimates.PlurisubharmonicCharts.GROWCountStatement",
+        "imported_by_count": 1
+      },
+      {
+        "module": "ReciprocityTheory.L2DbarEstimates.ChartDerivatives.HoloSmooth",
+        "imported_by_count": 1
+      },
+      {
+        "module": "ReciprocityTheory.L2DbarEstimates.LeviForms.BergmanExistsStatement",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "Supplements",
+    "raw_import_count": 6,
+    "unique_source_files": 6,
+    "unique_target_files": 3,
+    "funnel_ratio": 0.5,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.CharacterBoxes.ClaimStrip",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicSpectrum",
+    "target": "Development.DiscreteGroups",
+    "raw_import_count": 6,
+    "unique_source_files": 6,
+    "unique_target_files": 3,
+    "funnel_ratio": 0.5,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.IsFundamentalDomainRangeProdMap",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.CuspRapidDecaySiegelGL",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.MapPFinThetaGL",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Development.WeilBound",
+    "target": "Formalism",
+    "raw_import_count": 5,
+    "unique_source_files": 2,
+    "unique_target_files": 5,
+    "funnel_ratio": 2.5,
+    "reverse_import_count": 285,
+    "reciprocity": 0.0175,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.WeilBound.SupplementaryPages.FaceFrameMatrix",
+        "imported_by_count": 4
+      },
+      {
+        "module": "Development.WeilBound.CoreStatements.FiniteTypeHarishChandra.IntertwiningIsomorphisms.IsoIffIntertwiningHolds",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "ReciprocityTheory",
+    "target": "Development.EtaleCohomology",
+    "raw_import_count": 5,
+    "unique_source_files": 4,
+    "unique_target_files": 5,
+    "funnel_ratio": 1.25,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.FirstCohomology.DimSplitPf",
+        "imported_by_count": 2
+      },
+      {
+        "module": "ReciprocityTheory.CommutativeAlgebra.SaturatedChains.Integral",
+        "imported_by_count": 1
+      },
+      {
+        "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.AbProj",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "PositivityTheory",
+    "target": "Development.WeilBound",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 4,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 3,
+    "reciprocity": 0.75,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "PositivityTheory.PublishedTheorems.WeilRepresentations.ZariskiDensity.QiCoreDefs",
+        "imported_by_count": 1
+      },
+      {
+        "module": "PositivityTheory.AutomorphicForms.PublishedInputs.CyclicBaseChangeLifts.SplitLift",
+        "imported_by_count": 1
+      },
+      {
+        "module": "PositivityTheory.Representations.BoundaryCones.ArchimedeanCones.ConeOverlaps.OpenConeCriteria.OpenConeFormulation.IsOpenConeInvariant",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "BuildAid",
+    "target": "CompanionTheory",
+    "raw_import_count": 3,
+    "unique_source_files": 1,
+    "unique_target_files": 3,
+    "funnel_ratio": 3.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "BuildAid.D1",
+        "imported_by_count": 3
+      }
+    ]
+  },
+  {
+    "source": "Development.WeilBound",
+    "target": "PositivityTheory",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 4,
+    "reciprocity": 0.75,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.WeilBound.CoreStatements.TemperedRepresentationTheory.FormalAlgebraisation.GEClosedProj",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.WeilBound.CoreStatements.AbelianHeightsDuality.ZarhinTrick.QiCoreDefs",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.WeilBound.RepresentationTheoryGL.ArchimedeanBaseChange.ArchimedeanBaseChangeProof.ArchimedeanGelfandKernels.LeftEquivariantFunctions.GLMatrixDerivatives.FrameDer",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "CompanionTheory",
+    "target": "GroundTheory",
+    "raw_import_count": 2,
+    "unique_source_files": 1,
+    "unique_target_files": 2,
+    "funnel_ratio": 2.0,
+    "reverse_import_count": 65,
+    "reciprocity": 0.0308,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "CompanionTheory.AutomorphicTheory.UnitriangularMeasure.AdeleCoordinateMeasure.GJGlobalModulus",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "Development.AbelianVarietyTheory",
+    "target": "ReciprocityTheory",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 31669,
+    "reciprocity": 0.0001,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.NatDegreeLeAndCoeffProdPow",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.CayleyIndependent",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Development.DiscreteGroups",
+    "target": "Development.AbelianVarietyTheory",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 115,
+    "reciprocity": 0.0174,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.DiscreteGroups.GlobalIrreducibility.LConvCut",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Development.DiscreteGroups.GlobalIrreducibility.LConvFinal",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "ReciprocityTheory",
+    "target": "Development.DiscreteGroups",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "ReciprocityTheory.GaloisValuations.GlobalB",
+        "imported_by_count": 1
+      },
+      {
+        "module": "ReciprocityTheory.BurnsideSurjectivity.Burnside",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "ReciprocityTheory",
+    "target": "PositivityTheory",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "ReciprocityTheory.AnalyticForms.AnalyticCharts.Osgood",
+        "imported_by_count": 1
+      },
+      {
+        "module": "ReciprocityTheory.GaloisValuations.Global",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "BuildAid",
+    "target": "Development.AutomorphicArithmetic",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "BuildAid.D5",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "CompanionTheory",
+    "target": "Development.DiscreteGroups",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "CompanionTheory.HarishChandraModules.KFiniteAnalyticVectors.AdmissibleSmoothVectors.FinOfPI",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "CompanionTheory",
+    "target": "Formalism",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 762,
+    "reciprocity": 0.0013,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "CompanionTheory.AutomorphicTheory.HeckeStandardModules.HeckeStdStatement",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "CompanionTheory",
+    "target": "ReciprocityTheory",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 154,
+    "reciprocity": 0.0065,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "CompanionTheory.AutomorphicTheory.HeckeStandardModules.InvMemRl",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "Development.DiscreteGroups",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 231,
+    "reciprocity": 0.0043,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.SchwartzBilinear.BlockTriangularLevi",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Development.AutomorphicArithmetic",
+    "target": "Development.ResolutionOfSingularities",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 23,
+    "reciprocity": 0.0435,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Development.AutomorphicArithmetic.IntegralCasts.CapelliIdentities.SaturationByPowers",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Development.WeilBound",
+    "target": "Development.EtaleCohomology",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Development.WeilBound.CoreStatements.PadicHodgeComparison.CocharacterLieDivisors.DivWCoreLacUseType",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Formalism",
+    "target": "Development.DiscreteGroups",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Formalism.ConjugateSelfDual.Statement",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Formalism",
+    "target": "Supplements",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Formalism.GammaFactorNonvanishing.CritLine",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "GroundTheory",
+    "target": "Formalism",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 10,
+    "reciprocity": 0.1,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "GroundTheory.PAdicHodge.PerfectoidField",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Supplements",
+    "target": "Root",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Supplements.Kernels.MainTheoremsAll",
+        "imported_by_count": 1
+      }
+    ]
+  }
+]

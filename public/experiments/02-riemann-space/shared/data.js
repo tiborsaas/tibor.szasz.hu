@@ -13,7 +13,7 @@ export const REASONING_LABELS = {
 
 const datasetCache = new Map();
 
-export async function loadCatalog(basePath = "../../datasets") {
+export async function loadCatalog(basePath = "../datasets") {
   const [catalog, comparison] = await Promise.all([
     fetch(`${basePath}/catalog.json`).then((r) => r.json()),
     fetch(`${basePath}/comparison.json`).then((r) => r.json()).catch(() => null)
@@ -21,7 +21,7 @@ export async function loadCatalog(basePath = "../../datasets") {
   return { catalog, comparison };
 }
 
-export async function loadProofDataset(datasetId = "original", basePath = "../../datasets") {
+export async function loadProofDataset(datasetId = "original", basePath = "../datasets") {
   const key = `${basePath}::${datasetId}`;
   if (datasetCache.has(key)) return datasetCache.get(key);
 

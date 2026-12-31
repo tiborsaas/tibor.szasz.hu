@@ -34,16 +34,16 @@
     },
     {
       "number": "03",
-      "slug": "03-neobrutalist-blocks",
-      "path": "./03-neobrutalist-blocks/",
-      "title": "One True Line (Neobrutalist Blocks)",
-      "medium": "Neobrutalist Abstract Art · Step-by-Step Fullscreen Artworks & Stepped Circuits",
-      "summary": "Step-by-step fullscreen Neobrutalist artworks of each proof block, culminating in the full four-column poster view with stepped circuit pipes and top-1000-word headings.",
+      "slug": "03-riemann-globe",
+      "path": "./03-riemann-globe/",
+      "title": "Riemann Proof Globe",
+      "medium": "Hybrid WebGL2 + 2D Sphere · Sculpted Relief, Engraved & Armillary Modes",
+      "summary": "Polar-stratified Riemann sphere and West-to-East globe projection with sculpted radial terrain, reasoning-engraved continents, interior armillary dependency chords, semantic zoom, and lockstep twin-globe comparison.",
       "tags": [
-        "Abstract",
-        "Neobrutalism",
-        "Blocks",
-        "Simple Words",
+        "3D",
+        "Sphere",
+        "WebGL2",
+        "Armillary",
         "Compare"
       ]
     },
@@ -64,16 +64,16 @@
     },
     {
       "number": "05",
-      "slug": "05-riemann-globe",
-      "path": "./05-riemann-globe/",
-      "title": "Riemann Proof Globe",
-      "medium": "Hybrid WebGL2 + 2D Sphere · Sculpted Relief, Engraved & Armillary Modes",
-      "summary": "Polar-stratified Riemann sphere and West-to-East globe projection with sculpted radial terrain, reasoning-engraved continents, interior armillary dependency chords, semantic zoom, and lockstep twin-globe comparison.",
+      "slug": "05-neobrutalist-blocks",
+      "path": "./05-neobrutalist-blocks/",
+      "title": "One True Line (Neobrutalist Blocks)",
+      "medium": "Neobrutalist Abstract Art · Step-by-Step Fullscreen Artworks & Stepped Circuits",
+      "summary": "Step-by-step fullscreen Neobrutalist artworks of each proof block, culminating in the full four-column poster view with stepped circuit pipes and top-1000-word headings.",
       "tags": [
-        "3D",
-        "Sphere",
-        "WebGL2",
-        "Armillary",
+        "Abstract",
+        "Neobrutalism",
+        "Blocks",
+        "Simple Words",
         "Compare"
       ]
     }

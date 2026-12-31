@@ -1,0 +1,2299 @@
+{
+  "core_spine_module": "Supplements.Kernels.MainTheorems",
+  "headline_theorems": [
+    {
+      "name": "riemannHypothesis",
+      "module": "Main",
+      "summary": "Mathlib's RiemannHypothesis: every nontrivial zero of riemannZeta has Re s = 1/2",
+      "kind": "theorem",
+      "line_start": 4,
+      "line_span": 2
+    },
+    {
+      "name": "riemannZeta_eq_zero_re",
+      "module": "Main",
+      "summary": "Explicit form: every zero of riemannZeta other than -2, -4, ... and s != 1 has Re s = 1/2",
+      "kind": "theorem",
+      "line_start": 6,
+      "line_span": 2
+    },
+    {
+      "name": "LFunction_ne_zero_of_half_lt_re",
+      "module": "Main",
+      "summary": "L(chi, s) != 0 for Re s > 1/2 for all Dirichlet characters (except chi = 1 at s = 1)",
+      "kind": "theorem",
+      "line_start": 8,
+      "line_span": 2
+    },
+    {
+      "name": "LFunction_eq_zero_re",
+      "module": "Main",
+      "summary": "Generalized Riemann Hypothesis: every zero of L(chi, s) in 0 < Re s < 1 has Re s = 1/2",
+      "kind": "theorem",
+      "line_start": 10,
+      "line_span": 2
+    },
+    {
+      "name": "LFunction_eq_zero_re_of_isPrimitive",
+      "module": "Main",
+      "summary": "GRH for primitive Dirichlet characters in the critical strip 0 < Re s < 1",
+      "kind": "theorem",
+      "line_start": 12,
+      "line_span": 1
+    }
+  ],
+  "proof_cones": {
+    "counts": {
+      "main": 175187,
+      "core_spine": 175179,
+      "main_theorems": 175179,
+      "main_theorems_critical": 175183,
+      "main_conclusion": 175174,
+      "crit_line": 14301,
+      "cor_gk": 170702
+    },
+    "side_branch_only_total": 8,
+    "side_branch_by_macro": {
+      "Development.AutomorphicArithmetic": 4,
+      "Root": 2,
+      "Supplements": 2
+    }
+  },
+  "chokepoints_rh_dominators": [
+    {
+      "rank": 1,
+      "module": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.CharacterBoxes",
+      "dominated_rh_modules": 160875,
+      "direct_dependents": 1,
+      "direct_imports": 5,
+      "topo_depth": 198,
+      "dist_to_main_min": 4,
+      "key_declarations": [
+        "theorem UpperTheory.FinalTheorems.everyCharacter_of_row",
+        "theorem UpperTheory.FinalTheorems.everyCharacter",
+        "theorem UpperTheory.FinalTheorems.riemannHypothesis"
+      ]
+    },
+    {
+      "rank": 2,
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.RowSrc",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.Foundations",
+      "dominated_rh_modules": 13055,
+      "direct_dependents": 2,
+      "direct_imports": 2,
+      "topo_depth": 197,
+      "dist_to_main_min": 3,
+      "key_declarations": [
+        "theorem UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter"
+      ]
+    },
+    {
+      "rank": 3,
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GaloisRepresentationsOfThetaLift",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.Foundations",
+      "dominated_rh_modules": 12272,
+      "direct_dependents": 1,
+      "direct_imports": 2,
+      "topo_depth": 196,
+      "dist_to_main_min": 4,
+      "key_declarations": [
+        "theorem UpperTheory.Gal.Int.galoisRepresentations_of_thetaLift"
+      ]
+    },
+    {
+      "rank": 4,
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GeometricFlagBases.WeightOneGeometricRealization",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.Foundations",
+      "dominated_rh_modules": 10802,
+      "direct_dependents": 1,
+      "direct_imports": 2,
+      "topo_depth": 195,
+      "dist_to_main_min": 5,
+      "key_declarations": [
+        "theorem UpperTheory.Gal.Int.Geo.weight_one_geometric_realization",
+        "theorem UpperTheory.Gal.Int.Geo.geoOne_holds"
+      ]
+    },
+    {
+      "rank": 5,
+      "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GeometricFlagBases.GeometricRealizationOfWeightOne",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.Foundations",
+      "dominated_rh_modules": 10430,
+      "direct_dependents": 1,
+      "direct_imports": 13,
+      "topo_depth": 194,
+      "dist_to_main_min": 6,
+      "key_declarations": [
+        "theorem UpperTheory.Gal.Int.Geo.kodaira_spencer_of_weight_one",
+        "theorem UpperTheory.Gal.Int.Geo.jumpStep_holds",
+        "theorem UpperTheory.Gal.Int.Geo.steps_holds",
+        "theorem UpperTheory.Gal.Int.Geo.geometric_realization_of_weight_one"
+      ]
+    },
+    {
+      "rank": 6,
+      "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.CharacterBoxes",
+      "dominated_rh_modules": 10065,
+      "direct_dependents": 3,
+      "direct_imports": 208,
+      "topo_depth": 167,
+      "dist_to_main_min": 5,
+      "key_declarations": [
+        "theorem UpperTheory.riemannHypothesis_of_everyCharacter",
+        "theorem UpperTheory.zeta_ne_zero_of_everyCharacter"
+      ]
+    },
+    {
+      "rank": 7,
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+      "dominated_rh_modules": 8082,
+      "direct_dependents": 1,
+      "direct_imports": 2,
+      "topo_depth": 171,
+      "dist_to_main_min": 5,
+      "key_declarations": [
+        "theorem UpperTheory.One.vwin_of_row"
+      ]
+    },
+    {
+      "rank": 8,
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+      "dominated_rh_modules": 8081,
+      "direct_dependents": 2,
+      "direct_imports": 11,
+      "topo_depth": 170,
+      "dist_to_main_min": 3,
+      "key_declarations": [
+        "theorem UpperTheory.One.Join.local_inputs_from_literature",
+        "theorem UpperTheory.One.Join.automorphic_inputs_from_literature",
+        "theorem UpperTheory.One.Join.cm_abelian_inputs_from_literature",
+        "theorem UpperTheory.One.Join.v_window_of_depth_zero_residual_bc_cm"
+      ]
+    },
+    {
+      "rank": 9,
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.WindowBoundOfLiteratureLevel",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+      "dominated_rh_modules": 7951,
+      "direct_dependents": 1,
+      "direct_imports": 16,
+      "topo_depth": 148,
+      "dist_to_main_min": 4,
+      "key_declarations": [
+        "theorem UpperTheory.V.HV.DescentVanishingReductions.vwin_of_hypotheses_H_E_alt",
+        "theorem UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd",
+        "theorem UpperTheory.V.v_window_of_literal_automorphy_n"
+      ]
+    },
+    {
+      "rank": 10,
+      "module": "Development.WeilBound.CoreStatements.AutomorphicKernels.MoriwakiBigness.HilbertSamuelApplications.TopCovolSlim2Use",
+      "macro_id": "Development.WeilBound",
+      "meso_id": "Development.WeilBound.CoreStatements",
+      "dominated_rh_modules": 6076,
+      "direct_dependents": 2,
+      "direct_imports": 2,
+      "topo_depth": 141,
+      "dist_to_main_min": 7,
+      "key_declarations": [
+        "theorem SelfIntersectionVolumeEstimates.topCovolSlim2_use"
+      ]
+    },
+    {
+      "rank": 11,
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CovolumeOfSlimAndHyp",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Proofs",
+      "dominated_rh_modules": 5695,
+      "direct_dependents": 1,
+      "direct_imports": 16,
+      "topo_depth": 157,
+      "dist_to_main_min": 6,
+      "key_declarations": [
+        "theorem GlobalTheory.CovTop.covolX_of_slim\u2082"
+      ]
+    },
+    {
+      "rank": 12,
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CovolumeOfHeightPrintsStatement",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Proofs",
+      "dominated_rh_modules": 4897,
+      "direct_dependents": 1,
+      "direct_imports": 13,
+      "topo_depth": 156,
+      "dist_to_main_min": 7,
+      "key_declarations": [
+        "theorem _root_.GlobalTheory.T.covolume_of_height"
+      ]
+    },
+    {
+      "rank": 13,
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CovolumeOfHeightHyp",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Proofs",
+      "dominated_rh_modules": 4896,
+      "direct_dependents": 1,
+      "direct_imports": 16,
+      "topo_depth": 155,
+      "dist_to_main_min": 8,
+      "key_declarations": [
+        "theorem GlobalTheory.CovTop.covolX_of_slim"
+      ]
+    },
+    {
+      "rank": 14,
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+      "dominated_rh_modules": 4472,
+      "direct_dependents": 1,
+      "direct_imports": 201,
+      "topo_depth": 171,
+      "dist_to_main_min": 5,
+      "key_declarations": [
+        "theorem UpperTheory.LiteratureTheorems.published_results_eigen",
+        "theorem UpperTheory.LiteratureTheorems.published_results_first",
+        "theorem UpperTheory.LiteratureTheorems.published_results_arithmetic",
+        "theorem UpperTheory.LiteratureTheorems.literature_local"
+      ]
+    },
+    {
+      "rank": 15,
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+      "dominated_rh_modules": 3937,
+      "direct_dependents": 1,
+      "direct_imports": 34,
+      "topo_depth": 170,
+      "dist_to_main_min": 6,
+      "key_declarations": [
+        "theorem UpperTheory.Lit.nonempty_hyps_definite_side_of_closed_bound",
+        "theorem UpperTheory.Lit.every_character_of_theta_integrals_local_matching"
+      ]
+    },
+    {
+      "rank": 16,
+      "module": "Development.AutomorphicSpectrum.Proofs.GeometryProofs.GoodTowerVolumeTheoremAlt",
+      "macro_id": "Development.AutomorphicSpectrum",
+      "meso_id": "Development.AutomorphicSpectrum.Proofs",
+      "dominated_rh_modules": 3746,
+      "direct_dependents": 2,
+      "direct_imports": 25,
+      "topo_depth": 129,
+      "dist_to_main_min": 11,
+      "key_declarations": [
+        "theorem GlobalTheory.CompanionTheory.Ar.Link.good_tower_and_volume_final"
+      ]
+    },
+    {
+      "rank": 17,
+      "module": "Development.AutomorphicSpectrum.Proofs.GeometryProofs.FinalTheoremOfInputsRightStatement",
+      "macro_id": "Development.AutomorphicSpectrum",
+      "meso_id": "Development.AutomorphicSpectrum.Proofs",
+      "dominated_rh_modules": 3742,
+      "direct_dependents": 1,
+      "direct_imports": 13,
+      "topo_depth": 128,
+      "dist_to_main_min": 12,
+      "key_declarations": [
+        "theorem _root_.GlobalTheory.T.final_theorem_of_inputs_right"
+      ]
+    },
+    {
+      "rank": 18,
+      "module": "Development.AutomorphicSpectrum.Proofs.GeometryProofs.FinalTheoremOfInputsRight",
+      "macro_id": "Development.AutomorphicSpectrum",
+      "meso_id": "Development.AutomorphicSpectrum.Proofs",
+      "dominated_rh_modules": 3741,
+      "direct_dependents": 1,
+      "direct_imports": 21,
+      "topo_depth": 127,
+      "dist_to_main_min": 13,
+      "key_declarations": [
+        "theorem GlobalTheory.CompanionTheory.Ar.Top.goodTower_volume_of_reduced"
+      ]
+    },
+    {
+      "rank": 19,
+      "module": "Development.AutomorphicSpectrum.Proofs.DivisibilityProofs.GoodTowerVolumeTheoremStatement",
+      "macro_id": "Development.AutomorphicSpectrum",
+      "meso_id": "Development.AutomorphicSpectrum.Proofs",
+      "dominated_rh_modules": 2935,
+      "direct_dependents": 1,
+      "direct_imports": 18,
+      "topo_depth": 126,
+      "dist_to_main_min": 14,
+      "key_declarations": [
+        "theorem _root_.GlobalTheory.T.good_tower_volume_theorem"
+      ]
+    },
+    {
+      "rank": 20,
+      "module": "Development.AutomorphicSpectrum.Proofs.DivisibilityProofs.GoodTowerVolumeTheorem",
+      "macro_id": "Development.AutomorphicSpectrum",
+      "meso_id": "Development.AutomorphicSpectrum.Proofs",
+      "dominated_rh_modules": 2934,
+      "direct_dependents": 1,
+      "direct_imports": 27,
+      "topo_depth": 125,
+      "dist_to_main_min": 15,
+      "key_declarations": [
+        "theorem GlobalTheory.CompanionTheory.Ar.Top.goodTower_and_volume"
+      ]
+    },
+    {
+      "rank": 21,
+      "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.KatoQuadraticCharacters.UnramifiedZeta.ZetaUr",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+      "dominated_rh_modules": 2047,
+      "direct_dependents": 2,
+      "direct_imports": 5,
+      "topo_depth": 121,
+      "dist_to_main_min": 6,
+      "key_declarations": [
+        "theorem UpperTheory.V.Z.Kato.Final.zetaUr"
+      ]
+    },
+    {
+      "rank": 22,
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ToroidalCompactificationFanLogKodairaSpencerIso",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Proofs",
+      "dominated_rh_modules": 1942,
+      "direct_dependents": 3,
+      "direct_imports": 3,
+      "topo_depth": 166,
+      "dist_to_main_min": 5,
+      "key_declarations": [
+        "theorem GlobalTheory.TorKSField.toroidalForFanKS"
+      ]
+    },
+    {
+      "rank": 23,
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.HypothesesNonemptyOfUnramifiedExponents",
+      "macro_id": "Development.AutomorphicArithmetic",
+      "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+      "dominated_rh_modules": 1854,
+      "direct_dependents": 1,
+      "direct_imports": 32,
+      "topo_depth": 141,
+      "dist_to_main_min": 7,
+      "key_declarations": [
+        "theorem GlobalTheory.Fc.S0.StageU.hypotheses_nonempty_of_unramified_exponents_alt"
+      ]
+    },
+    {
+      "rank": 24,
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.QuotingOfPublishedInputsStatement",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Proofs",
+      "dominated_rh_modules": 1672,
+      "direct_dependents": 1,
+      "direct_imports": 9,
+      "topo_depth": 142,
+      "dist_to_main_min": 9,
+      "key_declarations": [
+        "theorem _root_.GlobalTheory.T.known_of_published_inputs"
+      ]
+    },
+    {
+      "rank": 25,
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.KnownOfPublishedInputs",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Proofs",
+      "dominated_rh_modules": 1671,
+      "direct_dependents": 1,
+      "direct_imports": 10,
+      "topo_depth": 141,
+      "dist_to_main_min": 10,
+      "key_declarations": [
+        "theorem GlobalTheory.CovHt.KnownOf.known"
+      ]
+    },
+    {
+      "rank": 26,
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.KnownOfLieSlope",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Proofs",
+      "dominated_rh_modules": 1633,
+      "direct_dependents": 1,
+      "direct_imports": 22,
+      "topo_depth": 140,
+      "dist_to_main_min": 11,
+      "key_declarations": [
+        "theorem GlobalTheory.CovHt.KnownOf.heightEstimates_of_lieSlope"
+      ]
+    },
+    {
+      "rank": 27,
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CovolumeFromHeightTheoremsStatement",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Proofs",
+      "dominated_rh_modules": 1503,
+      "direct_dependents": 1,
+      "direct_imports": 12,
+      "topo_depth": 154,
+      "dist_to_main_min": 9,
+      "key_declarations": [
+        "theorem _root_.GlobalTheory.T.covolume_from_height_theorems"
+      ]
+    },
+    {
+      "rank": 28,
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.CovolumeFromHeightTheorems",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Proofs",
+      "dominated_rh_modules": 1502,
+      "direct_dependents": 1,
+      "direct_imports": 38,
+      "topo_depth": 153,
+      "dist_to_main_min": 10,
+      "key_declarations": [
+        "theorem GlobalTheory.CovTop.AllSteps.covolX_of_scholzeWeinstein"
+      ]
+    },
+    {
+      "rank": 29,
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HeightBoundOfDeepGoodStatement",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Proofs",
+      "dominated_rh_modules": 1501,
+      "direct_dependents": 1,
+      "direct_imports": 13,
+      "topo_depth": 152,
+      "dist_to_main_min": 11,
+      "key_declarations": [
+        "theorem _root_.GlobalTheory.T.height_bound_of_deep_good"
+      ]
+    },
+    {
+      "rank": 30,
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.HeightBoundOfDeepGood",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Proofs",
+      "dominated_rh_modules": 1500,
+      "direct_dependents": 1,
+      "direct_imports": 26,
+      "topo_depth": 151,
+      "dist_to_main_min": 12,
+      "key_declarations": [
+        "theorem GlobalTheory.CovHtAll.height_of_steps"
+      ]
+    }
+  ],
+  "cross_macro_hubs": [
+    {
+      "rank": 1,
+      "module": "Formalism.RealPlaceAnalysis.StatementE",
+      "macro_id": "Formalism",
+      "meso_id": "Formalism.RealPlaceAnalysis",
+      "importing_external_macros": 8,
+      "importing_external_files": 208,
+      "total_direct_dependents": 217,
+      "spine_status": "rh_core",
+      "topo_depth": 2,
+      "key_declarations": [
+        "def Formalism.REAL.QComatrix",
+        "def Formalism.REAL.RTT",
+        "def Formalism.REAL.qminor",
+        "def Formalism.REAL.QSkewRow"
+      ]
+    },
+    {
+      "rank": 2,
+      "module": "ReciprocityTheory.GaloisValuations.Global",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.GaloisValuations",
+      "importing_external_macros": 7,
+      "importing_external_files": 64,
+      "total_direct_dependents": 67,
+      "spine_status": "rh_core",
+      "topo_depth": 2,
+      "key_declarations": [
+        "theorem ReciprocityTheory.Gal.exists_isPlaceOver",
+        "theorem ReciprocityTheory.Gal.cycZ_toZModPow_eq",
+        "theorem ReciprocityTheory.Gal.unramOutside_iff",
+        "theorem ReciprocityTheory.Gal.inv_mul_mem_Ine_of_isFrob"
+      ]
+    },
+    {
+      "rank": 3,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.AbProj",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 6,
+      "importing_external_files": 241,
+      "total_direct_dependents": 242,
+      "spine_status": "rh_core",
+      "topo_depth": 13,
+      "key_declarations": [
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.isProper_str",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.abLocusOne",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.projProper"
+      ]
+    },
+    {
+      "rank": 4,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.IsGrpPullback",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 6,
+      "importing_external_files": 235,
+      "total_direct_dependents": 236,
+      "spine_status": "rh_core",
+      "topo_depth": 2,
+      "key_declarations": [
+        "structure ReciprocityTheory.ChartRestriction.G.Geo.Tor.OAct",
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.secOn",
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback",
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.abLocus"
+      ]
+    },
+    {
+      "rank": 5,
+      "module": "Development.AbelianVarietyTheory.Definitions.Divisors.T2SpaceGeneralLinearGroup",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.Definitions",
+      "importing_external_macros": 6,
+      "importing_external_files": 43,
+      "total_direct_dependents": 114,
+      "spine_status": "rh_core",
+      "topo_depth": 2,
+      "key_declarations": [
+        "theorem GlobalTheory.SplitFlip.hom_eq_one_of_center",
+        "theorem GlobalTheory.SplitFlip.mem_KO_iff",
+        "theorem GlobalTheory.SplitFlip.isCompact_KO",
+        "theorem GlobalTheory.SplitFlip.isCompact_intMatrix"
+      ]
+    },
+    {
+      "rank": 6,
+      "module": "GroundTheory.GlobalFields.TateThesis.GaussianSchwartz",
+      "macro_id": "GroundTheory",
+      "meso_id": "GroundTheory.GlobalFields",
+      "importing_external_macros": 6,
+      "importing_external_files": 28,
+      "total_direct_dependents": 32,
+      "spine_status": "rh_core",
+      "topo_depth": 0,
+      "key_declarations": [
+        "theorem GroundTheory.Global.norm_iteratedFDeriv_gaussian_le",
+        "theorem GroundTheory.Global.one_add_pow_mul_exp_neg_pi_mul_sq_le",
+        "theorem GroundTheory.Global.norm_iteratedFDeriv_exp",
+        "theorem GroundTheory.Global.contDiff_gaussianFun"
+      ]
+    },
+    {
+      "rank": 7,
+      "module": "Formalism.RealPlaceAnalysis.RealPlaceTaylor.CartanInvolutionConjTransposeMul",
+      "macro_id": "Formalism",
+      "meso_id": "Formalism.RealPlaceAnalysis",
+      "importing_external_macros": 6,
+      "importing_external_files": 20,
+      "total_direct_dependents": 43,
+      "spine_status": "rh_core",
+      "topo_depth": 2,
+      "key_declarations": [
+        "theorem Formalism.REAL.rdLin_of",
+        "theorem Formalism.REAL.complex_parts_mem_lie_algebra_holds",
+        "theorem Formalism.REAL.right_derivative_extends",
+        "lemma Formalism.REAL.tendsto_slope_mul_exp_smul"
+      ]
+    },
+    {
+      "rank": 8,
+      "module": "Formalism.RealPlaceAnalysis.StatementA",
+      "macro_id": "Formalism",
+      "meso_id": "Formalism.RealPlaceAnalysis",
+      "importing_external_macros": 6,
+      "importing_external_files": 13,
+      "total_direct_dependents": 23,
+      "spine_status": "rh_core",
+      "topo_depth": 0,
+      "key_declarations": [
+        "def Formalism.REAL.WDKind",
+        "def Formalism.REAL.WDExclude",
+        "def Formalism.REAL.TensorCas",
+        "def Formalism.REAL.WDCas"
+      ]
+    },
+    {
+      "rank": 9,
+      "module": "GroundTheory.AutomorphicForms.ReductionMeasure",
+      "macro_id": "GroundTheory",
+      "meso_id": "GroundTheory.AutomorphicForms",
+      "importing_external_macros": 6,
+      "importing_external_files": 8,
+      "total_direct_dependents": 13,
+      "spine_status": "rh_core",
+      "topo_depth": 13,
+      "key_declarations": [
+        "theorem GroundTheory.Automorphic.Reduction.measure_lt_top_of_forall_mem",
+        "theorem GroundTheory.Automorphic.Reduction.infFinEquiv_apply_fst",
+        "theorem GroundTheory.Automorphic.Reduction.infFinEquiv_apply_snd",
+        "instance GroundTheory.Automorphic.Reduction.secondCountableTopology_finiteAdeleRing"
+      ]
+    },
+    {
+      "rank": 10,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.UniformisationConclusion",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 5,
+      "importing_external_files": 2379,
+      "total_direct_dependents": 2390,
+      "spine_status": "rh_core",
+      "topo_depth": 9,
+      "key_declarations": [
+        "structure ReciprocityTheory.ChartRestriction.G.Geo.Tor.ArcIn",
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.Model.HasArcData",
+        "structure ReciprocityTheory.ChartRestriction.G.Geo.Tor.TateIsoQ",
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.Model.N4"
+      ]
+    },
+    {
+      "rank": 11,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.HeckeKer",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 5,
+      "importing_external_files": 1429,
+      "total_direct_dependents": 1429,
+      "spine_status": "rh_core",
+      "topo_depth": 6,
+      "key_declarations": [
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.ToroidalLevelCompatibility",
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.ToroidalHeckeCompatibility",
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.SAB.HeckeKer",
+        "structure ReciprocityTheory.ChartRestriction.G.Geo.Tor.Sim"
+      ]
+    },
+    {
+      "rank": 12,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.SabPull",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 5,
+      "importing_external_files": 557,
+      "total_direct_dependents": 565,
+      "spine_status": "rh_core",
+      "topo_depth": 14,
+      "key_declarations": [
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.sabPull",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.LBIso.chartPull",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.isGrpPullback_pullback",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.psum_hom"
+      ]
+    },
+    {
+      "rank": 13,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.BCTools",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 5,
+      "importing_external_files": 506,
+      "total_direct_dependents": 513,
+      "spine_status": "rh_core",
+      "topo_depth": 16,
+      "key_declarations": [
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.genRel_iff",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.genRel_transfer",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.LBIso.symm",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.grpPullback_iso"
+      ]
+    },
+    {
+      "rank": 14,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.SabComp",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 5,
+      "importing_external_files": 411,
+      "total_direct_dependents": 415,
+      "spine_status": "rh_core",
+      "topo_depth": 13,
+      "key_declarations": [
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.sabCancel",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.sabComp",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.hom_ext_triple",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsGrpPullback.cancel"
+      ]
+    },
+    {
+      "rank": 15,
+      "module": "Formalism.GaloisCohomology.LocalTateDualityK",
+      "macro_id": "Formalism",
+      "meso_id": "Formalism.GaloisCohomology",
+      "importing_external_macros": 5,
+      "importing_external_files": 377,
+      "total_direct_dependents": 380,
+      "spine_status": "rh_core",
+      "topo_depth": 6,
+      "key_declarations": [
+        "def Formalism.GaloisCohomology.SelAllLen",
+        "def Formalism.GaloisCohomology.LocalTateDualityK",
+        "def Formalism.GaloisCohomology.SelAllLeInf",
+        "def Formalism.GaloisCohomology.LocalFinitenessK"
+      ]
+    },
+    {
+      "rank": 16,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.Clauses",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 5,
+      "importing_external_files": 324,
+      "total_direct_dependents": 327,
+      "spine_status": "rh_core",
+      "topo_depth": 6,
+      "key_declarations": [
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.SiegelCompare",
+        "structure ReciprocityTheory.ChartRestriction.G.Geo.Tor.SiegPre",
+        "structure ReciprocityTheory.ChartRestriction.G.Geo.Tor.SiegelFamily",
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.N2"
+      ]
+    },
+    {
+      "rank": 17,
+      "module": "Formalism.SatakeDualWeyl.KpqSubgroupCompact",
+      "macro_id": "Formalism",
+      "meso_id": "Formalism.SatakeDualWeyl",
+      "importing_external_macros": 5,
+      "importing_external_files": 305,
+      "total_direct_dependents": 321,
+      "spine_status": "rh_core",
+      "topo_depth": 10,
+      "key_declarations": [
+        "theorem Formalism.UG.Final.HeckeBasis",
+        "theorem Formalism.UG.Final.StabStd",
+        "theorem Formalism.UG.Final.HeckeUnit",
+        "theorem Formalism.UG.Final.TjIndep"
+      ]
+    },
+    {
+      "rank": 18,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.IsCompletedStrictHens",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 5,
+      "importing_external_files": 249,
+      "total_direct_dependents": 252,
+      "spine_status": "rh_core",
+      "topo_depth": 0,
+      "key_declarations": [
+        "structure ReciprocityTheory.ChartRestriction.G.Geo.Tor.IsCompletedStrictHens",
+        "abbrev ReciprocityTheory.ChartRestriction.G.Geo.Tor.spMap",
+        "abbrev ReciprocityTheory.ChartRestriction.G.Geo.Tor.PSpace",
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.PSpace.str"
+      ]
+    },
+    {
+      "rank": 19,
+      "module": "Formalism.RealPlaceAnalysis.ThirdArithmeticHolds",
+      "macro_id": "Formalism",
+      "meso_id": "Formalism.RealPlaceAnalysis",
+      "importing_external_macros": 5,
+      "importing_external_files": 228,
+      "total_direct_dependents": 235,
+      "spine_status": "rh_core",
+      "topo_depth": 4,
+      "key_declarations": [
+        "theorem Formalism.REAL.wdCas",
+        "theorem Formalism.REAL.rhoStd",
+        "theorem Formalism.REAL.casCentral",
+        "theorem Formalism.REAL.casKHighest"
+      ]
+    },
+    {
+      "rank": 20,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.PushInvertible",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 5,
+      "importing_external_files": 168,
+      "total_direct_dependents": 172,
+      "spine_status": "rh_core",
+      "topo_depth": 5,
+      "key_declarations": [
+        "structure ReciprocityTheory.ChartRestriction.G.Geo.Tor.Model",
+        "structure ReciprocityTheory.ChartRestriction.G.Geo.Tor.Moduli",
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.Model.Descends",
+        "def ReciprocityTheory.ChartRestriction.G.Geo.Tor.Dominates"
+      ]
+    },
+    {
+      "rank": 21,
+      "module": "Formalism.SharpRestriction.CuspSpanNormBounds.RelevantZeroGramTerms",
+      "macro_id": "Formalism",
+      "meso_id": "Formalism.SharpRestriction",
+      "importing_external_macros": 5,
+      "importing_external_files": 155,
+      "total_direct_dependents": 201,
+      "spine_status": "rh_core",
+      "topo_depth": 15,
+      "key_declarations": [
+        "theorem Formalism.MainNotions.S.isCutoff_exists",
+        "theorem Formalism.MainNotions.S.dimS_eq",
+        "structure Formalism.MainNotions.S.LocBessel",
+        "def Formalism.MainNotions.S.IsBesselMapSm"
+      ]
+    },
+    {
+      "rank": 22,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.BirationalGeometry.ToroidalCompactification.PullCub",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 5,
+      "importing_external_files": 145,
+      "total_direct_dependents": 153,
+      "spine_status": "rh_core",
+      "topo_depth": 13,
+      "key_declarations": [
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.exists_cancel",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.exists_comp",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.glue_unit",
+        "theorem ReciprocityTheory.ChartRestriction.G.Geo.Tor.maps_iff"
+      ]
+    },
+    {
+      "rank": 23,
+      "module": "Development.AbelianVarietyTheory.PublishedTheorems.AutomorphicForms\u2082.CuspDiscreteDecompositionGL",
+      "macro_id": "Development.AbelianVarietyTheory",
+      "meso_id": "Development.AbelianVarietyTheory.PublishedTheorems",
+      "importing_external_macros": 5,
+      "importing_external_files": 139,
+      "total_direct_dependents": 186,
+      "spine_status": "rh_core",
+      "topo_depth": 47,
+      "key_declarations": [
+        "theorem GlobalTheory.CuspRep.CuspidalL2GL.isKFinL2_of_mem_classes",
+        "theorem GlobalTheory.Published.CuspFormsBoundedGL.isUnitary",
+        "theorem GlobalTheory.CuspRep.CuspidalL2GL.isIrredSubrep_map",
+        "theorem GlobalTheory.CuspRep.CuspidalL2GL.IsFinitePartOf.unique"
+      ]
+    },
+    {
+      "rank": 24,
+      "module": "Formalism.RealPlaceAnalysis.FinalF",
+      "macro_id": "Formalism",
+      "meso_id": "Formalism.RealPlaceAnalysis",
+      "importing_external_macros": 5,
+      "importing_external_files": 113,
+      "total_direct_dependents": 125,
+      "spine_status": "rh_core",
+      "topo_depth": 6,
+      "key_declarations": [
+        "theorem Formalism.REAL.invInvariant",
+        "theorem Formalism.REAL.fockPairGl",
+        "theorem Formalism.REAL.fockCas",
+        "theorem Formalism.REAL.eabGl"
+      ]
+    },
+    {
+      "rank": 25,
+      "module": "ReciprocityTheory.ReductiveGroups.ArithmeticGeometry.SemiabelianSchemes.AbelianSchemeQuotients.IsAbelianScheme",
+      "macro_id": "ReciprocityTheory",
+      "meso_id": "ReciprocityTheory.ReductiveGroups",
+      "importing_external_macros": 5,
+      "importing_external_files": 88,
+      "total_direct_dependents": 93,
+      "spine_status": "rh_core",
+      "topo_depth": 1,
+      "key_declarations": [
+        "structure ReciprocityTheory.ChartRestriction.G.Semi.TorusExtension",
+        "class ReciprocityTheory.ChartRestriction.G.Semi.IsSemiAbelian",
+        "class ReciprocityTheory.ChartRestriction.G.Semi.IsAbelianScheme"
+      ]
+    }
+  ],
+  "canonical_paths": [
+    {
+      "origin_macro": "Development.AbelianVarietyTheory",
+      "start_module": "Development.AbelianVarietyTheory.Definitions.NonGaloisDescent.UnitLemmaGroup",
+      "target_module": "Main",
+      "hop_count": 8,
+      "macro_sequence": [
+        "Development.AbelianVarietyTheory",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Development.AbelianVarietyTheory.Definitions.NonGaloisDescent.UnitLemmaGroup",
+          "macro_id": "Development.AbelianVarietyTheory",
+          "meso_id": "Development.AbelianVarietyTheory.Definitions",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsBallSubset",
+          "macro_id": "Development.AbelianVarietyTheory",
+          "meso_id": "Development.AbelianVarietyTheory.Proofs",
+          "topo_depth": 51,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.BaseChangeIdentities.FrameMatching.HeckeEigenvalueFiniteness.Mok0",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 100,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.BaseChangeIdentities.FrameMatching.HeckeEigenvalueFiniteness.FrameExOfFin",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 108,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.BaseChangeIdentities.FillPre",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 130,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.BaseChangeIdentities.DefiniteNHolds",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 131,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 198,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Development.AutomorphicArithmetic",
+      "start_module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.CohomologicalCsdTempered",
+      "target_module": "Main",
+      "hop_count": 6,
+      "macro_sequence": [
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.CohomologicalCsdTempered",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 171,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.CharacterBoxes",
+          "topo_depth": 198,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheorems",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 199,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsCritical",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 200,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Formalism",
+      "start_module": "Formalism.LocalToGlobal.IndefiniteForms.IndefiniteTree.RealCubicMeans.LogMeanShares.LogMeanStatements.HSClaim",
+      "target_module": "Main",
+      "hop_count": 10,
+      "macro_sequence": [
+        "Formalism",
+        "Development.AbelianVarietyTheory",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Formalism.LocalToGlobal.IndefiniteForms.IndefiniteTree.RealCubicMeans.LogMeanShares.LogMeanStatements.HSClaim",
+          "macro_id": "Formalism",
+          "meso_id": "Formalism.LocalToGlobal",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.BadSetBoundOfDegeneration",
+          "macro_id": "Development.AbelianVarietyTheory",
+          "meso_id": "Development.AbelianVarietyTheory.Proofs",
+          "topo_depth": 137,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.HodgeBundleWeights.CoveringBadLocusOfDescentSteps",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 139,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.HodgeBundleWeights.TopCovolG",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 140,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.HodgeBundleWeights.TopCovolSlim2Use",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 142,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 171,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.CharacterBoxes",
+          "topo_depth": 198,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheorems",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 199,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsCritical",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 200,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Development.AutomorphicSpectrum",
+      "start_module": "Development.AutomorphicSpectrum.Definitions.GlobalGeometry.ExistsUnitFormLocalizationEtaleNbhd",
+      "target_module": "Main",
+      "hop_count": 13,
+      "macro_sequence": [
+        "Development.AutomorphicSpectrum",
+        "Development.WeilBound",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Development.AutomorphicSpectrum.Definitions.GlobalGeometry.ExistsUnitFormLocalizationEtaleNbhd",
+          "macro_id": "Development.AutomorphicSpectrum",
+          "meso_id": "Development.AutomorphicSpectrum.Definitions",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicSpectrum.Proofs.GeometryProofs.PowerMapFlatSemiabelian",
+          "macro_id": "Development.AutomorphicSpectrum",
+          "meso_id": "Development.AutomorphicSpectrum.Proofs",
+          "topo_depth": 47,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicSpectrum.Proofs.GeometryProofs.AbelianSchemeNsmulSurjective",
+          "macro_id": "Development.AutomorphicSpectrum",
+          "meso_id": "Development.AutomorphicSpectrum.Proofs",
+          "topo_depth": 48,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicSpectrum.Proofs.GeometryProofs.AbelianSchemeNsmulSurjectiveStatement",
+          "macro_id": "Development.AutomorphicSpectrum",
+          "meso_id": "Development.AutomorphicSpectrum.Proofs",
+          "topo_depth": 49,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.AbelianHeightsDuality.ZarhinTrick.IsFiniteMuFibre",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 99,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.AbelianHeightsDuality.ZarhinTrick.FinSurjOfQuasiInverse",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 100,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.AbelianHeightsDuality.ZarhinTrick.FibAmple",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 105,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.AbelianHeightsDuality.ZarhinTrick.ZarhinStatementOfDualCubeQiR",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 106,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.HodgeTatePoints.ZarTop",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 107,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 169,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 170,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 198,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "GroundTheory",
+      "start_module": "GroundTheory.HeightsAndTheta.Heights.KernelsLattice",
+      "target_module": "Main",
+      "hop_count": 9,
+      "macro_sequence": [
+        "GroundTheory",
+        "Development.WeilBound",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "GroundTheory.HeightsAndTheta.Heights.KernelsLattice",
+          "macro_id": "GroundTheory",
+          "meso_id": "GroundTheory.HeightsAndTheta",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.NefModelVolumes.TopCovolSlim2",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 140,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.AutomorphicKernels.MoriwakiBigness.HilbertSamuelApplications.TopCovolSlim2Use",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 141,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.FockModels.ArakSwapCovol",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 142,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.FockModels.EveryCharacterE",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 168,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 169,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 170,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 198,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Development.WeilBound",
+      "start_module": "Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.WittExactSequences.IsCompl",
+      "target_module": "Main",
+      "hop_count": 12,
+      "macro_sequence": [
+        "Development.WeilBound",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.WittExactSequences.IsCompl",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.WittExactSequences.ObFacts",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 13,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.CstSmooth",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 36,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.BocksteinBaseChange.OutBridge",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 72,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.PadicHodgeComparison.EtaleCohomologyComparison.BocksteinBaseChange.CstSmoothOfSide",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 73,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.CrystallineTowers.Closed",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 156,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GeometricFlagBases.GeometricRealizationOfWeightOne",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 194,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GeometricFlagBases.WeightOneGeometricRealization",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 195,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GaloisRepresentationsOfThetaLift",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 196,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.RowSrc",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 197,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 198,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "ReciprocityTheory",
+      "start_module": "ReciprocityTheory.AnalyticForms.RegularLocalRings.FinalTheorems",
+      "target_module": "Main",
+      "hop_count": 7,
+      "macro_sequence": [
+        "ReciprocityTheory",
+        "Development.AbelianVarietyTheory",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "ReciprocityTheory.AnalyticForms.RegularLocalRings.FinalTheorems",
+          "macro_id": "ReciprocityTheory",
+          "meso_id": "ReciprocityTheory.AnalyticForms",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AbelianVarietyTheory.PublishedTheorems.Divisors\u2082.GeometricallyConnectedOfIsIsoRestrict",
+          "macro_id": "Development.AbelianVarietyTheory",
+          "meso_id": "Development.AbelianVarietyTheory.PublishedTheorems",
+          "topo_depth": 7,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ArithHilbertSamuelOfPrincipalisation",
+          "macro_id": "Development.AbelianVarietyTheory",
+          "meso_id": "Development.AbelianVarietyTheory.Proofs",
+          "topo_depth": 151,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 169,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 170,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 198,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "CompanionTheory",
+      "start_module": "CompanionTheory.SpectralGeometry.CountingDefinitions.AdelicEulerProducts.CountData",
+      "target_module": "Main",
+      "hop_count": 8,
+      "macro_sequence": [
+        "CompanionTheory",
+        "Development.AutomorphicSpectrum",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "CompanionTheory.SpectralGeometry.CountingDefinitions.AdelicEulerProducts.CountData",
+          "macro_id": "CompanionTheory",
+          "meso_id": "CompanionTheory.SpectralGeometry",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicSpectrum.Proofs.GlobalProofs.EqZeroOfFourierCoefficientsVanish",
+          "macro_id": "Development.AutomorphicSpectrum",
+          "meso_id": "Development.AutomorphicSpectrum.Proofs",
+          "topo_depth": 60,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.HeightAndVanishing.VwinOfUsedV",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 136,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.PublishedHypothesesFromPatching",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 137,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.WindowBoundOfLiteratureLevel",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 148,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 170,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 198,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Development.EtaleCohomology",
+      "start_module": "Development.EtaleCohomology.CohomologicalPurity.LeafHensCutDef",
+      "target_module": "Main",
+      "hop_count": 17,
+      "macro_sequence": [
+        "Development.EtaleCohomology",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Development.EtaleCohomology.CohomologicalPurity.LeafHensCutDef",
+          "macro_id": "Development.EtaleCohomology",
+          "meso_id": "Development.EtaleCohomology.CohomologicalPurity",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.EtaleCohomology.CohomologicalPurity.LeafCoeqPf",
+          "macro_id": "Development.EtaleCohomology",
+          "meso_id": "Development.EtaleCohomology.CohomologicalPurity",
+          "topo_depth": 1,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.EtaleCohomology.CohomologicalPurity.FinLeafHens",
+          "macro_id": "Development.EtaleCohomology",
+          "meso_id": "Development.EtaleCohomology.CohomologicalPurity",
+          "topo_depth": 10,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.CommutativeAlgebra.EtaleCohomology.PurTop",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.CommutativeAlgebra",
+          "topo_depth": 19,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.KunnethLefschetz.TrInHolds",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 149,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.KunnethLefschetz.InFormalGroupPoints",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 150,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.KunnethLefschetz.DiagonalEtaleThreeOfFirst",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 151,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.KunnethLefschetz.EtSideGood",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 152,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.KunnethLefschetz.CoreHolds",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 153,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.KunnethLefschetz.EtSideGoodHolds",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 154,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.CrystallineTowers.ClosedHT",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 155,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GeometricFlagBases.GeometricRealizationOfWeightOne",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 194,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GeometricFlagBases.WeightOneGeometricRealization",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 195,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.GaloisRepresentationsOfThetaLift",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 196,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.RowSrc",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.Foundations",
+          "topo_depth": 197,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 198,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Development.ResolutionOfSingularities",
+      "start_module": "Development.ResolutionOfSingularities.Foundations.BlowupUniversalProperty",
+      "target_module": "Main",
+      "hop_count": 8,
+      "macro_sequence": [
+        "Development.ResolutionOfSingularities",
+        "Development.WeilBound",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Development.ResolutionOfSingularities.Foundations.BlowupUniversalProperty",
+          "macro_id": "Development.ResolutionOfSingularities",
+          "meso_id": "Development.ResolutionOfSingularities.Foundations",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.ResolutionOfSingularities.EmbeddedResolution.EtaleCoordinates.CoordinateDivisorRadical",
+          "macro_id": "Development.ResolutionOfSingularities",
+          "meso_id": "Development.ResolutionOfSingularities.EmbeddedResolution",
+          "topo_depth": 7,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.ResolutionCharZero.RqGbnd",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 98,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.WeilBound.CoreStatements.ResolutionCharZero.PrincipalisationCharZeroClosed",
+          "macro_id": "Development.WeilBound",
+          "meso_id": "Development.WeilBound.CoreStatements",
+          "topo_depth": 100,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 169,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 170,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 198,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "PositivityTheory",
+      "start_module": "PositivityTheory.AutomorphicForms.PublishedInputs.JacquetLanglands.TorusKernels.ComplexMinusRealLineMeasureCoordinates",
+      "target_module": "Main",
+      "hop_count": 12,
+      "macro_sequence": [
+        "PositivityTheory",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "PositivityTheory.AutomorphicForms.PublishedInputs.JacquetLanglands.TorusKernels.ComplexMinusRealLineMeasureCoordinates",
+          "macro_id": "PositivityTheory",
+          "meso_id": "PositivityTheory.AutomorphicForms",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "PositivityTheory.AutomorphicForms.PublishedInputs.JacquetLanglands.TorusKernels.ActionIntegralSwapProof",
+          "macro_id": "PositivityTheory",
+          "meso_id": "PositivityTheory.AutomorphicForms",
+          "topo_depth": 1,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "PositivityTheory.AutomorphicForms.PublishedInputs.JacquetLanglands.TorusKernels.FinalTF",
+          "macro_id": "PositivityTheory",
+          "meso_id": "PositivityTheory.AutomorphicForms",
+          "topo_depth": 4,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "PositivityTheory.AutomorphicForms.PublishedInputs.JacquetLanglands.TorusKernels.FinalH",
+          "macro_id": "PositivityTheory",
+          "meso_id": "PositivityTheory.AutomorphicForms",
+          "topo_depth": 110,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "PositivityTheory.AutomorphicForms.PublishedInputs.JacquetLanglands.TorusKernels.MixSeedOf",
+          "macro_id": "PositivityTheory",
+          "meso_id": "PositivityTheory.AutomorphicForms",
+          "topo_depth": 111,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.IdeleGenerators.NormCongruenceUnits.SeedII",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 112,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.HeightAndVanishing.HypothesesV",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 121,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.CharacterBoxes.RiemannHypothesisOfEveryCharacter",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.CharacterBoxes",
+          "topo_depth": 167,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 169,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 170,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 198,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Development.DiscreteGroups",
+      "start_module": "Development.DiscreteGroups.GlobalIrreducibility.DzStickDefs",
+      "target_module": "Main",
+      "hop_count": 17,
+      "macro_sequence": [
+        "Development.DiscreteGroups",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Development.DiscreteGroups.GlobalIrreducibility.DzStickDefs",
+          "macro_id": "Development.DiscreteGroups",
+          "meso_id": "Development.DiscreteGroups.GlobalIrreducibility",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.DiscreteGroups.GlobalIrreducibility.DzStickDigits",
+          "macro_id": "Development.DiscreteGroups",
+          "meso_id": "Development.DiscreteGroups.GlobalIrreducibility",
+          "topo_depth": 1,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.DiscreteGroups.GlobalIrreducibility.DzDigShift",
+          "macro_id": "Development.DiscreteGroups",
+          "meso_id": "Development.DiscreteGroups.GlobalIrreducibility",
+          "topo_depth": 2,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.DiscreteGroups.GlobalIrreducibility.DzDigMain",
+          "macro_id": "Development.DiscreteGroups",
+          "meso_id": "Development.DiscreteGroups.GlobalIrreducibility",
+          "topo_depth": 3,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.DiscreteGroups.GlobalIrreducibility.NarrowBigHolds",
+          "macro_id": "Development.DiscreteGroups",
+          "meso_id": "Development.DiscreteGroups.GlobalIrreducibility",
+          "topo_depth": 65,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.FockModels.DzNarrow",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 75,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.FockModels.DzSwap",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 99,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.GlobalArtinReciprocityTrivial",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 124,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.LocalLanglandsGLAndPurityAtMember",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 125,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.ThetaLiftHypothesesOfNonvanishing",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 134,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.HypothesesNonemptyOfUnramifiedExponents",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 141,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.SiegelEisensteinSecondTermHypotheses",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 170,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.ThetaCorrespondence",
+          "topo_depth": 171,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.CharacterBoxes",
+          "topo_depth": 198,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheorems",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 199,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsCritical",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 200,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Lemmata",
+      "start_module": "Lemmata.GeneralBFact.Imports",
+      "target_module": "Main",
+      "hop_count": 12,
+      "macro_sequence": [
+        "Lemmata",
+        "ReciprocityTheory",
+        "Development.AutomorphicSpectrum",
+        "CompanionTheory",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lemmata.GeneralBFact.Imports",
+          "macro_id": "Lemmata",
+          "meso_id": "Lemmata.GeneralBFact",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "ReciprocityTheory.ReductiveGroups.DiscreteSeries.FormalDegree.CauchyBinet",
+          "macro_id": "ReciprocityTheory",
+          "meso_id": "ReciprocityTheory.ReductiveGroups",
+          "topo_depth": 1,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "ReciprocityTheory.ReductiveGroups.DiscreteSeries.FormalDegree.EigenvectorUnitaryMulStar",
+          "macro_id": "ReciprocityTheory",
+          "meso_id": "ReciprocityTheory.ReductiveGroups",
+          "topo_depth": 20,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "ReciprocityTheory.ReductiveGroups.DiscreteSeries.FormalDegree.IntegrableOfContinuousCompact",
+          "macro_id": "ReciprocityTheory",
+          "meso_id": "ReciprocityTheory.ReductiveGroups",
+          "topo_depth": 22,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicSpectrum.Proofs.BlockDecomposition.CKContinuous",
+          "macro_id": "Development.AutomorphicSpectrum",
+          "meso_id": "Development.AutomorphicSpectrum.Proofs",
+          "topo_depth": 34,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "CompanionTheory.RealGroups.FormalDegrees.ArchimedeanFormalDegrees.NormIndOfSteps",
+          "macro_id": "CompanionTheory",
+          "meso_id": "CompanionTheory.RealGroups",
+          "topo_depth": 77,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "CompanionTheory.RealGroups.FormalDegrees.ArchimedeanFormalDegrees.ExplicitFunctionSquareIntegrable",
+          "macro_id": "CompanionTheory",
+          "meso_id": "CompanionTheory.RealGroups",
+          "topo_depth": 78,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "CompanionTheory.RealGroups.DiscreteSeries.DiscreteSeriesClassification.KTypesAbove",
+          "macro_id": "CompanionTheory",
+          "meso_id": "CompanionTheory.RealGroups",
+          "topo_depth": 94,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TemperedProductOfSquareIntegrable",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 169,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 170,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 198,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "BuildAid",
+      "start_module": "BuildAid.D3",
+      "target_module": "Main",
+      "hop_count": 8,
+      "macro_sequence": [
+        "BuildAid",
+        "Development.AbelianVarietyTheory",
+        "Development.AutomorphicArithmetic",
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "BuildAid.D3",
+          "macro_id": "BuildAid",
+          "meso_id": "BuildAid.D3",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.NonzeroPlacesOverPrimesLifts",
+          "macro_id": "Development.AbelianVarietyTheory",
+          "meso_id": "Development.AbelianVarietyTheory.Definitions",
+          "topo_depth": 69,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.ParMem",
+          "macro_id": "Development.AbelianVarietyTheory",
+          "meso_id": "Development.AbelianVarietyTheory.Definitions",
+          "topo_depth": 94,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AbelianVarietyTheory.Definitions.AutomorphicMembership.Brauer",
+          "macro_id": "Development.AbelianVarietyTheory",
+          "meso_id": "Development.AbelianVarietyTheory.Definitions",
+          "topo_depth": 95,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.LitAut",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 109,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.TopMainZj",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 170,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Development.AutomorphicArithmetic.AutomorphicVarieties.SmallClassNumbers.CorGKOf",
+          "macro_id": "Development.AutomorphicArithmetic",
+          "meso_id": "Development.AutomorphicArithmetic.AutomorphicVarieties",
+          "topo_depth": 198,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Supplements",
+      "start_module": "Supplements.Kernels.MainTheorems",
+      "target_module": "Main",
+      "hop_count": 3,
+      "macro_sequence": [
+        "Supplements",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Supplements.Kernels.MainTheorems",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 199,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsCritical",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 200,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Supplements.Kernels.MainTheoremsAll",
+          "macro_id": "Supplements",
+          "meso_id": "Supplements.Kernels",
+          "topo_depth": 201,
+          "spine_status": "side_branch_only"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 202,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    }
+  ]
+}

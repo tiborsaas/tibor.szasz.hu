@@ -1,4 +1,4 @@
-// Plate 03: Step-by-step fullscreen Neobrutalist artworks culminating in the full poster view.
+// Plate 05: Step-by-step fullscreen Neobrutalist artworks culminating in the full poster view.
 // STRICT RULE: ONLY visible headings/labels using top-1000 English words.
 
 const ORIGINAL_SPEC = {
@@ -1386,7 +1386,7 @@ function drawCircuitPipes(svgEl, frameEl, blockEls, macroEdges, mode, focusId) {
 }
 
 async function loadCorpus(datasetId, specMap) {
-  const base = `../../datasets/${datasetId}`;
+  const base = `../datasets/${datasetId}`;
   const [manifest, macroNodes, macroEdges, mesoNodes, mesoEdges] = await Promise.all([
     fetch(`${base}/manifest.json`).then((r) => r.json()),
     fetch(`${base}/macro_components.json`).then((r) => r.json()),

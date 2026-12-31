@@ -134,8 +134,15 @@
   justify-content: center;
   padding: 16px 8px 10px;
   color: var(--ink);
+  text-decoration: none;
   border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 12px;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.plate-emblem svg {
+  transition: transform 160ms ease;
 }
 
 .plate-title {
@@ -219,6 +226,12 @@
 }
 
 @media (hover: hover) {
+  .plate-emblem:hover {
+    background: var(--ink-faint);
+  }
+  .plate-emblem:hover svg {
+    transform: scale(1.03);
+  }
   .plate-launch:hover {
     background: transparent;
     color: var(--ink);
@@ -229,6 +242,7 @@
   }
 }
 
+.plate-emblem:focus-visible,
 .plate-launch:focus-visible,
 .plate-sublink:focus-visible {
   outline: 2px solid var(--ink);
@@ -250,4 +264,8 @@
 
 .catalog-footer code {
   color: var(--ink);
+}
+
+.columns p {
+  columns: 2;
 }

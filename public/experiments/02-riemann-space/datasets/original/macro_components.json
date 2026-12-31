@@ -1,0 +1,3932 @@
+[
+  {
+    "id": "BuildAid",
+    "label": "BuildAid",
+    "level": "macro",
+    "library": "BuildAid",
+    "macro_id": "BuildAid",
+    "mass": {
+      "file_count": 5,
+      "loc": 20,
+      "non_blank_loc": 15,
+      "code_loc": 15,
+      "byte_size": 850,
+      "declaration_count": 0,
+      "loc_per_file_mean": 4.0,
+      "loc_per_file_median": 4.0,
+      "loc_per_file_p90": 4.0,
+      "loc_per_file_max": 4
+    },
+    "ontology": {
+      "theorem_lemma_count": 0,
+      "def_structure_count": 0,
+      "instance_count": 0,
+      "theorem_lemma_ratio": 0.0,
+      "def_structure_ratio": 0.0,
+      "instance_ratio": 0.0,
+      "tactic_decl_count": 0,
+      "term_decl_count": 0
+    },
+    "complexity": {
+      "decl_span_median": 0.0,
+      "decl_span_p90": 0.0,
+      "decl_span_max": 0,
+      "have_per_theorem": 0.0,
+      "bullet_per_tactic_decl": 0.0,
+      "calc_per_1k_loc": 0.0
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 0.0,
+      "topo_depth_p90": 0.0,
+      "topo_depth_max": 0,
+      "dist_to_main_min": 8,
+      "dist_to_main_max": 19,
+      "upstream_cone_files": 5,
+      "rh_core_file_count": 5,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 1
+    },
+    "cohesion": {
+      "internal_edge_count": 0,
+      "incoming_external_edges": 0,
+      "outgoing_external_edges": 38,
+      "internal_edge_density": 0.0,
+      "namespace_entropy": 0.0,
+      "dominant_namespaces": []
+    },
+    "mathlib_roots": {
+      "total_imports": 0,
+      "imports_per_file": 0.0,
+      "buckets": []
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 0,
+      "decl_term_mode": 0,
+      "rw_count": 0,
+      "simp_count": 0,
+      "ring_count": 0,
+      "field_simp_count": 0,
+      "linear_combination_count": 0,
+      "linarith_count": 0,
+      "nlinarith_count": 0,
+      "gcongr_count": 0,
+      "positivity_count": 0,
+      "omega_count": 0,
+      "norm_num_count": 0,
+      "bound_count": 0,
+      "calc_count": 0,
+      "rcases_count": 0,
+      "cases_count": 0,
+      "match_count": 0,
+      "by_cases_count": 0,
+      "split_ifs_count": 0,
+      "bullet_count": 0,
+      "have_count": 0,
+      "obtain_count": 0,
+      "use_count": 0,
+      "refine_count": 0,
+      "apply_count": 0,
+      "exact_count": 0,
+      "by_contra_count": 0,
+      "exfalso_count": 0,
+      "absurd_count": 0,
+      "classical_choose_count": 0,
+      "induction_count": 0,
+      "ext_count": 0,
+      "funext_count": 0,
+      "congr_count": 0,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.4898
+      },
+      "algebraic_rewrite": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.9594
+      },
+      "analytic_bounds": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.5083
+      },
+      "case_branching": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.9781
+      },
+      "deductive_cadence": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -2.0483
+      },
+      "indirect_classical": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.6482
+      },
+      "structural_recursive": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.8316
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.0,
+        "log": 0.0666
+      },
+      "loc": {
+        "linear": 0.0,
+        "log": 0.0
+      },
+      "non_blank_loc": {
+        "linear": 0.0,
+        "log": 0.0
+      },
+      "code_loc": {
+        "linear": 0.0,
+        "log": 0.0
+      },
+      "declaration_count": {
+        "linear": 0.0,
+        "log": 0.0
+      },
+      "topo_depth_median": {
+        "linear": 0.0,
+        "log": 0.0
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.0,
+        "log": 0.0
+      },
+      "upstream_cone_files": {
+        "linear": 0.0,
+        "log": 0.0
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        -0.03744,
+        -0.13288
+      ],
+      "embedding_3d": [
+        -0.03744,
+        0.0,
+        -0.54576
+      ],
+      "stratified_2d": [
+        -0.03744,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "Lemmata",
+    "label": "Lemmata",
+    "level": "macro",
+    "library": "Lemmata",
+    "macro_id": "Lemmata",
+    "mass": {
+      "file_count": 167,
+      "loc": 9232,
+      "non_blank_loc": 8561,
+      "code_loc": 8561,
+      "byte_size": 452342,
+      "declaration_count": 251,
+      "loc_per_file_mean": 55.28,
+      "loc_per_file_median": 40.0,
+      "loc_per_file_p90": 90.2,
+      "loc_per_file_max": 364
+    },
+    "ontology": {
+      "theorem_lemma_count": 245,
+      "def_structure_count": 6,
+      "instance_count": 0,
+      "theorem_lemma_ratio": 0.9761,
+      "def_structure_ratio": 0.0239,
+      "instance_ratio": 0.0,
+      "tactic_decl_count": 243,
+      "term_decl_count": 8
+    },
+    "complexity": {
+      "decl_span_median": 23.0,
+      "decl_span_p90": 50.0,
+      "decl_span_max": 282,
+      "have_per_theorem": 4.0857,
+      "bullet_per_tactic_decl": 1.2634,
+      "calc_per_1k_loc": 3.7379
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 0.0,
+      "topo_depth_p90": 2.4,
+      "topo_depth_max": 17,
+      "dist_to_main_min": 8,
+      "dist_to_main_max": 25,
+      "upstream_cone_files": 836,
+      "rh_core_file_count": 167,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 1
+    },
+    "cohesion": {
+      "internal_edge_count": 0,
+      "incoming_external_edges": 641,
+      "outgoing_external_edges": 168,
+      "internal_edge_density": 0.0,
+      "namespace_entropy": 7.3837,
+      "dominant_namespaces": [
+        {
+          "namespace": "Bl.AddValuationProducts",
+          "count": 1
+        },
+        {
+          "namespace": "Bl.b110",
+          "count": 1
+        },
+        {
+          "namespace": "Bl.general_b_fact_upper_bis_form",
+          "count": 1
+        },
+        {
+          "namespace": "Bl.FreeLattices",
+          "count": 1
+        },
+        {
+          "namespace": "Bl.VolumeRatioCancellation",
+          "count": 1
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 167,
+      "imports_per_file": 1.0,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 167,
+          "share": 1.0
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 243,
+      "decl_term_mode": 8,
+      "rw_count": 982,
+      "simp_count": 273,
+      "ring_count": 73,
+      "field_simp_count": 14,
+      "linear_combination_count": 11,
+      "linarith_count": 11,
+      "nlinarith_count": 3,
+      "gcongr_count": 10,
+      "positivity_count": 8,
+      "omega_count": 23,
+      "norm_num_count": 6,
+      "bound_count": 0,
+      "calc_count": 32,
+      "rcases_count": 30,
+      "cases_count": 0,
+      "match_count": 0,
+      "by_cases_count": 33,
+      "split_ifs_count": 2,
+      "bullet_count": 307,
+      "have_count": 1001,
+      "obtain_count": 331,
+      "use_count": 0,
+      "refine_count": 253,
+      "apply_count": 59,
+      "exact_count": 672,
+      "by_contra_count": 26,
+      "exfalso_count": 9,
+      "absurd_count": 29,
+      "classical_choose_count": 0,
+      "induction_count": 102,
+      "ext_count": 27,
+      "funext_count": 18,
+      "congr_count": 29,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.0319,
+        "norm_linear": 0.0319,
+        "norm_log": 0.0453,
+        "z_score": -1.3688
+      },
+      "algebraic_rewrite": {
+        "raw": 158.0423,
+        "norm_linear": 0.7185,
+        "norm_log": 0.9391,
+        "z_score": 0.2377
+      },
+      "analytic_bounds": {
+        "raw": 10.8632,
+        "norm_linear": 0.2589,
+        "norm_log": 0.6578,
+        "z_score": -0.5922
+      },
+      "case_branching": {
+        "raw": 43.4529,
+        "norm_linear": 0.6536,
+        "norm_log": 0.9009,
+        "z_score": -0.0937
+      },
+      "deductive_cadence": {
+        "raw": 270.5291,
+        "norm_linear": 0.8451,
+        "norm_log": 0.9709,
+        "z_score": 0.3034
+      },
+      "indirect_classical": {
+        "raw": 7.4758,
+        "norm_linear": 0.8928,
+        "norm_log": 0.955,
+        "z_score": 1.6385
+      },
+      "structural_recursive": {
+        "raw": 20.5583,
+        "norm_linear": 0.7718,
+        "norm_log": 0.9252,
+        "z_score": 0.5046
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.0017,
+        "log": 0.3868
+      },
+      "loc": {
+        "linear": 0.0011,
+        "log": 0.473
+      },
+      "non_blank_loc": {
+        "linear": 0.0012,
+        "log": 0.4819
+      },
+      "code_loc": {
+        "linear": 0.0012,
+        "log": 0.4819
+      },
+      "declaration_count": {
+        "linear": 0.0005,
+        "log": 0.4243
+      },
+      "topo_depth_median": {
+        "linear": 0.0,
+        "log": 0.0
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.0,
+        "log": 0.0
+      },
+      "upstream_cone_files": {
+        "linear": 0.0047,
+        "log": 0.4803
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        -0.02805,
+        1.0
+      ],
+      "embedding_3d": [
+        -0.02805,
+        0.0,
+        0.3616
+      ],
+      "stratified_2d": [
+        -0.02805,
+        0.0
+      ]
+    }
+  },
+  {
+    "id": "GroundTheory",
+    "label": "GroundTheory",
+    "level": "macro",
+    "library": "GroundTheory",
+    "macro_id": "GroundTheory",
+    "mass": {
+      "file_count": 8507,
+      "loc": 1119138,
+      "non_blank_loc": 963283,
+      "code_loc": 963283,
+      "byte_size": 54564791,
+      "declaration_count": 75058,
+      "loc_per_file_mean": 131.55,
+      "loc_per_file_median": 89.0,
+      "loc_per_file_p90": 305.0,
+      "loc_per_file_max": 1177
+    },
+    "ontology": {
+      "theorem_lemma_count": 54211,
+      "def_structure_count": 18983,
+      "instance_count": 1864,
+      "theorem_lemma_ratio": 0.7223,
+      "def_structure_ratio": 0.2529,
+      "instance_ratio": 0.0248,
+      "tactic_decl_count": 43415,
+      "term_decl_count": 31292
+    },
+    "complexity": {
+      "decl_span_median": 7.0,
+      "decl_span_p90": 26.0,
+      "decl_span_max": 429,
+      "have_per_theorem": 2.3219,
+      "bullet_per_tactic_decl": 0.9082,
+      "calc_per_1k_loc": 2.7375
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 8.0,
+      "topo_depth_p90": 21.0,
+      "topo_depth_max": 68,
+      "dist_to_main_min": 5,
+      "dist_to_main_max": 32,
+      "upstream_cone_files": 9246,
+      "rh_core_file_count": 8507,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 204
+    },
+    "cohesion": {
+      "internal_edge_count": 20797,
+      "incoming_external_edges": 1230,
+      "outgoing_external_edges": 7709,
+      "internal_edge_density": 0.6994,
+      "namespace_entropy": 2.3698,
+      "dominant_namespaces": [
+        {
+          "namespace": "GroundTheory.Heights\u2082.Heights",
+          "count": 8244
+        },
+        {
+          "namespace": "GroundTheory.Automorphic",
+          "count": 458
+        },
+        {
+          "namespace": "GroundTheory.ProfCoh",
+          "count": 449
+        },
+        {
+          "namespace": "GroundTheory.Global",
+          "count": 370
+        },
+        {
+          "namespace": "GroundTheory.PAdicHodge",
+          "count": 226
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 8486,
+      "imports_per_file": 0.9975,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 8486,
+          "share": 1.0
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 43415,
+      "decl_term_mode": 31292,
+      "rw_count": 108110,
+      "simp_count": 41493,
+      "ring_count": 7707,
+      "field_simp_count": 1620,
+      "linear_combination_count": 1207,
+      "linarith_count": 3771,
+      "nlinarith_count": 1044,
+      "gcongr_count": 668,
+      "positivity_count": 2955,
+      "omega_count": 6344,
+      "norm_num_count": 1888,
+      "bound_count": 46,
+      "calc_count": 2637,
+      "rcases_count": 2955,
+      "cases_count": 871,
+      "match_count": 45,
+      "by_cases_count": 4495,
+      "split_ifs_count": 1902,
+      "bullet_count": 39429,
+      "have_count": 125874,
+      "obtain_count": 29682,
+      "use_count": 1,
+      "refine_count": 29885,
+      "apply_count": 6551,
+      "exact_count": 58874,
+      "by_contra_count": 2473,
+      "exfalso_count": 262,
+      "absurd_count": 1565,
+      "classical_choose_count": 81,
+      "induction_count": 3537,
+      "ext_count": 5455,
+      "funext_count": 6992,
+      "congr_count": 3713,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.4189,
+        "norm_linear": 0.4189,
+        "norm_log": 0.5047,
+        "z_score": 0.0993
+      },
+      "algebraic_rewrite": {
+        "raw": 166.2409,
+        "norm_linear": 0.7558,
+        "norm_log": 0.9484,
+        "z_score": 0.3517
+      },
+      "analytic_bounds": {
+        "raw": 20.0907,
+        "norm_linear": 0.4789,
+        "norm_log": 0.8108,
+        "z_score": 0.186
+      },
+      "case_branching": {
+        "raw": 51.5913,
+        "norm_linear": 0.7761,
+        "norm_log": 0.9408,
+        "z_score": 0.2593
+      },
+      "deductive_cadence": {
+        "raw": 260.4292,
+        "norm_linear": 0.8136,
+        "norm_log": 0.9644,
+        "z_score": 0.2156
+      },
+      "indirect_classical": {
+        "raw": 4.548,
+        "norm_linear": 0.5431,
+        "norm_log": 0.7656,
+        "z_score": 0.3513
+      },
+      "structural_recursive": {
+        "raw": 20.4478,
+        "norm_linear": 0.7677,
+        "norm_log": 0.9236,
+        "z_score": 0.4921
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.0857,
+        "log": 0.764
+      },
+      "loc": {
+        "linear": 0.1374,
+        "log": 0.8458
+      },
+      "non_blank_loc": {
+        "linear": 0.1313,
+        "log": 0.8443
+      },
+      "code_loc": {
+        "linear": 0.1313,
+        "log": 0.8443
+      },
+      "declaration_count": {
+        "linear": 0.1643,
+        "log": 0.8614
+      },
+      "topo_depth_median": {
+        "linear": 0.04,
+        "log": 0.4143
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.706,
+        "log": 0.7702
+      },
+      "upstream_cone_files": {
+        "linear": 0.0528,
+        "log": 0.7139
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        -0.03935,
+        -0.15463
+      ],
+      "embedding_3d": [
+        -0.03935,
+        0.04,
+        -0.18457
+      ],
+      "stratified_2d": [
+        -0.03935,
+        0.04
+      ]
+    }
+  },
+  {
+    "id": "ReciprocityTheory",
+    "label": "ReciprocityTheory",
+    "level": "macro",
+    "library": "ReciprocityTheory",
+    "macro_id": "ReciprocityTheory",
+    "mass": {
+      "file_count": 3845,
+      "loc": 563016,
+      "non_blank_loc": 498172,
+      "code_loc": 498172,
+      "byte_size": 28914051,
+      "declaration_count": 36395,
+      "loc_per_file_mean": 146.43,
+      "loc_per_file_median": 129.0,
+      "loc_per_file_p90": 281.6,
+      "loc_per_file_max": 1523
+    },
+    "ontology": {
+      "theorem_lemma_count": 27722,
+      "def_structure_count": 8426,
+      "instance_count": 247,
+      "theorem_lemma_ratio": 0.7617,
+      "def_structure_ratio": 0.2315,
+      "instance_ratio": 0.0068,
+      "tactic_decl_count": 25161,
+      "term_decl_count": 10994
+    },
+    "complexity": {
+      "decl_span_median": 7.0,
+      "decl_span_p90": 30.0,
+      "decl_span_max": 371,
+      "have_per_theorem": 2.8444,
+      "bullet_per_tactic_decl": 0.877,
+      "calc_per_1k_loc": 4.8718
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 10.0,
+      "topo_depth_p90": 30.0,
+      "topo_depth_max": 76,
+      "dist_to_main_min": 6,
+      "dist_to_main_max": 36,
+      "upstream_cone_files": 5601,
+      "rh_core_file_count": 3845,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 136
+    },
+    "cohesion": {
+      "internal_edge_count": 8711,
+      "incoming_external_edges": 334,
+      "outgoing_external_edges": 39723,
+      "internal_edge_density": 0.1786,
+      "namespace_entropy": 3.2319,
+      "dominant_namespaces": [
+        {
+          "namespace": "ReciprocityTheory.ChartRestriction.G",
+          "count": 1861
+        },
+        {
+          "namespace": "ReciprocityTheory.ChartRestriction.DS",
+          "count": 1127
+        },
+        {
+          "namespace": "ReciprocityTheory.ChartRestriction.L1",
+          "count": 126
+        },
+        {
+          "namespace": "ReciprocityTheory.PGsh.Up",
+          "count": 96
+        },
+        {
+          "namespace": "ReciprocityTheory.DiscreteGroups.LocalClassField",
+          "count": 91
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 650,
+      "imports_per_file": 0.1691,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 579,
+          "share": 0.8908
+        },
+        {
+          "bucket": "RingTheory",
+          "count": 22,
+          "share": 0.0338
+        },
+        {
+          "bucket": "Analysis",
+          "count": 15,
+          "share": 0.0231
+        },
+        {
+          "bucket": "AlgebraicGeometry",
+          "count": 14,
+          "share": 0.0215
+        },
+        {
+          "bucket": "LinearAlgebra",
+          "count": 7,
+          "share": 0.0108
+        },
+        {
+          "bucket": "Algebra",
+          "count": 4,
+          "share": 0.0062
+        },
+        {
+          "bucket": "FieldTheory",
+          "count": 3,
+          "share": 0.0046
+        },
+        {
+          "bucket": "Topology",
+          "count": 2,
+          "share": 0.0031
+        },
+        {
+          "bucket": "MeasureTheory",
+          "count": 2,
+          "share": 0.0031
+        },
+        {
+          "bucket": "NumberTheory",
+          "count": 1,
+          "share": 0.0015
+        },
+        {
+          "bucket": "CategoryTheory",
+          "count": 1,
+          "share": 0.0015
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 25161,
+      "decl_term_mode": 10994,
+      "rw_count": 61261,
+      "simp_count": 30409,
+      "ring_count": 5469,
+      "field_simp_count": 751,
+      "linear_combination_count": 772,
+      "linarith_count": 3613,
+      "nlinarith_count": 1219,
+      "gcongr_count": 440,
+      "positivity_count": 2378,
+      "omega_count": 3862,
+      "norm_num_count": 1554,
+      "bound_count": 22,
+      "calc_count": 2427,
+      "rcases_count": 1555,
+      "cases_count": 532,
+      "match_count": 32,
+      "by_cases_count": 3050,
+      "split_ifs_count": 1898,
+      "bullet_count": 22067,
+      "have_count": 78852,
+      "obtain_count": 12600,
+      "use_count": 1,
+      "refine_count": 14766,
+      "apply_count": 4621,
+      "exact_count": 32762,
+      "by_contra_count": 1200,
+      "exfalso_count": 335,
+      "absurd_count": 813,
+      "classical_choose_count": 140,
+      "induction_count": 1366,
+      "ext_count": 3006,
+      "funext_count": 3925,
+      "congr_count": 2576,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.3041,
+        "norm_linear": 0.3041,
+        "norm_log": 0.383,
+        "z_score": -0.3361
+      },
+      "algebraic_rewrite": {
+        "raw": 198.0481,
+        "norm_linear": 0.9004,
+        "norm_log": 0.9807,
+        "z_score": 0.7939
+      },
+      "analytic_bounds": {
+        "raw": 31.1439,
+        "norm_linear": 0.7424,
+        "norm_log": 0.9229,
+        "z_score": 1.1181
+      },
+      "case_branching": {
+        "raw": 58.4818,
+        "norm_linear": 0.8797,
+        "norm_log": 0.9701,
+        "z_score": 0.5581
+      },
+      "deductive_cadence": {
+        "raw": 288.2579,
+        "norm_linear": 0.9005,
+        "norm_log": 0.9819,
+        "z_score": 0.4575
+      },
+      "indirect_classical": {
+        "raw": 4.9943,
+        "norm_linear": 0.5964,
+        "norm_log": 0.8002,
+        "z_score": 0.5475
+      },
+      "structural_recursive": {
+        "raw": 21.8258,
+        "norm_linear": 0.8194,
+        "norm_log": 0.9424,
+        "z_score": 0.6486
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.0387,
+        "log": 0.6877
+      },
+      "loc": {
+        "linear": 0.0691,
+        "log": 0.7924
+      },
+      "non_blank_loc": {
+        "linear": 0.0679,
+        "log": 0.7937
+      },
+      "code_loc": {
+        "linear": 0.0679,
+        "log": 0.7937
+      },
+      "declaration_count": {
+        "linear": 0.0797,
+        "log": 0.8059
+      },
+      "topo_depth_median": {
+        "linear": 0.05,
+        "log": 0.4522
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.1803,
+        "log": 0.2387
+      },
+      "upstream_cone_files": {
+        "linear": 0.0319,
+        "log": 0.6652
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        -0.06249,
+        0.54583
+      ],
+      "embedding_3d": [
+        -0.06249,
+        0.05,
+        0.1554
+      ],
+      "stratified_2d": [
+        -0.06249,
+        0.05
+      ]
+    }
+  },
+  {
+    "id": "CompanionTheory",
+    "label": "CompanionTheory",
+    "level": "macro",
+    "library": "CompanionTheory",
+    "macro_id": "CompanionTheory",
+    "mass": {
+      "file_count": 2027,
+      "loc": 194218,
+      "non_blank_loc": 173982,
+      "code_loc": 173982,
+      "byte_size": 11296366,
+      "declaration_count": 11767,
+      "loc_per_file_mean": 95.82,
+      "loc_per_file_median": 58.0,
+      "loc_per_file_p90": 247.0,
+      "loc_per_file_max": 1014
+    },
+    "ontology": {
+      "theorem_lemma_count": 9419,
+      "def_structure_count": 2306,
+      "instance_count": 42,
+      "theorem_lemma_ratio": 0.8005,
+      "def_structure_ratio": 0.196,
+      "instance_ratio": 0.0036,
+      "tactic_decl_count": 8036,
+      "term_decl_count": 3663
+    },
+    "complexity": {
+      "decl_span_median": 7.0,
+      "decl_span_p90": 33.0,
+      "decl_span_max": 253,
+      "have_per_theorem": 2.9456,
+      "bullet_per_tactic_decl": 1.1268,
+      "calc_per_1k_loc": 4.2533
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 32.0,
+      "topo_depth_p90": 92.0,
+      "topo_depth_max": 114,
+      "dist_to_main_min": 5,
+      "dist_to_main_max": 30,
+      "upstream_cone_files": 32405,
+      "rh_core_file_count": 2027,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 219
+    },
+    "cohesion": {
+      "internal_edge_count": 5034,
+      "incoming_external_edges": 2421,
+      "outgoing_external_edges": 1878,
+      "internal_edge_density": 0.5394,
+      "namespace_entropy": 6.1999,
+      "dominant_namespaces": [
+        {
+          "namespace": "GlobalTheory.CompanionTheory.SW",
+          "count": 321
+        },
+        {
+          "namespace": "GlobalTheory",
+          "count": 143
+        },
+        {
+          "namespace": "Gp91",
+          "count": 142
+        },
+        {
+          "namespace": "GlobalTheory.CompanionTheory.Ar",
+          "count": 81
+        },
+        {
+          "namespace": "CompanionTheory.D.gk",
+          "count": 64
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 1523,
+      "imports_per_file": 0.7514,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 1523,
+          "share": 1.0
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 8036,
+      "decl_term_mode": 3663,
+      "rw_count": 19539,
+      "simp_count": 10999,
+      "ring_count": 1339,
+      "field_simp_count": 200,
+      "linear_combination_count": 204,
+      "linarith_count": 1044,
+      "nlinarith_count": 327,
+      "gcongr_count": 129,
+      "positivity_count": 823,
+      "omega_count": 1236,
+      "norm_num_count": 361,
+      "bound_count": 7,
+      "calc_count": 740,
+      "rcases_count": 600,
+      "cases_count": 134,
+      "match_count": 2,
+      "by_cases_count": 1272,
+      "split_ifs_count": 503,
+      "bullet_count": 9055,
+      "have_count": 27745,
+      "obtain_count": 6824,
+      "use_count": 2,
+      "refine_count": 6500,
+      "apply_count": 1484,
+      "exact_count": 11736,
+      "by_contra_count": 434,
+      "exfalso_count": 61,
+      "absurd_count": 308,
+      "classical_choose_count": 6,
+      "induction_count": 603,
+      "ext_count": 1108,
+      "funext_count": 1506,
+      "congr_count": 869,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.3131,
+        "norm_linear": 0.3131,
+        "norm_log": 0.393,
+        "z_score": -0.3019
+      },
+      "algebraic_rewrite": {
+        "raw": 185.5422,
+        "norm_linear": 0.8435,
+        "norm_log": 0.9686,
+        "z_score": 0.62
+      },
+      "analytic_bounds": {
+        "raw": 26.8246,
+        "norm_linear": 0.6394,
+        "norm_log": 0.8845,
+        "z_score": 0.7539
+      },
+      "case_branching": {
+        "raw": 66.4781,
+        "norm_linear": 1.0,
+        "norm_log": 1.0,
+        "z_score": 0.9048
+      },
+      "deductive_cadence": {
+        "raw": 312.0495,
+        "norm_linear": 0.9748,
+        "norm_log": 0.9956,
+        "z_score": 0.6643
+      },
+      "indirect_classical": {
+        "raw": 4.6499,
+        "norm_linear": 0.5553,
+        "norm_log": 0.7738,
+        "z_score": 0.3961
+      },
+      "structural_recursive": {
+        "raw": 23.4852,
+        "norm_linear": 0.8817,
+        "norm_log": 0.9635,
+        "z_score": 0.8372
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.0204,
+        "log": 0.6262
+      },
+      "loc": {
+        "linear": 0.0238,
+        "log": 0.7097
+      },
+      "non_blank_loc": {
+        "linear": 0.0237,
+        "log": 0.713
+      },
+      "code_loc": {
+        "linear": 0.0237,
+        "log": 0.713
+      },
+      "declaration_count": {
+        "linear": 0.0258,
+        "log": 0.7192
+      },
+      "topo_depth_median": {
+        "linear": 0.16,
+        "log": 0.6593
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.5445,
+        "log": 0.6266
+      },
+      "upstream_cone_files": {
+        "linear": 0.185,
+        "log": 0.8359
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        -0.07303,
+        0.13098
+      ],
+      "embedding_3d": [
+        -0.07303,
+        0.16,
+        -0.52986
+      ],
+      "stratified_2d": [
+        -0.07303,
+        0.16
+      ]
+    }
+  },
+  {
+    "id": "PositivityTheory",
+    "label": "PositivityTheory",
+    "level": "macro",
+    "library": "PositivityTheory",
+    "macro_id": "PositivityTheory",
+    "mass": {
+      "file_count": 449,
+      "loc": 55130,
+      "non_blank_loc": 47696,
+      "code_loc": 47696,
+      "byte_size": 3109326,
+      "declaration_count": 4746,
+      "loc_per_file_mean": 122.78,
+      "loc_per_file_median": 88.0,
+      "loc_per_file_p90": 267.4,
+      "loc_per_file_max": 700
+    },
+    "ontology": {
+      "theorem_lemma_count": 2702,
+      "def_structure_count": 1976,
+      "instance_count": 68,
+      "theorem_lemma_ratio": 0.5693,
+      "def_structure_ratio": 0.4164,
+      "instance_ratio": 0.0143,
+      "tactic_decl_count": 2267,
+      "term_decl_count": 2432
+    },
+    "complexity": {
+      "decl_span_median": 5.0,
+      "decl_span_p90": 21.0,
+      "decl_span_max": 240,
+      "have_per_theorem": 2.6395,
+      "bullet_per_tactic_decl": 0.9074,
+      "calc_per_1k_loc": 5.7866
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 97.0,
+      "topo_depth_p90": 104.2,
+      "topo_depth_max": 111,
+      "dist_to_main_min": 6,
+      "dist_to_main_max": 13,
+      "upstream_cone_files": 25891,
+      "rh_core_file_count": 449,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 98
+    },
+    "cohesion": {
+      "internal_edge_count": 773,
+      "incoming_external_edges": 753,
+      "outgoing_external_edges": 1057,
+      "internal_edge_density": 0.2993,
+      "namespace_entropy": 6.213,
+      "dominant_namespaces": [
+        {
+          "namespace": "UpperTheory.TNZ.Grp",
+          "count": 80
+        },
+        {
+          "namespace": "UpperTheory.HilbertEisensteinWeightOne.FourierExpansionEisenstein",
+          "count": 42
+        },
+        {
+          "namespace": "UpperTheory.TNZ",
+          "count": 38
+        },
+        {
+          "namespace": "UpperTheory.Esk",
+          "count": 29
+        },
+        {
+          "namespace": "Ad3.K.QuadraticBaseChangeGL3",
+          "count": 17
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 105,
+      "imports_per_file": 0.2339,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 103,
+          "share": 0.981
+        },
+        {
+          "bucket": "NumberTheory",
+          "count": 1,
+          "share": 0.0095
+        },
+        {
+          "bucket": "RepresentationTheory",
+          "count": 1,
+          "share": 0.0095
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 2267,
+      "decl_term_mode": 2432,
+      "rw_count": 5496,
+      "simp_count": 2498,
+      "ring_count": 603,
+      "field_simp_count": 145,
+      "linear_combination_count": 175,
+      "linarith_count": 254,
+      "nlinarith_count": 153,
+      "gcongr_count": 57,
+      "positivity_count": 324,
+      "omega_count": 174,
+      "norm_num_count": 97,
+      "bound_count": 7,
+      "calc_count": 276,
+      "rcases_count": 125,
+      "cases_count": 20,
+      "match_count": 3,
+      "by_cases_count": 261,
+      "split_ifs_count": 155,
+      "bullet_count": 2057,
+      "have_count": 7132,
+      "obtain_count": 1455,
+      "use_count": 0,
+      "refine_count": 1624,
+      "apply_count": 362,
+      "exact_count": 2766,
+      "by_contra_count": 96,
+      "exfalso_count": 9,
+      "absurd_count": 69,
+      "classical_choose_count": 8,
+      "induction_count": 86,
+      "ext_count": 402,
+      "funext_count": 368,
+      "congr_count": 216,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.5176,
+        "norm_linear": 0.5176,
+        "norm_log": 0.6018,
+        "z_score": 0.4738
+      },
+      "algebraic_rewrite": {
+        "raw": 186.9549,
+        "norm_linear": 0.8499,
+        "norm_log": 0.97,
+        "z_score": 0.6397
+      },
+      "analytic_bounds": {
+        "raw": 28.1365,
+        "norm_linear": 0.6707,
+        "norm_log": 0.8968,
+        "z_score": 0.8645
+      },
+      "case_branching": {
+        "raw": 54.9522,
+        "norm_linear": 0.8266,
+        "norm_log": 0.9555,
+        "z_score": 0.405
+      },
+      "deductive_cadence": {
+        "raw": 279.6671,
+        "norm_linear": 0.8737,
+        "norm_log": 0.9767,
+        "z_score": 0.3828
+      },
+      "indirect_classical": {
+        "raw": 3.8158,
+        "norm_linear": 0.4557,
+        "norm_log": 0.7024,
+        "z_score": 0.0294
+      },
+      "structural_recursive": {
+        "raw": 22.4757,
+        "norm_linear": 0.8438,
+        "norm_log": 0.9508,
+        "z_score": 0.7225
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.0045,
+        "log": 0.4815
+      },
+      "loc": {
+        "linear": 0.0068,
+        "log": 0.6118
+      },
+      "non_blank_loc": {
+        "linear": 0.0065,
+        "log": 0.6137
+      },
+      "code_loc": {
+        "linear": 0.0065,
+        "log": 0.6137
+      },
+      "declaration_count": {
+        "linear": 0.0104,
+        "log": 0.6496
+      },
+      "topo_depth_median": {
+        "linear": 0.485,
+        "log": 0.8645
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.3021,
+        "log": 0.3803
+      },
+      "upstream_cone_files": {
+        "linear": 0.1478,
+        "log": 0.814
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        -0.03195,
+        -0.35178
+      ],
+      "embedding_3d": [
+        -0.03195,
+        0.485,
+        -0.32004
+      ],
+      "stratified_2d": [
+        -0.03195,
+        0.485
+      ]
+    }
+  },
+  {
+    "id": "Formalism",
+    "label": "Formalism",
+    "level": "macro",
+    "library": "Formalism",
+    "macro_id": "Formalism",
+    "mass": {
+      "file_count": 18254,
+      "loc": 3200748,
+      "non_blank_loc": 2789976,
+      "code_loc": 2789976,
+      "byte_size": 164903481,
+      "declaration_count": 240003,
+      "loc_per_file_mean": 175.35,
+      "loc_per_file_median": 115.0,
+      "loc_per_file_p90": 342.0,
+      "loc_per_file_max": 17981
+    },
+    "ontology": {
+      "theorem_lemma_count": 162118,
+      "def_structure_count": 76543,
+      "instance_count": 1342,
+      "theorem_lemma_ratio": 0.6755,
+      "def_structure_ratio": 0.3189,
+      "instance_ratio": 0.0056,
+      "tactic_decl_count": 136556,
+      "term_decl_count": 101082
+    },
+    "complexity": {
+      "decl_span_median": 6.0,
+      "decl_span_p90": 25.0,
+      "decl_span_max": 479,
+      "have_per_theorem": 2.5408,
+      "bullet_per_tactic_decl": 1.0096,
+      "calc_per_1k_loc": 4.0384
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 22.0,
+      "topo_depth_p90": 51.0,
+      "topo_depth_max": 93,
+      "dist_to_main_min": 4,
+      "dist_to_main_max": 43,
+      "upstream_cone_files": 23014,
+      "rh_core_file_count": 18254,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 524
+    },
+    "cohesion": {
+      "internal_edge_count": 44412,
+      "incoming_external_edges": 704,
+      "outgoing_external_edges": 43538,
+      "internal_edge_density": 0.501,
+      "namespace_entropy": 7.6743,
+      "dominant_namespaces": [
+        {
+          "namespace": "Formalism.FourierDecayAlt.P",
+          "count": 2359
+        },
+        {
+          "namespace": "Formalism.L2.SG",
+          "count": 2180
+        },
+        {
+          "namespace": "Formalism.L2.Th1",
+          "count": 665
+        },
+        {
+          "namespace": "Formalism.MainNotions.N",
+          "count": 598
+        },
+        {
+          "namespace": "Formalism.L2.Col",
+          "count": 436
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 6527,
+      "imports_per_file": 0.3576,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 6427,
+          "share": 0.9847
+        },
+        {
+          "bucket": "Analysis",
+          "count": 38,
+          "share": 0.0058
+        },
+        {
+          "bucket": "RingTheory",
+          "count": 19,
+          "share": 0.0029
+        },
+        {
+          "bucket": "NumberTheory",
+          "count": 10,
+          "share": 0.0015
+        },
+        {
+          "bucket": "LinearAlgebra",
+          "count": 7,
+          "share": 0.0011
+        },
+        {
+          "bucket": "MeasureTheory",
+          "count": 7,
+          "share": 0.0011
+        },
+        {
+          "bucket": "Algebra",
+          "count": 6,
+          "share": 0.0009
+        },
+        {
+          "bucket": "Data",
+          "count": 5,
+          "share": 0.0008
+        },
+        {
+          "bucket": "Tactic",
+          "count": 4,
+          "share": 0.0006
+        },
+        {
+          "bucket": "Geometry",
+          "count": 2,
+          "share": 0.0003
+        },
+        {
+          "bucket": "Topology",
+          "count": 1,
+          "share": 0.0002
+        },
+        {
+          "bucket": "GroupTheory",
+          "count": 1,
+          "share": 0.0002
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 136556,
+      "decl_term_mode": 101082,
+      "rw_count": 341415,
+      "simp_count": 137606,
+      "ring_count": 28692,
+      "field_simp_count": 4735,
+      "linear_combination_count": 4998,
+      "linarith_count": 28894,
+      "nlinarith_count": 7248,
+      "gcongr_count": 1913,
+      "positivity_count": 13442,
+      "omega_count": 45465,
+      "norm_num_count": 8712,
+      "bound_count": 102,
+      "calc_count": 11267,
+      "rcases_count": 10013,
+      "cases_count": 2187,
+      "match_count": 306,
+      "by_cases_count": 16896,
+      "split_ifs_count": 9818,
+      "bullet_count": 137861,
+      "have_count": 411909,
+      "obtain_count": 77129,
+      "use_count": 8,
+      "refine_count": 74558,
+      "apply_count": 26508,
+      "exact_count": 181421,
+      "by_contra_count": 5427,
+      "exfalso_count": 1281,
+      "absurd_count": 5373,
+      "classical_choose_count": 414,
+      "induction_count": 9612,
+      "ext_count": 15605,
+      "funext_count": 15878,
+      "congr_count": 11977,
+      "kexactb_count": 1,
+      "kcopy_count": 2,
+      "run_tac_count": 0,
+      "add_decl_count": 2,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.4254,
+        "norm_linear": 0.4254,
+        "norm_log": 0.5113,
+        "z_score": 0.124
+      },
+      "algebraic_rewrite": {
+        "raw": 185.4661,
+        "norm_linear": 0.8432,
+        "norm_log": 0.9686,
+        "z_score": 0.619
+      },
+      "analytic_bounds": {
+        "raw": 41.9513,
+        "norm_linear": 1.0,
+        "norm_log": 1.0,
+        "z_score": 2.0295
+      },
+      "case_branching": {
+        "raw": 63.4704,
+        "norm_linear": 0.9548,
+        "norm_log": 0.9892,
+        "z_score": 0.7744
+      },
+      "deductive_cadence": {
+        "raw": 276.5375,
+        "norm_linear": 0.8639,
+        "norm_log": 0.9747,
+        "z_score": 0.3556
+      },
+      "indirect_classical": {
+        "raw": 4.4785,
+        "norm_linear": 0.5348,
+        "norm_log": 0.76,
+        "z_score": 0.3208
+      },
+      "structural_recursive": {
+        "raw": 19.0224,
+        "norm_linear": 0.7142,
+        "norm_log": 0.9029,
+        "z_score": 0.3301
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0003,
+        "norm_linear": 0.0921,
+        "norm_log": 0.0922,
+        "z_score": 0.0087
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.184,
+        "log": 0.8373
+      },
+      "loc": {
+        "linear": 0.3931,
+        "log": 0.9274
+      },
+      "non_blank_loc": {
+        "linear": 0.3804,
+        "log": 0.9258
+      },
+      "code_loc": {
+        "linear": 0.3804,
+        "log": 0.9258
+      },
+      "declaration_count": {
+        "linear": 0.5254,
+        "log": 0.9506
+      },
+      "topo_depth_median": {
+        "linear": 0.11,
+        "log": 0.5912
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.5057,
+        "log": 0.5899
+      },
+      "upstream_cone_files": {
+        "linear": 0.1313,
+        "log": 0.8026
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        -0.00476,
+        0.77868
+      ],
+      "embedding_3d": [
+        -0.00476,
+        0.11,
+        0.14494
+      ],
+      "stratified_2d": [
+        -0.00476,
+        0.11
+      ]
+    }
+  },
+  {
+    "id": "Development.DiscreteGroups",
+    "label": "DiscreteGroups",
+    "level": "macro",
+    "library": "Development",
+    "macro_id": "Development.DiscreteGroups",
+    "mass": {
+      "file_count": 215,
+      "loc": 23703,
+      "non_blank_loc": 20899,
+      "code_loc": 20899,
+      "byte_size": 1254731,
+      "declaration_count": 1381,
+      "loc_per_file_mean": 110.25,
+      "loc_per_file_median": 95.0,
+      "loc_per_file_p90": 195.2,
+      "loc_per_file_max": 572
+    },
+    "ontology": {
+      "theorem_lemma_count": 1122,
+      "def_structure_count": 249,
+      "instance_count": 10,
+      "theorem_lemma_ratio": 0.8125,
+      "def_structure_ratio": 0.1803,
+      "instance_ratio": 0.0072,
+      "tactic_decl_count": 969,
+      "term_decl_count": 411
+    },
+    "complexity": {
+      "decl_span_median": 7.0,
+      "decl_span_p90": 32.0,
+      "decl_span_max": 234,
+      "have_per_theorem": 3.279,
+      "bullet_per_tactic_decl": 1.0402,
+      "calc_per_1k_loc": 4.9763
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 53.0,
+      "topo_depth_p90": 63.6,
+      "topo_depth_max": 125,
+      "dist_to_main_min": 5,
+      "dist_to_main_max": 22,
+      "upstream_cone_files": 27035,
+      "rh_core_file_count": 215,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 80
+    },
+    "cohesion": {
+      "internal_edge_count": 295,
+      "incoming_external_edges": 189,
+      "outgoing_external_edges": 233,
+      "internal_edge_density": 0.4114,
+      "namespace_entropy": 3.3785,
+      "dominant_namespaces": [
+        {
+          "namespace": "DiscreteGroups.sglob.DzType",
+          "count": 66
+        },
+        {
+          "namespace": "DiscreteGroups.T1.G",
+          "count": 37
+        },
+        {
+          "namespace": "DiscreteGroups.sglob.LConv",
+          "count": 34
+        },
+        {
+          "namespace": "DiscreteGroups.sglob.DzFe",
+          "count": 13
+        },
+        {
+          "namespace": "DiscreteGroups.sglob.DzRed",
+          "count": 13
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 139,
+      "imports_per_file": 0.6465,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 139,
+          "share": 1.0
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 969,
+      "decl_term_mode": 411,
+      "rw_count": 3289,
+      "simp_count": 1043,
+      "ring_count": 214,
+      "field_simp_count": 37,
+      "linear_combination_count": 14,
+      "linarith_count": 67,
+      "nlinarith_count": 26,
+      "gcongr_count": 16,
+      "positivity_count": 35,
+      "omega_count": 396,
+      "norm_num_count": 26,
+      "bound_count": 1,
+      "calc_count": 104,
+      "rcases_count": 69,
+      "cases_count": 4,
+      "match_count": 0,
+      "by_cases_count": 182,
+      "split_ifs_count": 58,
+      "bullet_count": 1008,
+      "have_count": 3679,
+      "obtain_count": 754,
+      "use_count": 0,
+      "refine_count": 679,
+      "apply_count": 141,
+      "exact_count": 1437,
+      "by_contra_count": 95,
+      "exfalso_count": 11,
+      "absurd_count": 68,
+      "classical_choose_count": 1,
+      "induction_count": 86,
+      "ext_count": 130,
+      "funext_count": 88,
+      "congr_count": 79,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.2978,
+        "norm_linear": 0.2978,
+        "norm_log": 0.3761,
+        "z_score": -0.3599
+      },
+      "algebraic_rewrite": {
+        "raw": 219.9627,
+        "norm_linear": 1.0,
+        "norm_log": 1.0,
+        "z_score": 1.0985
+      },
+      "analytic_bounds": {
+        "raw": 32.1068,
+        "norm_linear": 0.7653,
+        "norm_log": 0.9308,
+        "z_score": 1.1993
+      },
+      "case_branching": {
+        "raw": 63.2088,
+        "norm_linear": 0.9508,
+        "norm_log": 0.9882,
+        "z_score": 0.7631
+      },
+      "deductive_cadence": {
+        "raw": 320.111,
+        "norm_linear": 1.0,
+        "norm_log": 1.0,
+        "z_score": 0.7344
+      },
+      "indirect_classical": {
+        "raw": 8.3736,
+        "norm_linear": 1.0,
+        "norm_log": 1.0,
+        "z_score": 2.0332
+      },
+      "structural_recursive": {
+        "raw": 18.3262,
+        "norm_linear": 0.688,
+        "norm_log": 0.8922,
+        "z_score": 0.251
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.0021,
+        "log": 0.411
+      },
+      "loc": {
+        "linear": 0.0029,
+        "log": 0.5462
+      },
+      "non_blank_loc": {
+        "linear": 0.0028,
+        "log": 0.5504
+      },
+      "code_loc": {
+        "linear": 0.0028,
+        "log": 0.5504
+      },
+      "declaration_count": {
+        "linear": 0.003,
+        "log": 0.5549
+      },
+      "topo_depth_median": {
+        "linear": 0.265,
+        "log": 0.7522
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.4153,
+        "log": 0.5005
+      },
+      "upstream_cone_files": {
+        "linear": 0.1543,
+        "log": 0.8183
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        -0.0026,
+        -0.28785
+      ],
+      "embedding_3d": [
+        -0.0026,
+        0.265,
+        0.33578
+      ],
+      "stratified_2d": [
+        -0.0026,
+        0.265
+      ]
+    }
+  },
+  {
+    "id": "Development.ResolutionOfSingularities",
+    "label": "ResolutionOfSingularities",
+    "level": "macro",
+    "library": "Development",
+    "macro_id": "Development.ResolutionOfSingularities",
+    "mass": {
+      "file_count": 499,
+      "loc": 140709,
+      "non_blank_loc": 129565,
+      "code_loc": 129565,
+      "byte_size": 8379570,
+      "declaration_count": 8050,
+      "loc_per_file_mean": 281.98,
+      "loc_per_file_median": 216.0,
+      "loc_per_file_p90": 607.4,
+      "loc_per_file_max": 1293
+    },
+    "ontology": {
+      "theorem_lemma_count": 6676,
+      "def_structure_count": 1265,
+      "instance_count": 109,
+      "theorem_lemma_ratio": 0.8293,
+      "def_structure_ratio": 0.1571,
+      "instance_ratio": 0.0135,
+      "tactic_decl_count": 5111,
+      "term_decl_count": 2832
+    },
+    "complexity": {
+      "decl_span_median": 8.0,
+      "decl_span_p90": 33.0,
+      "decl_span_max": 465,
+      "have_per_theorem": 2.503,
+      "bullet_per_tactic_decl": 0.7895,
+      "calc_per_1k_loc": 1.0342
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 9.0,
+      "topo_depth_p90": 18.0,
+      "topo_depth_max": 36,
+      "dist_to_main_min": 6,
+      "dist_to_main_max": 14,
+      "upstream_cone_files": 500,
+      "rh_core_file_count": 499,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 345
+    },
+    "cohesion": {
+      "internal_edge_count": 6686,
+      "incoming_external_edges": 1,
+      "outgoing_external_edges": 62,
+      "internal_edge_density": 0.9907,
+      "namespace_entropy": 3.1339,
+      "dominant_namespaces": [
+        {
+          "namespace": "FunctorialResolution.EmbeddedResolution",
+          "count": 464
+        },
+        {
+          "namespace": "FunctorialResolution.EmbeddedResolution.DivisorReduction",
+          "count": 40
+        },
+        {
+          "namespace": "FunctorialResolution.Blowup",
+          "count": 19
+        },
+        {
+          "namespace": "FunctorialResolution.EmbeddedResolution.MarkedBlowupSequenceData",
+          "count": 15
+        },
+        {
+          "namespace": "FunctorialResolution.EmbeddedResolution.EtaleCoordinates",
+          "count": 12
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 498,
+      "imports_per_file": 0.998,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 498,
+          "share": 1.0
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 5111,
+      "decl_term_mode": 2832,
+      "rw_count": 10095,
+      "simp_count": 2616,
+      "ring_count": 131,
+      "field_simp_count": 1,
+      "linear_combination_count": 39,
+      "linarith_count": 0,
+      "nlinarith_count": 0,
+      "gcongr_count": 5,
+      "positivity_count": 1,
+      "omega_count": 962,
+      "norm_num_count": 2,
+      "bound_count": 0,
+      "calc_count": 134,
+      "rcases_count": 313,
+      "cases_count": 177,
+      "match_count": 7,
+      "by_cases_count": 313,
+      "split_ifs_count": 19,
+      "bullet_count": 4035,
+      "have_count": 16710,
+      "obtain_count": 2490,
+      "use_count": 0,
+      "refine_count": 2709,
+      "apply_count": 335,
+      "exact_count": 8688,
+      "by_contra_count": 132,
+      "exfalso_count": 55,
+      "absurd_count": 287,
+      "classical_choose_count": 9,
+      "induction_count": 422,
+      "ext_count": 177,
+      "funext_count": 90,
+      "congr_count": 40,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.3565,
+        "norm_linear": 0.3565,
+        "norm_log": 0.4399,
+        "z_score": -0.1371
+      },
+      "algebraic_rewrite": {
+        "raw": 99.425,
+        "norm_linear": 0.452,
+        "norm_log": 0.8539,
+        "z_score": -0.5772
+      },
+      "analytic_bounds": {
+        "raw": 8.5208,
+        "norm_linear": 0.2031,
+        "norm_log": 0.5993,
+        "z_score": -0.7897
+      },
+      "case_branching": {
+        "raw": 37.541,
+        "norm_linear": 0.5647,
+        "norm_log": 0.867,
+        "z_score": -0.3501
+      },
+      "deductive_cadence": {
+        "raw": 238.7373,
+        "norm_linear": 0.7458,
+        "norm_log": 0.9494,
+        "z_score": 0.027
+      },
+      "indirect_classical": {
+        "raw": 3.7279,
+        "norm_linear": 0.4452,
+        "norm_log": 0.6942,
+        "z_score": -0.0093
+      },
+      "structural_recursive": {
+        "raw": 5.6265,
+        "norm_linear": 0.2112,
+        "norm_log": 0.5698,
+        "z_score": -1.1922
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.005,
+        "log": 0.4916
+      },
+      "loc": {
+        "linear": 0.0173,
+        "log": 0.6846
+      },
+      "non_blank_loc": {
+        "linear": 0.0177,
+        "log": 0.6904
+      },
+      "code_loc": {
+        "linear": 0.0177,
+        "log": 0.6904
+      },
+      "declaration_count": {
+        "linear": 0.0176,
+        "log": 0.6901
+      },
+      "topo_depth_median": {
+        "linear": 0.045,
+        "log": 0.4342
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "upstream_cone_files": {
+        "linear": 0.0028,
+        "log": 0.4304
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        0.03081,
+        -0.32656
+      ],
+      "embedding_3d": [
+        0.03081,
+        0.045,
+        0.53546
+      ],
+      "stratified_2d": [
+        0.03081,
+        0.045
+      ]
+    }
+  },
+  {
+    "id": "Development.EtaleCohomology",
+    "label": "EtaleCohomology",
+    "level": "macro",
+    "library": "Development",
+    "macro_id": "Development.EtaleCohomology",
+    "mass": {
+      "file_count": 1398,
+      "loc": 104525,
+      "non_blank_loc": 89965,
+      "code_loc": 89965,
+      "byte_size": 5781649,
+      "declaration_count": 10302,
+      "loc_per_file_mean": 74.77,
+      "loc_per_file_median": 61.0,
+      "loc_per_file_p90": 150.3,
+      "loc_per_file_max": 599
+    },
+    "ontology": {
+      "theorem_lemma_count": 6828,
+      "def_structure_count": 3313,
+      "instance_count": 161,
+      "theorem_lemma_ratio": 0.6628,
+      "def_structure_ratio": 0.3216,
+      "instance_ratio": 0.0156,
+      "tactic_decl_count": 5897,
+      "term_decl_count": 4364
+    },
+    "complexity": {
+      "decl_span_median": 5.0,
+      "decl_span_p90": 19.0,
+      "decl_span_max": 190,
+      "have_per_theorem": 1.541,
+      "bullet_per_tactic_decl": 0.709,
+      "calc_per_1k_loc": 1.0115
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 9.0,
+      "topo_depth_p90": 14.0,
+      "topo_depth_max": 95,
+      "dist_to_main_min": 8,
+      "dist_to_main_max": 20,
+      "upstream_cone_files": 11305,
+      "rh_core_file_count": 1398,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 171
+    },
+    "cohesion": {
+      "internal_edge_count": 2177,
+      "incoming_external_edges": 304,
+      "outgoing_external_edges": 694,
+      "internal_edge_density": 0.6857,
+      "namespace_entropy": 8.6405,
+      "dominant_namespaces": [
+        {
+          "namespace": "LateralTheory.EtaleFoundations",
+          "count": 74
+        },
+        {
+          "namespace": "LateralTheory.CohomologicalPurity.Thom",
+          "count": 55
+        },
+        {
+          "namespace": "LateralTheory.CohomologicalPurity.TubeCut",
+          "count": 52
+        },
+        {
+          "namespace": "LateralTheory.KummerTheory",
+          "count": 39
+        },
+        {
+          "namespace": "LateralTheory.EtaleTrace.Cov",
+          "count": 36
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 69,
+      "imports_per_file": 0.0494,
+      "buckets": [
+        {
+          "bucket": "RingTheory",
+          "count": 18,
+          "share": 0.2609
+        },
+        {
+          "bucket": "AlgebraicGeometry",
+          "count": 16,
+          "share": 0.2319
+        },
+        {
+          "bucket": "Mathlib.All",
+          "count": 13,
+          "share": 0.1884
+        },
+        {
+          "bucket": "Algebra",
+          "count": 11,
+          "share": 0.1594
+        },
+        {
+          "bucket": "CategoryTheory",
+          "count": 6,
+          "share": 0.087
+        },
+        {
+          "bucket": "Topology",
+          "count": 3,
+          "share": 0.0435
+        },
+        {
+          "bucket": "FieldTheory",
+          "count": 1,
+          "share": 0.0145
+        },
+        {
+          "bucket": "NumberTheory",
+          "count": 1,
+          "share": 0.0145
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 5897,
+      "decl_term_mode": 4364,
+      "rw_count": 9988,
+      "simp_count": 4417,
+      "ring_count": 335,
+      "field_simp_count": 16,
+      "linear_combination_count": 51,
+      "linarith_count": 6,
+      "nlinarith_count": 2,
+      "gcongr_count": 2,
+      "positivity_count": 3,
+      "omega_count": 1386,
+      "norm_num_count": 55,
+      "bound_count": 0,
+      "calc_count": 91,
+      "rcases_count": 309,
+      "cases_count": 105,
+      "match_count": 8,
+      "by_cases_count": 260,
+      "split_ifs_count": 55,
+      "bullet_count": 4181,
+      "have_count": 10522,
+      "obtain_count": 4296,
+      "use_count": 0,
+      "refine_count": 3308,
+      "apply_count": 1899,
+      "exact_count": 7537,
+      "by_contra_count": 138,
+      "exfalso_count": 15,
+      "absurd_count": 59,
+      "classical_choose_count": 22,
+      "induction_count": 333,
+      "ext_count": 648,
+      "funext_count": 316,
+      "congr_count": 344,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.4253,
+        "norm_linear": 0.4253,
+        "norm_log": 0.5113,
+        "z_score": 0.1237
+      },
+      "algebraic_rewrite": {
+        "raw": 164.5862,
+        "norm_linear": 0.7482,
+        "norm_log": 0.9466,
+        "z_score": 0.3287
+      },
+      "analytic_bounds": {
+        "raw": 17.1733,
+        "norm_linear": 0.4094,
+        "norm_log": 0.7713,
+        "z_score": -0.06
+      },
+      "case_branching": {
+        "raw": 54.6657,
+        "norm_linear": 0.8223,
+        "norm_log": 0.9543,
+        "z_score": 0.3926
+      },
+      "deductive_cadence": {
+        "raw": 306.3636,
+        "norm_linear": 0.9571,
+        "norm_log": 0.9924,
+        "z_score": 0.6149
+      },
+      "indirect_classical": {
+        "raw": 2.601,
+        "norm_linear": 0.3106,
+        "norm_log": 0.5725,
+        "z_score": -0.5047
+      },
+      "structural_recursive": {
+        "raw": 18.2404,
+        "norm_linear": 0.6848,
+        "norm_log": 0.8909,
+        "z_score": 0.2412
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.0141,
+        "log": 0.5905
+      },
+      "loc": {
+        "linear": 0.0128,
+        "log": 0.6615
+      },
+      "non_blank_loc": {
+        "linear": 0.0123,
+        "log": 0.6624
+      },
+      "code_loc": {
+        "linear": 0.0123,
+        "log": 0.6624
+      },
+      "declaration_count": {
+        "linear": 0.0226,
+        "log": 0.709
+      },
+      "topo_depth_median": {
+        "linear": 0.045,
+        "log": 0.4342
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.6921,
+        "log": 0.7584
+      },
+      "upstream_cone_files": {
+        "linear": 0.0645,
+        "log": 0.7335
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        0.04169,
+        -0.30178
+      ],
+      "embedding_3d": [
+        0.04169,
+        0.045,
+        1.0
+      ],
+      "stratified_2d": [
+        0.04169,
+        0.045
+      ]
+    }
+  },
+  {
+    "id": "Development.WeilBound",
+    "label": "WeilBound",
+    "level": "macro",
+    "library": "Development",
+    "macro_id": "Development.WeilBound",
+    "mass": {
+      "file_count": 7051,
+      "loc": 848547,
+      "non_blank_loc": 747009,
+      "code_loc": 747009,
+      "byte_size": 48734349,
+      "declaration_count": 55387,
+      "loc_per_file_mean": 120.34,
+      "loc_per_file_median": 95.0,
+      "loc_per_file_p90": 247.0,
+      "loc_per_file_max": 2876
+    },
+    "ontology": {
+      "theorem_lemma_count": 41740,
+      "def_structure_count": 13292,
+      "instance_count": 355,
+      "theorem_lemma_ratio": 0.7536,
+      "def_structure_ratio": 0.24,
+      "instance_ratio": 0.0064,
+      "tactic_decl_count": 34262,
+      "term_decl_count": 20595
+    },
+    "complexity": {
+      "decl_span_median": 6.0,
+      "decl_span_p90": 30.0,
+      "decl_span_max": 417,
+      "have_per_theorem": 2.6151,
+      "bullet_per_tactic_decl": 1.0998,
+      "calc_per_1k_loc": 2.8005
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 48.0,
+      "topo_depth_p90": 85.0,
+      "topo_depth_max": 143,
+      "dist_to_main_min": 4,
+      "dist_to_main_max": 34,
+      "upstream_cone_files": 78462,
+      "rh_core_file_count": 7051,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 6076
+    },
+    "cohesion": {
+      "internal_edge_count": 12006,
+      "incoming_external_edges": 14376,
+      "outgoing_external_edges": 7716,
+      "internal_edge_density": 0.3521,
+      "namespace_entropy": 8.0891,
+      "dominant_namespaces": [
+        {
+          "namespace": "PositivityTheory.Rg.BcB",
+          "count": 743
+        },
+        {
+          "namespace": "PositivityTheory.Rg.Sw",
+          "count": 732
+        },
+        {
+          "namespace": "PositivityTheory.Rg.Rsw",
+          "count": 159
+        },
+        {
+          "namespace": "PositivityTheory.Rg.Rs",
+          "count": 145
+        },
+        {
+          "namespace": "GlobalTheory.ThK.Dbl",
+          "count": 130
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 2970,
+      "imports_per_file": 0.4212,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 2954,
+          "share": 0.9946
+        },
+        {
+          "bucket": "Analysis",
+          "count": 5,
+          "share": 0.0017
+        },
+        {
+          "bucket": "LinearAlgebra",
+          "count": 3,
+          "share": 0.001
+        },
+        {
+          "bucket": "MeasureTheory",
+          "count": 3,
+          "share": 0.001
+        },
+        {
+          "bucket": "RingTheory",
+          "count": 2,
+          "share": 0.0007
+        },
+        {
+          "bucket": "Topology",
+          "count": 2,
+          "share": 0.0007
+        },
+        {
+          "bucket": "FieldTheory",
+          "count": 1,
+          "share": 0.0003
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 34262,
+      "decl_term_mode": 20595,
+      "rw_count": 90961,
+      "simp_count": 42551,
+      "ring_count": 5520,
+      "field_simp_count": 811,
+      "linear_combination_count": 973,
+      "linarith_count": 2545,
+      "nlinarith_count": 686,
+      "gcongr_count": 460,
+      "positivity_count": 1875,
+      "omega_count": 5234,
+      "norm_num_count": 719,
+      "bound_count": 85,
+      "calc_count": 2092,
+      "rcases_count": 2729,
+      "cases_count": 680,
+      "match_count": 43,
+      "by_cases_count": 4080,
+      "split_ifs_count": 1781,
+      "bullet_count": 37681,
+      "have_count": 109156,
+      "obtain_count": 31841,
+      "use_count": 0,
+      "refine_count": 27218,
+      "apply_count": 4869,
+      "exact_count": 49354,
+      "by_contra_count": 1716,
+      "exfalso_count": 166,
+      "absurd_count": 1043,
+      "classical_choose_count": 86,
+      "induction_count": 2586,
+      "ext_count": 5575,
+      "funext_count": 7866,
+      "congr_count": 3870,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.3754,
+        "norm_linear": 0.3754,
+        "norm_log": 0.4599,
+        "z_score": -0.0655
+      },
+      "algebraic_rewrite": {
+        "raw": 188.5064,
+        "norm_linear": 0.857,
+        "norm_log": 0.9716,
+        "z_score": 0.6612
+      },
+      "analytic_bounds": {
+        "raw": 18.3345,
+        "norm_linear": 0.437,
+        "norm_log": 0.7877,
+        "z_score": 0.0379
+      },
+      "case_branching": {
+        "raw": 62.9095,
+        "norm_linear": 0.9463,
+        "norm_log": 0.9871,
+        "z_score": 0.7501
+      },
+      "deductive_cadence": {
+        "raw": 297.7715,
+        "norm_linear": 0.9302,
+        "norm_log": 0.9875,
+        "z_score": 0.5402
+      },
+      "indirect_classical": {
+        "raw": 4.0307,
+        "norm_linear": 0.4814,
+        "norm_log": 0.7219,
+        "z_score": 0.1239
+      },
+      "structural_recursive": {
+        "raw": 26.6356,
+        "norm_linear": 1.0,
+        "norm_log": 1.0,
+        "z_score": 1.1952
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.0711,
+        "log": 0.7459
+      },
+      "loc": {
+        "linear": 0.1042,
+        "log": 0.8243
+      },
+      "non_blank_loc": {
+        "linear": 0.1018,
+        "log": 0.8248
+      },
+      "code_loc": {
+        "linear": 0.1018,
+        "log": 0.8248
+      },
+      "declaration_count": {
+        "linear": 0.1213,
+        "log": 0.8381
+      },
+      "topo_depth_median": {
+        "linear": 0.24,
+        "log": 0.7338
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.3554,
+        "log": 0.4381
+      },
+      "upstream_cone_files": {
+        "linear": 0.4479,
+        "log": 0.9219
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        -0.05957,
+        -0.22247
+      ],
+      "embedding_3d": [
+        -0.05957,
+        0.24,
+        -0.31551
+      ],
+      "stratified_2d": [
+        -0.05957,
+        0.24
+      ]
+    }
+  },
+  {
+    "id": "Development.AutomorphicSpectrum",
+    "label": "AutomorphicSpectrum",
+    "level": "macro",
+    "library": "Development",
+    "macro_id": "Development.AutomorphicSpectrum",
+    "mass": {
+      "file_count": 15147,
+      "loc": 1195844,
+      "non_blank_loc": 1080692,
+      "code_loc": 1080692,
+      "byte_size": 72332162,
+      "declaration_count": 69213,
+      "loc_per_file_mean": 78.95,
+      "loc_per_file_median": 30.0,
+      "loc_per_file_p90": 214.0,
+      "loc_per_file_max": 1055
+    },
+    "ontology": {
+      "theorem_lemma_count": 58894,
+      "def_structure_count": 10004,
+      "instance_count": 315,
+      "theorem_lemma_ratio": 0.8509,
+      "def_structure_ratio": 0.1445,
+      "instance_ratio": 0.0046,
+      "tactic_decl_count": 52849,
+      "term_decl_count": 16101
+    },
+    "complexity": {
+      "decl_span_median": 7.0,
+      "decl_span_p90": 33.0,
+      "decl_span_max": 346,
+      "have_per_theorem": 2.7444,
+      "bullet_per_tactic_decl": 0.9414,
+      "calc_per_1k_loc": 2.6816
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 35.0,
+      "topo_depth_p90": 73.0,
+      "topo_depth_max": 130,
+      "dist_to_main_min": 5,
+      "dist_to_main_max": 36,
+      "upstream_cone_files": 58313,
+      "rh_core_file_count": 15147,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 3746
+    },
+    "cohesion": {
+      "internal_edge_count": 39869,
+      "incoming_external_edges": 25536,
+      "outgoing_external_edges": 6930,
+      "internal_edge_density": 0.5512,
+      "namespace_entropy": 7.3816,
+      "dominant_namespaces": [
+        {
+          "namespace": "GlobalTheory.CompanionTheory.Ar",
+          "count": 3308
+        },
+        {
+          "namespace": "GlobalTheory.CompanionTheory.Hypotheses\u2082",
+          "count": 222
+        },
+        {
+          "namespace": "GlobalTheory.CompanionTheory.SiegelND",
+          "count": 108
+        },
+        {
+          "namespace": "GlobalTheory.CompanionTheory.GE",
+          "count": 100
+        },
+        {
+          "namespace": "GlobalTheory.CompanionTheory.WeilSiegel",
+          "count": 96
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 14755,
+      "imports_per_file": 0.9741,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 14755,
+          "share": 1.0
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 52849,
+      "decl_term_mode": 16101,
+      "rw_count": 114476,
+      "simp_count": 53340,
+      "ring_count": 7352,
+      "field_simp_count": 1830,
+      "linear_combination_count": 1407,
+      "linarith_count": 3652,
+      "nlinarith_count": 1042,
+      "gcongr_count": 583,
+      "positivity_count": 2772,
+      "omega_count": 6379,
+      "norm_num_count": 1167,
+      "bound_count": 86,
+      "calc_count": 2898,
+      "rcases_count": 2862,
+      "cases_count": 1072,
+      "match_count": 74,
+      "by_cases_count": 5634,
+      "split_ifs_count": 1661,
+      "bullet_count": 49753,
+      "have_count": 161628,
+      "obtain_count": 41150,
+      "use_count": 1,
+      "refine_count": 38093,
+      "apply_count": 12246,
+      "exact_count": 81855,
+      "by_contra_count": 2297,
+      "exfalso_count": 184,
+      "absurd_count": 1480,
+      "classical_choose_count": 44,
+      "induction_count": 3653,
+      "ext_count": 7187,
+      "funext_count": 7375,
+      "congr_count": 3869,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.2335,
+        "norm_linear": 0.2335,
+        "norm_log": 0.3028,
+        "z_score": -0.6038
+      },
+      "algebraic_rewrite": {
+        "raw": 165.084,
+        "norm_linear": 0.7505,
+        "norm_log": 0.9471,
+        "z_score": 0.3356
+      },
+      "analytic_bounds": {
+        "raw": 17.1918,
+        "norm_linear": 0.4098,
+        "norm_log": 0.7715,
+        "z_score": -0.0585
+      },
+      "case_branching": {
+        "raw": 56.4971,
+        "norm_linear": 0.8499,
+        "norm_log": 0.962,
+        "z_score": 0.472
+      },
+      "deductive_cadence": {
+        "raw": 309.9616,
+        "norm_linear": 0.9683,
+        "norm_log": 0.9944,
+        "z_score": 0.6462
+      },
+      "indirect_classical": {
+        "raw": 3.706,
+        "norm_linear": 0.4426,
+        "norm_log": 0.6921,
+        "z_score": -0.0189
+      },
+      "structural_recursive": {
+        "raw": 20.4351,
+        "norm_linear": 0.7672,
+        "norm_log": 0.9235,
+        "z_score": 0.4906
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.1527,
+        "log": 0.8194
+      },
+      "loc": {
+        "linear": 0.1469,
+        "log": 0.8509
+      },
+      "non_blank_loc": {
+        "linear": 0.1473,
+        "log": 0.8531
+      },
+      "code_loc": {
+        "linear": 0.1473,
+        "log": 0.8531
+      },
+      "declaration_count": {
+        "linear": 0.1515,
+        "log": 0.8552
+      },
+      "topo_depth_median": {
+        "linear": 0.175,
+        "log": 0.6757
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.5564,
+        "log": 0.6377
+      },
+      "upstream_cone_files": {
+        "linear": 0.3328,
+        "log": 0.893
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        -0.0828,
+        -0.24671
+      ],
+      "embedding_3d": [
+        -0.0828,
+        0.175,
+        -0.78633
+      ],
+      "stratified_2d": [
+        -0.0828,
+        0.175
+      ]
+    }
+  },
+  {
+    "id": "Development.AutomorphicArithmetic",
+    "label": "AutomorphicArithmetic",
+    "level": "macro",
+    "library": "Development",
+    "macro_id": "Development.AutomorphicArithmetic",
+    "mass": {
+      "file_count": 18431,
+      "loc": 1776375,
+      "non_blank_loc": 1646702,
+      "code_loc": 1646702,
+      "byte_size": 110939648,
+      "declaration_count": 91481,
+      "loc_per_file_mean": 96.38,
+      "loc_per_file_median": 66.0,
+      "loc_per_file_p90": 198.0,
+      "loc_per_file_max": 8029
+    },
+    "ontology": {
+      "theorem_lemma_count": 71155,
+      "def_structure_count": 19908,
+      "instance_count": 418,
+      "theorem_lemma_ratio": 0.7778,
+      "def_structure_ratio": 0.2176,
+      "instance_ratio": 0.0046,
+      "tactic_decl_count": 62249,
+      "term_decl_count": 28000
+    },
+    "complexity": {
+      "decl_span_median": 8.0,
+      "decl_span_p90": 40.0,
+      "decl_span_max": 8001,
+      "have_per_theorem": 3.4035,
+      "bullet_per_tactic_decl": 1.3639,
+      "calc_per_1k_loc": 2.0769
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 63.0,
+      "topo_depth_p90": 113.0,
+      "topo_depth_max": 198,
+      "dist_to_main_min": 2,
+      "dist_to_main_max": 37,
+      "upstream_cone_files": 175180,
+      "rh_core_file_count": 18427,
+      "side_branch_file_count": 4,
+      "rh_core_ratio": 0.9998,
+      "max_dominator_subtree": 160875
+    },
+    "cohesion": {
+      "internal_edge_count": 62505,
+      "incoming_external_edges": 16961,
+      "outgoing_external_edges": 1541,
+      "internal_edge_density": 0.7716,
+      "namespace_entropy": 9.0059,
+      "dominant_namespaces": [
+        {
+          "namespace": "UpperTheory.V.Z",
+          "count": 902
+        },
+        {
+          "namespace": "UpperTheory.V.Af",
+          "count": 127
+        },
+        {
+          "namespace": "UpperTheory.V.Lit",
+          "count": 109
+        },
+        {
+          "namespace": "UpperTheory.V.Sd",
+          "count": 101
+        },
+        {
+          "namespace": "UpperTheory.Gal.W2",
+          "count": 97
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 4920,
+      "imports_per_file": 0.2669,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 4682,
+          "share": 0.9516
+        },
+        {
+          "bucket": "RingTheory",
+          "count": 88,
+          "share": 0.0179
+        },
+        {
+          "bucket": "NumberTheory",
+          "count": 31,
+          "share": 0.0063
+        },
+        {
+          "bucket": "Analysis",
+          "count": 30,
+          "share": 0.0061
+        },
+        {
+          "bucket": "Topology",
+          "count": 25,
+          "share": 0.0051
+        },
+        {
+          "bucket": "LinearAlgebra",
+          "count": 21,
+          "share": 0.0043
+        },
+        {
+          "bucket": "Algebra",
+          "count": 10,
+          "share": 0.002
+        },
+        {
+          "bucket": "GroupTheory",
+          "count": 9,
+          "share": 0.0018
+        },
+        {
+          "bucket": "FieldTheory",
+          "count": 9,
+          "share": 0.0018
+        },
+        {
+          "bucket": "Data",
+          "count": 5,
+          "share": 0.001
+        },
+        {
+          "bucket": "RepresentationTheory",
+          "count": 4,
+          "share": 0.0008
+        },
+        {
+          "bucket": "AlgebraicGeometry",
+          "count": 3,
+          "share": 0.0006
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 62249,
+      "decl_term_mode": 28000,
+      "rw_count": 188762,
+      "simp_count": 77076,
+      "ring_count": 9947,
+      "field_simp_count": 1703,
+      "linear_combination_count": 3232,
+      "linarith_count": 4737,
+      "nlinarith_count": 1590,
+      "gcongr_count": 694,
+      "positivity_count": 3303,
+      "omega_count": 9587,
+      "norm_num_count": 2403,
+      "bound_count": 107,
+      "calc_count": 3420,
+      "rcases_count": 5840,
+      "cases_count": 864,
+      "match_count": 61,
+      "by_cases_count": 7363,
+      "split_ifs_count": 2568,
+      "bullet_count": 84901,
+      "have_count": 242179,
+      "obtain_count": 73799,
+      "use_count": 0,
+      "refine_count": 62103,
+      "apply_count": 14119,
+      "exact_count": 113406,
+      "by_contra_count": 3817,
+      "exfalso_count": 428,
+      "absurd_count": 2581,
+      "classical_choose_count": 150,
+      "induction_count": 5543,
+      "ext_count": 12225,
+      "funext_count": 10144,
+      "congr_count": 5878,
+      "kexactb_count": 19,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.3103,
+        "norm_linear": 0.3103,
+        "norm_log": 0.3898,
+        "z_score": -0.3127
+      },
+      "algebraic_rewrite": {
+        "raw": 170.4741,
+        "norm_linear": 0.775,
+        "norm_log": 0.953,
+        "z_score": 0.4106
+      },
+      "analytic_bounds": {
+        "raw": 15.6926,
+        "norm_linear": 0.3741,
+        "norm_log": 0.7486,
+        "z_score": -0.1849
+      },
+      "case_branching": {
+        "raw": 61.6973,
+        "norm_linear": 0.9281,
+        "norm_log": 0.9826,
+        "z_score": 0.6975
+      },
+      "deductive_cadence": {
+        "raw": 307.0416,
+        "norm_linear": 0.9592,
+        "norm_log": 0.9928,
+        "z_score": 0.6208
+      },
+      "indirect_classical": {
+        "raw": 4.2363,
+        "norm_linear": 0.5059,
+        "norm_log": 0.7398,
+        "z_score": 0.2143
+      },
+      "structural_recursive": {
+        "raw": 20.5198,
+        "norm_linear": 0.7704,
+        "norm_log": 0.9246,
+        "z_score": 0.5002
+      },
+      "metaprogramming_accent": {
+        "raw": 0.001,
+        "norm_linear": 0.3466,
+        "norm_log": 0.3469,
+        "z_score": 1.0271
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.1858,
+        "log": 0.8383
+      },
+      "loc": {
+        "linear": 0.2181,
+        "log": 0.8817
+      },
+      "non_blank_loc": {
+        "linear": 0.2245,
+        "log": 0.8854
+      },
+      "code_loc": {
+        "linear": 0.2245,
+        "log": 0.8854
+      },
+      "declaration_count": {
+        "linear": 0.2003,
+        "log": 0.8766
+      },
+      "topo_depth_median": {
+        "linear": 0.315,
+        "log": 0.7842
+      },
+      "rh_core_ratio": {
+        "linear": 0.9998,
+        "log": 0.9999
+      },
+      "internal_edge_density": {
+        "linear": 0.7788,
+        "log": 0.8306
+      },
+      "upstream_cone_files": {
+        "linear": 1.0,
+        "log": 1.0
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        0.12243,
+        -0.46607
+      ],
+      "embedding_3d": [
+        0.12243,
+        0.315,
+        0.81714
+      ],
+      "stratified_2d": [
+        0.12243,
+        0.315
+      ]
+    }
+  },
+  {
+    "id": "Development.AbelianVarietyTheory",
+    "label": "AbelianVarietyTheory",
+    "level": "macro",
+    "library": "Development",
+    "macro_id": "Development.AbelianVarietyTheory",
+    "mass": {
+      "file_count": 99187,
+      "loc": 8142960,
+      "non_blank_loc": 7335206,
+      "code_loc": 7335206,
+      "byte_size": 519866127,
+      "declaration_count": 456777,
+      "loc_per_file_mean": 82.1,
+      "loc_per_file_median": 42.0,
+      "loc_per_file_p90": 207.0,
+      "loc_per_file_max": 2825
+    },
+    "ontology": {
+      "theorem_lemma_count": 375914,
+      "def_structure_count": 78196,
+      "instance_count": 2667,
+      "theorem_lemma_ratio": 0.823,
+      "def_structure_ratio": 0.1712,
+      "instance_ratio": 0.0058,
+      "tactic_decl_count": 329648,
+      "term_decl_count": 123924
+    },
+    "complexity": {
+      "decl_span_median": 7.0,
+      "decl_span_p90": 34.0,
+      "decl_span_max": 454,
+      "have_per_theorem": 2.7594,
+      "bullet_per_tactic_decl": 1.0146,
+      "calc_per_1k_loc": 1.9873
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 48.0,
+      "topo_depth_p90": 99.0,
+      "topo_depth_max": 189,
+      "dist_to_main_min": 4,
+      "dist_to_main_max": 43,
+      "upstream_cone_files": 126881,
+      "rh_core_file_count": 99187,
+      "side_branch_file_count": 0,
+      "rh_core_ratio": 1.0,
+      "max_dominator_subtree": 5695
+    },
+    "cohesion": {
+      "internal_edge_count": 412785,
+      "incoming_external_edges": 73750,
+      "outgoing_external_edges": 25920,
+      "internal_edge_density": 0.8055,
+      "namespace_entropy": 13.1115,
+      "dominant_namespaces": [
+        {
+          "namespace": "GlobalTheory",
+          "count": 6291
+        },
+        {
+          "namespace": "GlobalTheory.Mem.Col2",
+          "count": 383
+        },
+        {
+          "namespace": "GlobalTheory.Mem.R3",
+          "count": 380
+        },
+        {
+          "namespace": "GlobalTheory.Published",
+          "count": 377
+        },
+        {
+          "namespace": "GlobalTheory.Mum",
+          "count": 366
+        }
+      ]
+    },
+    "mathlib_roots": {
+      "total_imports": 95678,
+      "imports_per_file": 0.9646,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 95676,
+          "share": 1.0
+        },
+        {
+          "bucket": "LinearAlgebra",
+          "count": 1,
+          "share": 0.0
+        },
+        {
+          "bucket": "RingTheory",
+          "count": 1,
+          "share": 0.0
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 329648,
+      "decl_term_mode": 123924,
+      "rw_count": 822761,
+      "simp_count": 333393,
+      "ring_count": 46326,
+      "field_simp_count": 7823,
+      "linear_combination_count": 12813,
+      "linarith_count": 23777,
+      "nlinarith_count": 7494,
+      "gcongr_count": 3793,
+      "positivity_count": 17546,
+      "omega_count": 55523,
+      "norm_num_count": 9849,
+      "bound_count": 429,
+      "calc_count": 14577,
+      "rcases_count": 20006,
+      "cases_count": 5687,
+      "match_count": 440,
+      "by_cases_count": 28750,
+      "split_ifs_count": 13072,
+      "bullet_count": 334475,
+      "have_count": 1037297,
+      "obtain_count": 308359,
+      "use_count": 9,
+      "refine_count": 257608,
+      "apply_count": 82829,
+      "exact_count": 533316,
+      "by_contra_count": 13427,
+      "exfalso_count": 1321,
+      "absurd_count": 9340,
+      "classical_choose_count": 446,
+      "induction_count": 23345,
+      "ext_count": 45385,
+      "funext_count": 49958,
+      "congr_count": 30114,
+      "kexactb_count": 258,
+      "kcopy_count": 5,
+      "run_tac_count": 32,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 0.2732,
+        "norm_linear": 0.2732,
+        "norm_log": 0.3485,
+        "z_score": -0.4532
+      },
+      "algebraic_rewrite": {
+        "raw": 166.746,
+        "norm_linear": 0.7581,
+        "norm_log": 0.949,
+        "z_score": 0.3587
+      },
+      "analytic_bounds": {
+        "raw": 18.1301,
+        "norm_linear": 0.4322,
+        "norm_log": 0.7849,
+        "z_score": 0.0207
+      },
+      "case_branching": {
+        "raw": 54.8628,
+        "norm_linear": 0.8253,
+        "norm_log": 0.9551,
+        "z_score": 0.4011
+      },
+      "deductive_cadence": {
+        "raw": 302.5706,
+        "norm_linear": 0.9452,
+        "norm_log": 0.9903,
+        "z_score": 0.5819
+      },
+      "indirect_classical": {
+        "raw": 3.3447,
+        "norm_linear": 0.3994,
+        "norm_log": 0.6564,
+        "z_score": -0.1777
+      },
+      "structural_recursive": {
+        "raw": 20.286,
+        "norm_linear": 0.7616,
+        "norm_log": 0.9213,
+        "z_score": 0.4737
+      },
+      "metaprogramming_accent": {
+        "raw": 0.003,
+        "norm_linear": 1.0,
+        "norm_log": 1.0,
+        "z_score": 3.6417
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "loc": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "non_blank_loc": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "code_loc": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "declaration_count": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "topo_depth_median": {
+        "linear": 0.24,
+        "log": 0.7338
+      },
+      "rh_core_ratio": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "internal_edge_density": {
+        "linear": 0.8131,
+        "log": 0.8582
+      },
+      "upstream_cone_files": {
+        "linear": 0.7243,
+        "log": 0.9686
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        -0.06866,
+        -0.03989
+      ],
+      "embedding_3d": [
+        -0.06866,
+        0.24,
+        -0.05062
+      ],
+      "stratified_2d": [
+        -0.06866,
+        0.24
+      ]
+    }
+  },
+  {
+    "id": "Supplements",
+    "label": "Supplements",
+    "level": "macro",
+    "library": "Supplements",
+    "macro_id": "Supplements",
+    "mass": {
+      "file_count": 3,
+      "loc": 22,
+      "non_blank_loc": 17,
+      "code_loc": 17,
+      "byte_size": 1195,
+      "declaration_count": 4,
+      "loc_per_file_mean": 7.33,
+      "loc_per_file_median": 4.0,
+      "loc_per_file_p90": 13.6,
+      "loc_per_file_max": 16
+    },
+    "ontology": {
+      "theorem_lemma_count": 4,
+      "def_structure_count": 0,
+      "instance_count": 0,
+      "theorem_lemma_ratio": 1.0,
+      "def_structure_ratio": 0.0,
+      "instance_ratio": 0.0,
+      "tactic_decl_count": 0,
+      "term_decl_count": 4
+    },
+    "complexity": {
+      "decl_span_median": 2.0,
+      "decl_span_p90": 3.4,
+      "decl_span_max": 4,
+      "have_per_theorem": 0.0,
+      "bullet_per_tactic_decl": 0.0,
+      "calc_per_1k_loc": 0.0
+    },
+    "stratigraphy": {
+      "topo_depth_min": 199,
+      "topo_depth_median": 200.0,
+      "topo_depth_p90": 200.8,
+      "topo_depth_max": 201,
+      "dist_to_main_min": 1,
+      "dist_to_main_max": 3,
+      "upstream_cone_files": 175185,
+      "rh_core_file_count": 1,
+      "side_branch_file_count": 2,
+      "rh_core_ratio": 0.3333,
+      "max_dominator_subtree": 175179
+    },
+    "cohesion": {
+      "internal_edge_count": 2,
+      "incoming_external_edges": 7,
+      "outgoing_external_edges": 1,
+      "internal_edge_density": 0.2,
+      "namespace_entropy": 0.0,
+      "dominant_namespaces": []
+    },
+    "mathlib_roots": {
+      "total_imports": 0,
+      "imports_per_file": 0.0,
+      "buckets": []
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 0,
+      "decl_term_mode": 4,
+      "rw_count": 0,
+      "simp_count": 0,
+      "ring_count": 0,
+      "field_simp_count": 0,
+      "linear_combination_count": 0,
+      "linarith_count": 0,
+      "nlinarith_count": 0,
+      "gcongr_count": 0,
+      "positivity_count": 0,
+      "omega_count": 0,
+      "norm_num_count": 0,
+      "bound_count": 0,
+      "calc_count": 0,
+      "rcases_count": 0,
+      "cases_count": 0,
+      "match_count": 0,
+      "by_cases_count": 0,
+      "split_ifs_count": 0,
+      "bullet_count": 0,
+      "have_count": 0,
+      "obtain_count": 0,
+      "use_count": 0,
+      "refine_count": 0,
+      "apply_count": 0,
+      "exact_count": 0,
+      "by_contra_count": 0,
+      "exfalso_count": 0,
+      "absurd_count": 0,
+      "classical_choose_count": 0,
+      "induction_count": 0,
+      "ext_count": 0,
+      "funext_count": 0,
+      "congr_count": 0,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 1.0,
+        "norm_linear": 1.0,
+        "norm_log": 1.0,
+        "z_score": 2.3041
+      },
+      "algebraic_rewrite": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.9594
+      },
+      "analytic_bounds": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.5083
+      },
+      "case_branching": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.9781
+      },
+      "deductive_cadence": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -2.0483
+      },
+      "indirect_classical": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.6482
+      },
+      "structural_recursive": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.8316
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.0,
+        "log": 0.0276
+      },
+      "loc": {
+        "linear": 0.0,
+        "log": 0.0071
+      },
+      "non_blank_loc": {
+        "linear": 0.0,
+        "log": 0.009
+      },
+      "code_loc": {
+        "linear": 0.0,
+        "log": 0.009
+      },
+      "declaration_count": {
+        "linear": 0.0,
+        "log": 0.1235
+      },
+      "topo_depth_median": {
+        "linear": 1.0,
+        "log": 1.0
+      },
+      "rh_core_ratio": {
+        "linear": 0.3333,
+        "log": 0.415
+      },
+      "internal_edge_density": {
+        "linear": 0.2019,
+        "log": 0.2648
+      },
+      "upstream_cone_files": {
+        "linear": 1.0,
+        "log": 1.0
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        1.0,
+        0.03999
+      ],
+      "embedding_3d": [
+        1.0,
+        1.0,
+        -0.09063
+      ],
+      "stratified_2d": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "id": "Root",
+    "label": "Root",
+    "level": "macro",
+    "library": "Root",
+    "macro_id": "Root",
+    "mass": {
+      "file_count": 2,
+      "loc": 28,
+      "non_blank_loc": 19,
+      "code_loc": 19,
+      "byte_size": 1216,
+      "declaration_count": 9,
+      "loc_per_file_mean": 14.0,
+      "loc_per_file_median": 14.0,
+      "loc_per_file_p90": 15.6,
+      "loc_per_file_max": 16
+    },
+    "ontology": {
+      "theorem_lemma_count": 5,
+      "def_structure_count": 4,
+      "instance_count": 0,
+      "theorem_lemma_ratio": 0.5556,
+      "def_structure_ratio": 0.4444,
+      "instance_ratio": 0.0,
+      "tactic_decl_count": 0,
+      "term_decl_count": 9
+    },
+    "complexity": {
+      "decl_span_median": 2.0,
+      "decl_span_p90": 4.0,
+      "decl_span_max": 4,
+      "have_per_theorem": 0.0,
+      "bullet_per_tactic_decl": 0.0,
+      "calc_per_1k_loc": 0.0
+    },
+    "stratigraphy": {
+      "topo_depth_min": 0,
+      "topo_depth_median": 101.0,
+      "topo_depth_p90": 181.8,
+      "topo_depth_max": 202,
+      "dist_to_main_min": 0,
+      "dist_to_main_max": 1,
+      "upstream_cone_files": 175187,
+      "rh_core_file_count": 0,
+      "side_branch_file_count": 2,
+      "rh_core_ratio": 0.0,
+      "max_dominator_subtree": 0
+    },
+    "cohesion": {
+      "internal_edge_count": 1,
+      "incoming_external_edges": 1,
+      "outgoing_external_edges": 0,
+      "internal_edge_density": 0.5,
+      "namespace_entropy": 0.0,
+      "dominant_namespaces": []
+    },
+    "mathlib_roots": {
+      "total_imports": 1,
+      "imports_per_file": 0.5,
+      "buckets": [
+        {
+          "bucket": "Mathlib.All",
+          "count": 1,
+          "share": 1.0
+        }
+      ]
+    },
+    "reasoning_raw": {
+      "decl_tactic_mode": 0,
+      "decl_term_mode": 9,
+      "rw_count": 0,
+      "simp_count": 0,
+      "ring_count": 0,
+      "field_simp_count": 0,
+      "linear_combination_count": 0,
+      "linarith_count": 0,
+      "nlinarith_count": 0,
+      "gcongr_count": 0,
+      "positivity_count": 0,
+      "omega_count": 0,
+      "norm_num_count": 0,
+      "bound_count": 0,
+      "calc_count": 0,
+      "rcases_count": 0,
+      "cases_count": 0,
+      "match_count": 0,
+      "by_cases_count": 0,
+      "split_ifs_count": 0,
+      "bullet_count": 0,
+      "have_count": 0,
+      "obtain_count": 0,
+      "use_count": 0,
+      "refine_count": 0,
+      "apply_count": 0,
+      "exact_count": 0,
+      "by_contra_count": 0,
+      "exfalso_count": 0,
+      "absurd_count": 0,
+      "classical_choose_count": 0,
+      "induction_count": 0,
+      "ext_count": 0,
+      "funext_count": 0,
+      "congr_count": 0,
+      "kexactb_count": 0,
+      "kcopy_count": 0,
+      "run_tac_count": 0,
+      "add_decl_count": 0,
+      "positivity_attr_count": 0
+    },
+    "reasoning_profile": {
+      "constructive_term_ratio": {
+        "raw": 1.0,
+        "norm_linear": 1.0,
+        "norm_log": 1.0,
+        "z_score": 2.3041
+      },
+      "algebraic_rewrite": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.9594
+      },
+      "analytic_bounds": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.5083
+      },
+      "case_branching": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.9781
+      },
+      "deductive_cadence": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -2.0483
+      },
+      "indirect_classical": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.6482
+      },
+      "structural_recursive": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -1.8316
+      },
+      "metaprogramming_accent": {
+        "raw": 0.0,
+        "norm_linear": 0.0,
+        "norm_log": 0.0,
+        "z_score": -0.3598
+      }
+    },
+    "normalized": {
+      "file_count": {
+        "linear": 0.0,
+        "log": 0.0
+      },
+      "loc": {
+        "linear": 0.0,
+        "log": 0.0251
+      },
+      "non_blank_loc": {
+        "linear": 0.0,
+        "log": 0.0171
+      },
+      "code_loc": {
+        "linear": 0.0,
+        "log": 0.0171
+      },
+      "declaration_count": {
+        "linear": 0.0,
+        "log": 0.1767
+      },
+      "topo_depth_median": {
+        "linear": 0.505,
+        "log": 0.8721
+      },
+      "rh_core_ratio": {
+        "linear": 0.0,
+        "log": 0.0
+      },
+      "internal_edge_density": {
+        "linear": 0.5047,
+        "log": 0.5889
+      },
+      "upstream_cone_files": {
+        "linear": 1.0,
+        "log": 1.0
+      }
+    },
+    "layout": {
+      "embedding_2d": [
+        0.98812,
+        0.05635
+      ],
+      "embedding_3d": [
+        0.98812,
+        0.505,
+        -0.21271
+      ],
+      "stratified_2d": [
+        0.98812,
+        0.505
+      ]
+    }
+  }
+]

@@ -1,0 +1,247 @@
+{
+  "generated_at_utc": "2026-11-29T20:20:17.935910+00:00",
+  "schema_version": "1.1.0",
+  "dataset": {
+    "id": "original",
+    "label": "Original Submission (Alp\u00f6ge)",
+    "short_label": "Original",
+    "lean_version": "Lean v4.33.1",
+    "description": "Frozen original Lean 4 submission (175,187 modules)"
+  },
+  "edge_direction_convention": "source -> target means `source` feeds into / is imported by `target` (bottom-up proof flow from foundations toward Main).",
+  "totals": {
+    "modules": 175187,
+    "loc": 17374215,
+    "non_blank_loc": 15531759,
+    "code_loc": 15531759,
+    "byte_size": 1030531854,
+    "theorem_lemma": 818755,
+    "def_types": 242069,
+    "internal_imports": 753261,
+    "max_topo_depth": 202
+  },
+  "component_counts": {
+    "macro_components": 16,
+    "macro_edges": 90,
+    "meso_components": 429,
+    "meso_edges": 2122
+  },
+  "normalization_bounds": {
+    "macro": {
+      "reasoning": {
+        "constructive_term_ratio": {
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.392683,
+          "std": 0.263587
+        },
+        "algebraic_rewrite": {
+          "min": 0.0,
+          "max": 219.962678,
+          "mean": 140.942425,
+          "std": 71.93158
+        },
+        "analytic_bounds": {
+          "min": 0.0,
+          "max": 41.951257,
+          "mean": 17.885,
+          "std": 11.857978
+        },
+        "case_branching": {
+          "min": 0.0,
+          "max": 66.478141,
+          "mean": 45.61306,
+          "std": 23.059338
+        },
+        "deductive_cadence": {
+          "min": 0.0,
+          "max": 320.11101,
+          "mean": 235.62672,
+          "std": 115.037254
+        },
+        "indirect_classical": {
+          "min": 0.0,
+          "max": 8.373606,
+          "mean": 3.748906,
+          "std": 2.274569
+        },
+        "structural_recursive": {
+          "min": 0.0,
+          "max": 26.635556,
+          "mean": 16.117798,
+          "std": 8.799856
+        },
+        "metaprogramming_accent": {
+          "min": 0.0,
+          "max": 0.002974,
+          "mean": 0.000267,
+          "std": 0.000743
+        }
+      },
+      "metrics": {
+        "file_count": {
+          "min": 2.0,
+          "max": 99187.0,
+          "mean": 10949.1875,
+          "std": 23671.851832
+        },
+        "loc": {
+          "min": 20.0,
+          "max": 8142960.0,
+          "mean": 1085888.4375,
+          "std": 2009870.915567
+        },
+        "non_blank_loc": {
+          "min": 15.0,
+          "max": 7335206.0,
+          "mean": 970734.9375,
+          "std": 1805954.770635
+        },
+        "code_loc": {
+          "min": 15.0,
+          "max": 7335206.0,
+          "mean": 970734.9375,
+          "std": 1805954.770635
+        },
+        "declaration_count": {
+          "min": 0.0,
+          "max": 456777.0,
+          "mean": 66301.5,
+          "std": 117108.808368
+        },
+        "topo_depth_median": {
+          "min": 0.0,
+          "max": 200.0,
+          "mean": 45.9375,
+          "std": 50.181506
+        },
+        "rh_core_ratio": {
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.895819,
+          "std": 0.281828
+        },
+        "internal_edge_density": {
+          "min": 0.0,
+          "max": 0.9907,
+          "mean": 0.467869,
+          "std": 0.277611
+        },
+        "upstream_cone_files": {
+          "min": 5.0,
+          "max": 175187.0,
+          "mean": 57815.375,
+          "std": 64936.735932
+        }
+      }
+    },
+    "meso": {
+      "reasoning": {
+        "constructive_term_ratio": {
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.286642,
+          "std": 0.315179
+        },
+        "algebraic_rewrite": {
+          "min": 0.0,
+          "max": 438.596491,
+          "mean": 159.641198,
+          "std": 80.835152
+        },
+        "analytic_bounds": {
+          "min": 0.0,
+          "max": 283.333333,
+          "mean": 26.206993,
+          "std": 41.505045
+        },
+        "case_branching": {
+          "min": 0.0,
+          "max": 277.777778,
+          "mean": 47.106996,
+          "std": 43.735511
+        },
+        "deductive_cadence": {
+          "min": 0.0,
+          "max": 575.757576,
+          "mean": 258.056546,
+          "std": 131.216292
+        },
+        "indirect_classical": {
+          "min": 0.0,
+          "max": 100.0,
+          "mean": 5.563155,
+          "std": 11.620975
+        },
+        "structural_recursive": {
+          "min": 0.0,
+          "max": 127.388535,
+          "mean": 18.35033,
+          "std": 19.44331
+        },
+        "metaprogramming_accent": {
+          "min": 0.0,
+          "max": 0.010464,
+          "mean": 4.9e-05,
+          "std": 0.000598
+        }
+      },
+      "metrics": {
+        "file_count": {
+          "min": 1.0,
+          "max": 95418.0,
+          "mean": 408.361305,
+          "std": 4703.455387
+        },
+        "loc": {
+          "min": 4.0,
+          "max": 7436698.0,
+          "mean": 40499.335664,
+          "std": 373945.438718
+        },
+        "non_blank_loc": {
+          "min": 3.0,
+          "max": 6765653.0,
+          "mean": 36204.566434,
+          "std": 339464.321682
+        },
+        "code_loc": {
+          "min": 3.0,
+          "max": 6765653.0,
+          "mean": 36204.566434,
+          "std": 339464.321682
+        },
+        "declaration_count": {
+          "min": 0.0,
+          "max": 374068.0,
+          "mean": 2472.783217,
+          "std": 19483.158923
+        },
+        "topo_depth_median": {
+          "min": 0.0,
+          "max": 200.0,
+          "mean": 11.620047,
+          "std": 23.798717
+        },
+        "rh_core_ratio": {
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.996114,
+          "std": 0.057896
+        },
+        "internal_edge_density": {
+          "min": 0.0,
+          "max": 0.9459,
+          "mean": 0.17941,
+          "std": 0.254111
+        },
+        "upstream_cone_files": {
+          "min": 1.0,
+          "max": 175187.0,
+          "mean": 4714.132867,
+          "std": 20634.65253
+        }
+      }
+    }
+  }
+}

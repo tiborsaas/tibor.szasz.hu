@@ -1,0 +1,2593 @@
+{
+  "core_spine_module": "New.Main",
+  "headline_theorems": [
+    {
+      "name": "riemannHypothesis",
+      "module": "Main",
+      "summary": "Mathlib's RiemannHypothesis: every nontrivial zero of riemannZeta has Re s = 1/2",
+      "kind": "theorem",
+      "line_start": 4,
+      "line_span": 2
+    },
+    {
+      "name": "riemannZeta_eq_zero_re",
+      "module": "Main",
+      "summary": "Explicit form: every zero of riemannZeta other than -2, -4, ... and s != 1 has Re s = 1/2",
+      "kind": "theorem",
+      "line_start": 6,
+      "line_span": 2
+    },
+    {
+      "name": "LFunction_ne_zero_of_half_lt_re",
+      "module": "Main",
+      "summary": "L(chi, s) != 0 for Re s > 1/2 for all Dirichlet characters (except chi = 1 at s = 1)",
+      "kind": "theorem",
+      "line_start": 8,
+      "line_span": 2
+    },
+    {
+      "name": "LFunction_eq_zero_re",
+      "module": "Main",
+      "summary": "Generalized Riemann Hypothesis: every zero of L(chi, s) in 0 < Re s < 1 has Re s = 1/2",
+      "kind": "theorem",
+      "line_start": 10,
+      "line_span": 2
+    },
+    {
+      "name": "LFunction_eq_zero_re_of_isPrimitive",
+      "module": "Main",
+      "summary": "GRH for primitive Dirichlet characters in the critical strip 0 < Re s < 1",
+      "kind": "theorem",
+      "line_start": 12,
+      "line_span": 2
+    }
+  ],
+  "proof_cones": {
+    "counts": {
+      "main": 794,
+      "core_spine": 793,
+      "new_main": 793,
+      "new_long_forms": 785,
+      "new_short_and_enough": 710,
+      "new_data_exist": 209,
+      "lib_base": 1
+    },
+    "side_branch_only_total": 1,
+    "side_branch_by_macro": {
+      "Root": 1
+    }
+  },
+  "chokepoints_rh_dominators": [
+    {
+      "rank": 1,
+      "module": "New.Endgame.LongForms",
+      "macro_id": "New.Endgame",
+      "meso_id": "New.Endgame.LongForms",
+      "dominated_rh_modules": 582,
+      "direct_dependents": 1,
+      "direct_imports": 4,
+      "topo_depth": 52,
+      "dist_to_main_min": 2,
+      "key_declarations": [
+        "lemma Data.heightLe_volume_rows",
+        "lemma Data.heightLe_volume_ratio_sq",
+        "lemma Data.integral_forms_long",
+        "lemma Data.exists_family_covolumeSq_le"
+      ]
+    },
+    {
+      "rank": 2,
+      "module": "Lib.GaloisRep.Main.AvatarCompatibility",
+      "macro_id": "Lib.GaloisRep",
+      "meso_id": "Lib.GaloisRep.Main",
+      "dominated_rh_modules": 117,
+      "direct_dependents": 2,
+      "direct_imports": 3,
+      "topo_depth": 30,
+      "dist_to_main_min": 8,
+      "key_declarations": [
+        "lemma sphericalCompat_of_split",
+        "lemma sphericalCompat_of_odd",
+        "lemma avatarCompatAt_of_stablyUnram"
+      ]
+    },
+    {
+      "rank": 3,
+      "module": "Lib.GaloisRep.Main.SeedRepresentation",
+      "macro_id": "Lib.GaloisRep",
+      "meso_id": "Lib.GaloisRep.Main",
+      "dominated_rh_modules": 111,
+      "direct_dependents": 1,
+      "direct_imports": 5,
+      "topo_depth": 29,
+      "dist_to_main_min": 9,
+      "key_declarations": [
+        "lemma exists_rep_of_cuspidal_type"
+      ]
+    },
+    {
+      "rank": 4,
+      "module": "Lib.Cohomology.PointClass.GaloisRep",
+      "macro_id": "Lib.Cohomology",
+      "meso_id": "Lib.Cohomology.PointClass",
+      "dominated_rh_modules": 75,
+      "direct_dependents": 1,
+      "direct_imports": 4,
+      "topo_depth": 25,
+      "dist_to_main_min": 10,
+      "key_declarations": [
+        "lemma linearIndepOn_hodgeTateMap_pointClass",
+        "lemma Model.exists_galois_rep",
+        "lemma ellAdicCohom.woods_hole"
+      ]
+    },
+    {
+      "rank": 5,
+      "module": "New.Selmer.FitTwistsExist",
+      "macro_id": "New.Selmer",
+      "meso_id": "New.Selmer.FitTwistsExist",
+      "dominated_rh_modules": 61,
+      "direct_dependents": 1,
+      "direct_imports": 4,
+      "topo_depth": 50,
+      "dist_to_main_min": 3,
+      "key_declarations": [
+        "lemma exists_isFitFamily"
+      ]
+    },
+    {
+      "rank": 6,
+      "module": "New.Filling.FillingTheorem",
+      "macro_id": "New.Filling",
+      "meso_id": "New.Filling.FillingTheorem",
+      "dominated_rh_modules": 21,
+      "direct_dependents": 2,
+      "direct_imports": 3,
+      "topo_depth": 49,
+      "dist_to_main_min": 5,
+      "key_declarations": [
+        "lemma Data.ramifiedColumns_fill_rows",
+        "lemma Data.finrank_rows_ne_zero",
+        "def Data.poincare"
+      ]
+    },
+    {
+      "rank": 7,
+      "module": "Lib.Shimura.IntegralModel.ModelExistence",
+      "macro_id": "Lib.Shimura",
+      "meso_id": "Lib.Shimura.IntegralModel",
+      "dominated_rh_modules": 21,
+      "direct_dependents": 1,
+      "direct_imports": 2,
+      "topo_depth": 25,
+      "dist_to_main_min": 10,
+      "key_declarations": [
+        "lemma exists_model"
+      ]
+    },
+    {
+      "rank": 8,
+      "module": "New.Selmer.DenominatorBound",
+      "macro_id": "New.Selmer",
+      "meso_id": "New.Selmer.DenominatorBound",
+      "dominated_rh_modules": 19,
+      "direct_dependents": 1,
+      "direct_imports": 5,
+      "topo_depth": 49,
+      "dist_to_main_min": 4,
+      "key_declarations": [
+        "theorem denominatorLe_rowBudget",
+        "lemma exists_cycChar_pow_sub_one_dvd"
+      ]
+    },
+    {
+      "rank": 9,
+      "module": "New.Exchange.ExchangeTheorem",
+      "macro_id": "New.Exchange",
+      "meso_id": "New.Exchange.ExchangeTheorem",
+      "dominated_rh_modules": 13,
+      "direct_dependents": 3,
+      "direct_imports": 2,
+      "topo_depth": 38,
+      "dist_to_main_min": 7,
+      "key_declarations": [
+        "lemma exchange_theorem"
+      ]
+    },
+    {
+      "rank": 10,
+      "module": "New.Seesaw.BesselGeneric",
+      "macro_id": "New.Seesaw",
+      "meso_id": "New.Seesaw.BesselGeneric",
+      "dominated_rh_modules": 13,
+      "direct_dependents": 2,
+      "direct_imports": 2,
+      "topo_depth": 43,
+      "dist_to_main_min": 7,
+      "key_declarations": [
+        "lemma Filling.Fits.poincare_bessel_normal_form",
+        "lemma Filling.Fits.isGeneric_poincare",
+        "lemma Data.filling_fits",
+        "lemma Filling.Fits.exists_besselFin_mul_mem_of_ne_zero"
+      ]
+    },
+    {
+      "rank": 11,
+      "module": "Lib.ClassField.GaloisCohomology.TameCocycles",
+      "macro_id": "Lib.ClassField",
+      "meso_id": "Lib.ClassField.GaloisCohomology",
+      "dominated_rh_modules": 12,
+      "direct_dependents": 2,
+      "direct_imports": 1,
+      "topo_depth": 27,
+      "dist_to_main_min": 8,
+      "key_declarations": [
+        "lemma exists_conj_side_detects",
+        "lemma length_localCocycles_le",
+        "lemma tame_affineAction",
+        "lemma cocycle_apply_inv"
+      ]
+    },
+    {
+      "rank": 12,
+      "module": "New.Columns.TwistedHeckeType",
+      "macro_id": "New.Columns",
+      "meso_id": "New.Columns.TwistedHeckeType",
+      "dominated_rh_modules": 12,
+      "direct_dependents": 2,
+      "direct_imports": 2,
+      "topo_depth": 41,
+      "dist_to_main_min": 6,
+      "key_declarations": [
+        "lemma Columns.hasType_markOperator",
+        "lemma Data.name_lastColDatum_mem_raises",
+        "lemma Data.gaugeLe_Bmu_at_N",
+        "lemma Data.chain\u2082_pairTranslates_eq_smul_chain"
+      ]
+    },
+    {
+      "rank": 13,
+      "module": "New.Exchange.EqualRankValue",
+      "macro_id": "New.Exchange",
+      "meso_id": "New.Exchange.EqualRankValue",
+      "dominated_rh_modules": 12,
+      "direct_dependents": 1,
+      "direct_imports": 3,
+      "topo_depth": 37,
+      "dist_to_main_min": 8,
+      "key_declarations": [
+        "lemma exists_equalRankThetaRatio_value",
+        "lemma exchange_of_partners",
+        "lemma exists_stdExchange_removing_planes",
+        "lemma name_vacElem_of_isEmpty"
+      ]
+    },
+    {
+      "rank": 14,
+      "module": "New.Lift.ExponentTheorems",
+      "macro_id": "New.Lift",
+      "meso_id": "New.Lift.ExponentTheorems",
+      "dominated_rh_modules": 11,
+      "direct_dependents": 2,
+      "direct_imports": 3,
+      "topo_depth": 34,
+      "dist_to_main_min": 6,
+      "key_declarations": [
+        "lemma Lift.KummerChart.few_low_jumps",
+        "lemma Lift.tame_types_exponent",
+        "lemma Lift.KummerChart.mem_cupOrthogonal_of_scaledCupBounds",
+        "def Lift.KummerChart.letterJumps"
+      ]
+    },
+    {
+      "rank": 15,
+      "module": "Lib.ClassField.GreenbergWiles.SelmerMembership",
+      "macro_id": "Lib.ClassField",
+      "meso_id": "Lib.ClassField.GreenbergWiles",
+      "dominated_rh_modules": 11,
+      "direct_dependents": 1,
+      "direct_imports": 2,
+      "topo_depth": 26,
+      "dist_to_main_min": 9,
+      "key_declarations": [
+        "lemma mem_selmerModule_iff",
+        "lemma selmerModule_mono"
+      ]
+    },
+    {
+      "rank": 16,
+      "module": "Lib.PadicComparison.HodgeTate.HodgeTateVectors",
+      "macro_id": "Lib.PadicComparison",
+      "meso_id": "Lib.PadicComparison.HodgeTate",
+      "dominated_rh_modules": 11,
+      "direct_dependents": 1,
+      "direct_imports": 1,
+      "topo_depth": 22,
+      "dist_to_main_min": 11,
+      "key_declarations": [
+        "lemma exists_hasHodgeTateWeight"
+      ]
+    },
+    {
+      "rank": 17,
+      "module": "New.Exchange.RealPair",
+      "macro_id": "New.Exchange",
+      "meso_id": "New.Exchange.RealPair",
+      "dominated_rh_modules": 11,
+      "direct_dependents": 1,
+      "direct_imports": 2,
+      "topo_depth": 36,
+      "dist_to_main_min": 9,
+      "key_declarations": [
+        "lemma exists_stdExchange_top",
+        "lemma exists_rapid_with_realSlice",
+        "lemma exists_contDiff_witt"
+      ]
+    },
+    {
+      "rank": 18,
+      "module": "Lib.LocalGL.Green.CuspidalAtScalars",
+      "macro_id": "Lib.LocalGL",
+      "meso_id": "Lib.LocalGL.Green",
+      "dominated_rh_modules": 10,
+      "direct_dependents": 2,
+      "direct_imports": 1,
+      "topo_depth": 11,
+      "dist_to_main_min": 9,
+      "key_declarations": [
+        "lemma moebius_and_greenCuspidal_lsmul",
+        "lemma card_GL_eq_prod",
+        "lemma mulMu_greenCuspidal_lsmul"
+      ]
+    },
+    {
+      "rank": 19,
+      "module": "Lib.Cohomology.PointClass.ProjectivePointClass",
+      "macro_id": "Lib.Cohomology",
+      "meso_id": "Lib.Cohomology.PointClass",
+      "dominated_rh_modules": 10,
+      "direct_dependents": 1,
+      "direct_imports": 2,
+      "topo_depth": 24,
+      "dist_to_main_min": 11,
+      "key_declarations": [
+        "lemma projSpace.hodgeTateMap_pointClass_ne_zero"
+      ]
+    },
+    {
+      "rank": 20,
+      "module": "Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology",
+      "macro_id": "Lib.PadicComparison",
+      "meso_id": "Lib.PadicComparison.CrystallineFrobenius",
+      "dominated_rh_modules": 10,
+      "direct_dependents": 1,
+      "direct_imports": 5,
+      "topo_depth": 21,
+      "dist_to_main_min": 12,
+      "key_declarations": [
+        "lemma ellAdicCohom.isCrystalline_and_linearFrob_rel",
+        "lemma ellAdicCohom.congruence_relation",
+        "lemma ellAdicCohom.continuous_galoisAction",
+        "lemma exists_period_map"
+      ]
+    },
+    {
+      "rank": 21,
+      "module": "New.Filling.FillingData",
+      "macro_id": "New.Filling",
+      "meso_id": "New.Filling.FillingData",
+      "dominated_rh_modules": 10,
+      "direct_dependents": 1,
+      "direct_imports": 5,
+      "topo_depth": 42,
+      "dist_to_main_min": 8,
+      "key_declarations": [
+        "lemma Data.exists_besselSystem",
+        "lemma Data.stdClassSum_carrierXi_eq_lineMultiplier",
+        "lemma Data.columnLevel_zero_eq_comap",
+        "lemma Data.card_X\u2080"
+      ]
+    },
+    {
+      "rank": 22,
+      "module": "New.Filling.Moments",
+      "macro_id": "New.Filling",
+      "meso_id": "New.Filling.Moments",
+      "dominated_rh_modules": 10,
+      "direct_dependents": 1,
+      "direct_imports": 4,
+      "topo_depth": 37,
+      "dist_to_main_min": 6,
+      "key_declarations": [
+        "lemma Filling.energy_fixingSet_le",
+        "lemma Filling.re_trace_besselS_le",
+        "lemma Filling.Fits.exists_translate_finrank_comap_le",
+        "lemma Filling.sum_norm_amplitudeSum_le"
+      ]
+    },
+    {
+      "rank": 23,
+      "module": "Lib.Cohomology.ProjectiveLine.NormalizationPullback",
+      "macro_id": "Lib.Cohomology",
+      "meso_id": "Lib.Cohomology.ProjectiveLine",
+      "dominated_rh_modules": 9,
+      "direct_dependents": 3,
+      "direct_imports": 6,
+      "topo_depth": 18,
+      "dist_to_main_min": 13,
+      "key_declarations": [
+        "lemma CutsOutLocus.IsNoetherNormalization.pullback_injective",
+        "lemma ComparedTheory.isGood_principal_open",
+        "lemma hasLineFormula_tiltTheory",
+        "lemma toda_squares"
+      ]
+    },
+    {
+      "rank": 24,
+      "module": "Lib.DiscreteSeries.CuspKernel.SchurOrthogonality",
+      "macro_id": "Lib.DiscreteSeries",
+      "meso_id": "Lib.DiscreteSeries.CuspKernel",
+      "dominated_rh_modules": 9,
+      "direct_dependents": 2,
+      "direct_imports": 5,
+      "topo_depth": 17,
+      "dist_to_main_min": 10,
+      "key_declarations": [
+        "lemma HCParam.HasLargeGap.toL2_spec",
+        "lemma exists_smear_dsCoeffSmooth_eq",
+        "lemma isKHighest_dsGenerator",
+        "lemma integral_mul_dsCoeff_translate"
+      ]
+    },
+    {
+      "rank": 25,
+      "module": "New.Data.AdmissibleData",
+      "macro_id": "New.Data",
+      "meso_id": "New.Data.AdmissibleData",
+      "dominated_rh_modules": 9,
+      "direct_dependents": 2,
+      "direct_imports": 1,
+      "topo_depth": 26,
+      "dist_to_main_min": 6,
+      "key_declarations": [
+        "structure Data",
+        "def Parameters.c",
+        "def Data.primeSum",
+        "abbrev Data.b"
+      ]
+    },
+    {
+      "rank": 26,
+      "module": "Lib.LocalGL.Green.CuspidalSupport",
+      "macro_id": "Lib.LocalGL",
+      "meso_id": "Lib.LocalGL.Green",
+      "dominated_rh_modules": 9,
+      "direct_dependents": 1,
+      "direct_imports": 2,
+      "topo_depth": 10,
+      "dist_to_main_min": 10,
+      "key_declarations": [
+        "lemma Hall.IsCuspidal.exists_charpoly_eq_pow",
+        "lemma charpoly_eq_pow_of_isNilpotent",
+        "lemma greenCuspidal_congr"
+      ]
+    },
+    {
+      "rank": 27,
+      "module": "New.Exchange.LowRankIdentity",
+      "macro_id": "New.Exchange",
+      "meso_id": "New.Exchange.LowRankIdentity",
+      "dominated_rh_modules": 9,
+      "direct_dependents": 1,
+      "direct_imports": 3,
+      "topo_depth": 35,
+      "dist_to_main_min": 10,
+      "key_declarations": [
+        "lemma stdExchange_of_periods",
+        "lemma thetaTerm_stdDatum_spec",
+        "lemma thetaLarge_eq_apply_one_of_even_rank",
+        "lemma thetaOnRealData_boxProd_eq_mul"
+      ]
+    },
+    {
+      "rank": 28,
+      "module": "Lib.Shimura.Uniformisation.ModelAlongArc",
+      "macro_id": "Lib.Shimura",
+      "meso_id": "Lib.Shimura.Uniformisation",
+      "dominated_rh_modules": 8,
+      "direct_dependents": 3,
+      "direct_imports": 3,
+      "topo_depth": 19,
+      "dist_to_main_min": 14,
+      "key_declarations": [
+        "lemma PeriodMap.exists_uniformisation_of_dense",
+        "lemma ThetaObject.TorusModel.exists_matrix_of_hom",
+        "lemma ThetaObject.TorusModel.exists_isogeny",
+        "lemma AnalyticFamily.exists_analytic_thetaCoord"
+      ]
+    },
+    {
+      "rank": 29,
+      "module": "New.Lift.LongGap",
+      "macro_id": "New.Lift",
+      "meso_id": "New.Lift.LongGap",
+      "dominated_rh_modules": 8,
+      "direct_dependents": 2,
+      "direct_imports": 1,
+      "topo_depth": 32,
+      "dist_to_main_min": 8,
+      "key_declarations": [
+        "lemma Lift.KummerChart.PairingSide.SidePairing.scaledCupBounds_of_points_at_cuts",
+        "lemma Lift.KummerChart.JumpLattice.exists_comb_of_jumpMultiplicity_le",
+        "lemma Lift.KummerChart.PairingSide.pointsOver_nonempty_of_long_gap",
+        "lemma Lift.KummerChart.PairingSide.exists_reaches_deep"
+      ]
+    },
+    {
+      "rank": 30,
+      "module": "Lib.LocalGL.Green.FrobeniusOrbits",
+      "macro_id": "Lib.LocalGL",
+      "meso_id": "Lib.LocalGL.Green",
+      "dominated_rh_modules": 8,
+      "direct_dependents": 1,
+      "direct_imports": 1,
+      "topo_depth": 9,
+      "dist_to_main_min": 11,
+      "key_declarations": [
+        "lemma root_pow_card_pow_eq_iff_modEq",
+        "lemma algebraMap_pow_card_pred_eq_one",
+        "lemma aroots_eq_frobenius_orbit",
+        "lemma aroots_pow_eq_frobenius_orbit"
+      ]
+    }
+  ],
+  "cross_macro_hubs": [
+    {
+      "rank": 1,
+      "module": "Lib.Cohomology.Etale.TestRings",
+      "macro_id": "Lib.Cohomology",
+      "meso_id": "Lib.Cohomology.Etale",
+      "importing_external_macros": 6,
+      "importing_external_files": 6,
+      "total_direct_dependents": 7,
+      "spine_status": "rh_core",
+      "topo_depth": 3,
+      "key_declarations": [
+        "lemma IsTest.exists_valuationSubring_atPrime",
+        "lemma locallyConstant_mem_of_indicator",
+        "lemma IsTest.quotient",
+        "lemma IsTest.pi"
+      ]
+    },
+    {
+      "rank": 2,
+      "module": "Lib.Shimura.IntegralModel.NeatLevel",
+      "macro_id": "Lib.Shimura",
+      "meso_id": "Lib.Shimura.IntegralModel",
+      "importing_external_macros": 5,
+      "importing_external_files": 5,
+      "total_direct_dependents": 6,
+      "spine_status": "rh_core",
+      "topo_depth": 13,
+      "key_declarations": [
+        "lemma IsSignedFrameFor.eq_one_of_congr_large_norm",
+        "lemma IsFrameFor.unique",
+        "lemma IsSignedFrameFor.similitude_and_root_norm",
+        "lemma eventually_isNeat"
+      ]
+    },
+    {
+      "rank": 3,
+      "module": "Lib.Weil.Lift.Staircase",
+      "macro_id": "Lib.Weil",
+      "meso_id": "Lib.Weil.Lift",
+      "importing_external_macros": 5,
+      "importing_external_files": 5,
+      "total_direct_dependents": 5,
+      "spine_status": "rh_core",
+      "topo_depth": 33,
+      "key_declarations": [
+        "lemma staircase_harmonic_highest",
+        "lemma exists_heis_vacElem_eq_sum_modDatum",
+        "lemma prod_mem_holomorphicData",
+        "lemma mul_modKernel_mem_rapidOfLevel"
+      ]
+    },
+    {
+      "rank": 4,
+      "module": "Lib.Adelic.Witt.FrameAction",
+      "macro_id": "Lib.Adelic",
+      "meso_id": "Lib.Adelic.Witt",
+      "importing_external_macros": 4,
+      "importing_external_files": 6,
+      "total_direct_dependents": 6,
+      "spine_status": "rh_core",
+      "topo_depth": 5,
+      "key_declarations": [
+        "lemma witt_of_quasiReflection_mem",
+        "lemma IsValuationPair.hermite",
+        "lemma IsValuationPair.exists_isPrimitiveMatrix_mul",
+        "lemma isValuationPair_top"
+      ]
+    },
+    {
+      "rank": 5,
+      "module": "Lib.CM.FormalGroup.FormalHeight",
+      "macro_id": "Lib.CM",
+      "meso_id": "Lib.CM.FormalGroup",
+      "importing_external_macros": 4,
+      "importing_external_files": 5,
+      "total_direct_dependents": 5,
+      "spine_status": "rh_core",
+      "topo_depth": 14,
+      "key_declarations": [
+        "lemma CMLattice.chowla_selberg",
+        "lemma CMLattice.one_le_norm_coeff_translatedWp_nonsplit",
+        "lemma CMLattice.exists_unit_coeff_degree_le",
+        "lemma CMLattice.complex_multiplication_theta"
+      ]
+    },
+    {
+      "rank": 6,
+      "module": "Lib.Weil.Unramified.SphericalHecke",
+      "macro_id": "Lib.Weil",
+      "meso_id": "Lib.Weil.Unramified",
+      "importing_external_macros": 4,
+      "importing_external_files": 5,
+      "total_direct_dependents": 5,
+      "spine_status": "rh_core",
+      "topo_depth": 10,
+      "key_declarations": [
+        "lemma IsUnitary.le_span_hecke_eigenvectors",
+        "lemma heckeSplit_comm",
+        "lemma heckeSplit_comm_of_trivialOn",
+        "lemma heckeSplit_star"
+      ]
+    },
+    {
+      "rank": 7,
+      "module": "Lib.Adelic.Adeles.AdeleIdempotent",
+      "macro_id": "Lib.Adelic",
+      "meso_id": "Lib.Adelic.Adeles",
+      "importing_external_macros": 4,
+      "importing_external_files": 4,
+      "total_direct_dependents": 5,
+      "spine_status": "rh_core",
+      "topo_depth": 3,
+      "key_declarations": [
+        "lemma exists_idele_eq_uniformizer_zpow",
+        "lemma isUnit_\u00d4",
+        "lemma v_inv",
+        "lemma reduceAt_idem"
+      ]
+    },
+    {
+      "rank": 8,
+      "module": "Lib.ClassField.HeckeCharacter.LevelModulus",
+      "macro_id": "Lib.ClassField",
+      "meso_id": "Lib.ClassField.HeckeCharacter",
+      "importing_external_macros": 4,
+      "importing_external_files": 4,
+      "total_direct_dependents": 4,
+      "spine_status": "rh_core",
+      "topo_depth": 32,
+      "key_declarations": [
+        "lemma fockPairing_polarisation",
+        "lemma exists_reductionK\u2080_eq",
+        "lemma IsTameFor.apply_det",
+        "lemma Modulus.stdLevelIndex_levelOfSubgroup"
+      ]
+    },
+    {
+      "rank": 9,
+      "module": "Lib.General.Algebra.AdicRingHomExt",
+      "macro_id": "Lib.General",
+      "meso_id": "Lib.General.Algebra",
+      "importing_external_macros": 4,
+      "importing_external_files": 4,
+      "total_direct_dependents": 5,
+      "spine_status": "rh_core",
+      "topo_depth": 1,
+      "key_declarations": [
+        "lemma IsAIC.of_isLocalization",
+        "lemma isPrecomplete_of_shiftDiff_surjective",
+        "lemma IsAIC.exists_root_map_eq",
+        "lemma IsAIC.exists_pow_eq"
+      ]
+    },
+    {
+      "rank": 10,
+      "module": "Lib.General.Analysis.HolomorphicIntegral",
+      "macro_id": "Lib.General",
+      "meso_id": "Lib.General.Analysis",
+      "importing_external_macros": 4,
+      "importing_external_files": 4,
+      "total_direct_dependents": 5,
+      "spine_status": "rh_core",
+      "topo_depth": 2,
+      "key_declarations": [
+        "lemma isAnalyticFamily_of_differentiable",
+        "lemma eventually_differentiableAt_integral",
+        "lemma mellin_analytic_on_strip",
+        "lemma IsAnalyticFamily.analyticAt_integral"
+      ]
+    },
+    {
+      "rank": 11,
+      "module": "Lib.General.LinearAlgebra.BlockMatrices",
+      "macro_id": "Lib.General",
+      "meso_id": "Lib.General.LinearAlgebra",
+      "importing_external_macros": 4,
+      "importing_external_files": 4,
+      "total_direct_dependents": 4,
+      "spine_status": "rh_core",
+      "topo_depth": 15,
+      "key_declarations": [
+        "lemma eq_inclMatrix_mul_iff",
+        "lemma submatrix_mul_of_mem_rangeParabolic",
+        "lemma map_inclMatrix",
+        "lemma inclMatrix_transpose_mul_self"
+      ]
+    },
+    {
+      "rank": 12,
+      "module": "Lib.General.LinearAlgebra.CommonEigenvectors",
+      "macro_id": "Lib.General",
+      "meso_id": "Lib.General.LinearAlgebra",
+      "importing_external_macros": 4,
+      "importing_external_files": 4,
+      "total_direct_dependents": 6,
+      "spine_status": "rh_core",
+      "topo_depth": 2,
+      "key_declarations": [
+        "lemma exists_auerbach",
+        "lemma exists_ringHom_complex_extend",
+        "lemma exists_words_comb_eq_zero",
+        "lemma exists_ringEquiv_extend"
+      ]
+    },
+    {
+      "rank": 13,
+      "module": "Lib.General.LinearAlgebra.ValuedMatrix",
+      "macro_id": "Lib.General",
+      "meso_id": "Lib.General.LinearAlgebra",
+      "importing_external_macros": 4,
+      "importing_external_files": 4,
+      "total_direct_dependents": 4,
+      "spine_status": "rh_core",
+      "topo_depth": 2,
+      "key_declarations": [
+        "lemma sylvester_law_of_inertia",
+        "lemma isConj_diagonal_of_isRoot_charpoly",
+        "lemma isUnit_aeval_iff_isCoprime",
+        "lemma twistedNorm_diagGL"
+      ]
+    },
+    {
+      "rank": 14,
+      "module": "Lib.General.LinearAlgebra.ExpSurjective",
+      "macro_id": "Lib.General",
+      "meso_id": "Lib.General.LinearAlgebra",
+      "importing_external_macros": 3,
+      "importing_external_files": 5,
+      "total_direct_dependents": 5,
+      "spine_status": "rh_core",
+      "topo_depth": 11,
+      "key_declarations": [
+        "lemma blockDiagAlg.inv_mem",
+        "lemma exists_polar",
+        "lemma weightMinors_add_ite",
+        "lemma weightMinors_diagonal_mul"
+      ]
+    },
+    {
+      "rank": 15,
+      "module": "Lib.Adelic.CuspForms.BaseLevel",
+      "macro_id": "Lib.Adelic",
+      "meso_id": "Lib.Adelic.CuspForms",
+      "importing_external_macros": 3,
+      "importing_external_files": 4,
+      "total_direct_dependents": 4,
+      "spine_status": "rh_core",
+      "topo_depth": 40,
+      "key_declarations": [
+        "lemma Isotypic.iSupIndep_val",
+        "lemma Isotypic.map_mem",
+        "lemma exists_isotypic_of_isSphericalOff",
+        "lemma Isotypic.isEigenform"
+      ]
+    },
+    {
+      "rank": 16,
+      "module": "Lib.DiscreteSeries.Bruhat.BigCell",
+      "macro_id": "Lib.DiscreteSeries",
+      "meso_id": "Lib.DiscreteSeries.Bruhat",
+      "importing_external_macros": 3,
+      "importing_external_files": 4,
+      "total_direct_dependents": 4,
+      "spine_status": "rh_core",
+      "topo_depth": 8,
+      "key_declarations": [
+        "lemma Place.plancherel_inequality",
+        "lemma IsL2Contraction.pi",
+        "lemma Filling.exists_big_cell_decomp",
+        "lemma HyperbolicBasis.map_floorBasis_volume"
+      ]
+    },
+    {
+      "rank": 17,
+      "module": "Lib.DiscreteSeries.CuspKernel.CircleMean",
+      "macro_id": "Lib.DiscreteSeries",
+      "meso_id": "Lib.DiscreteSeries.CuspKernel",
+      "importing_external_macros": 3,
+      "importing_external_files": 4,
+      "total_direct_dependents": 4,
+      "spine_status": "rh_core",
+      "topo_depth": 2,
+      "key_declarations": [
+        "lemma integral_idem_mul_eq_zero",
+        "lemma IsIdempotentKernel.convolution_self",
+        "lemma integral_conv",
+        "lemma integral_skew_product"
+      ]
+    },
+    {
+      "rank": 18,
+      "module": "Lib.General.LinearAlgebra.Base",
+      "macro_id": "Lib.General",
+      "meso_id": "Lib.General.LinearAlgebra",
+      "importing_external_macros": 3,
+      "importing_external_files": 4,
+      "total_direct_dependents": 11,
+      "spine_status": "rh_core",
+      "topo_depth": 0,
+      "key_declarations": [
+        "lemma isEmpty_iff_isVoid",
+        "lemma twoBlockTriangular_det\u2080",
+        "lemma fromBlocks_one'",
+        "lemma isUnit_fromBlocks_zero\u2081\u2082'"
+      ]
+    },
+    {
+      "rank": 19,
+      "module": "Lib.Weil.DualPair.ThetaIntegralLaws",
+      "macro_id": "Lib.Weil",
+      "meso_id": "Lib.Weil.DualPair",
+      "importing_external_macros": 3,
+      "importing_external_files": 4,
+      "total_direct_dependents": 5,
+      "spine_status": "rh_core",
+      "topo_depth": 31,
+      "key_declarations": [
+        "lemma ReadsAt.isSchwartzBruhat",
+        "lemma exists_linear_thetaIntegral",
+        "lemma IsTargetBounded.isAutFunction_thetaIntegral",
+        "lemma atPlaces_star"
+      ]
+    },
+    {
+      "rank": 20,
+      "module": "New.Trace.GoodIdempotent",
+      "macro_id": "New.Trace",
+      "meso_id": "New.Trace.GoodIdempotent",
+      "importing_external_macros": 3,
+      "importing_external_files": 4,
+      "total_direct_dependents": 4,
+      "spine_status": "rh_core",
+      "topo_depth": 37,
+      "key_declarations": [
+        "lemma Data.exists_spaceY",
+        "lemma Data.varsigma_add_w_gap",
+        "lemma Data.levelNorm_mem_and_notMem_of_mem_Q",
+        "lemma Data.nonempty_modulus_places"
+      ]
+    },
+    {
+      "rank": 21,
+      "module": "Lib.Adelic.Adeles.CoprimeValuation",
+      "macro_id": "Lib.Adelic",
+      "meso_id": "Lib.Adelic.Adeles",
+      "importing_external_macros": 3,
+      "importing_external_files": 3,
+      "total_direct_dependents": 4,
+      "spine_status": "rh_core",
+      "topo_depth": 1,
+      "key_declarations": [
+        "lemma StablyUnram.exists_i_c\u2080",
+        "lemma tendsto_place_comap_cofinite",
+        "lemma DenseRange.eq",
+        "lemma evalAt_apply"
+      ]
+    },
+    {
+      "rank": 22,
+      "module": "Lib.Adelic.CuspForms.ClassReps",
+      "macro_id": "Lib.Adelic",
+      "meso_id": "Lib.Adelic.CuspForms",
+      "importing_external_macros": 3,
+      "importing_external_files": 3,
+      "total_direct_dependents": 4,
+      "spine_status": "rh_core",
+      "topo_depth": 17,
+      "key_declarations": [
+        "lemma weylGauge_deltaForm_le",
+        "lemma weylGauge_le_one_of_integralAbove",
+        "lemma sqrt_weylNormSq_sum_le",
+        "lemma exists_mul_mem_integralAbove"
+      ]
+    },
+    {
+      "rank": 23,
+      "module": "Lib.Adelic.Witt.SpaceOperations",
+      "macro_id": "Lib.Adelic",
+      "meso_id": "Lib.Adelic.Witt",
+      "importing_external_macros": 3,
+      "importing_external_files": 3,
+      "total_direct_dependents": 5,
+      "spine_status": "rh_core",
+      "topo_depth": 9,
+      "key_declarations": [
+        "lemma witt_\u00d4",
+        "lemma exists_orthonormal_mul",
+        "lemma exists_isUnit_sub_star_Ohat",
+        "lemma exists_orthonormal_\u00d4"
+      ]
+    },
+    {
+      "rank": 24,
+      "module": "Lib.Analytic.Landau.PolarLandau",
+      "macro_id": "Lib.Analytic",
+      "meso_id": "Lib.Analytic.Landau",
+      "importing_external_macros": 3,
+      "importing_external_files": 3,
+      "total_direct_dependents": 4,
+      "spine_status": "rh_core",
+      "topo_depth": 5,
+      "key_declarations": [
+        "lemma IsPolar.landau",
+        "lemma tendsto_sub_mul_logDeriv_entireL",
+        "lemma summable_taylor_of_removable",
+        "lemma quadTwist_ne_one"
+      ]
+    },
+    {
+      "rank": 25,
+      "module": "Lib.ClassField.HeckeL.AutCharLFunction",
+      "macro_id": "Lib.ClassField",
+      "meso_id": "Lib.ClassField.HeckeL",
+      "importing_external_macros": 3,
+      "importing_external_files": 3,
+      "total_direct_dependents": 4,
+      "spine_status": "rh_core",
+      "topo_depth": 16,
+      "key_declarations": [
+        "lemma AutChar.HasWeight.atUnif_star",
+        "lemma IsHeckeOfType.toAlgebraic_locIdele",
+        "lemma HeckeChar.isHeckeOfType_finPart",
+        "lemma WeilData.charUnramifiedAt_upsilon"
+      ]
+    }
+  ],
+  "canonical_paths": [
+    {
+      "origin_macro": "Lib.General",
+      "start_module": "Lib.General.LinearAlgebra.Base",
+      "target_module": "Main",
+      "hop_count": 9,
+      "macro_sequence": [
+        "Lib.General",
+        "Lib.Analytic",
+        "New.Endgame",
+        "New.Data",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lib.General.LinearAlgebra.Base",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.LinearAlgebra",
+          "topo_depth": 0,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.General.Analysis.ZpowSum",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.Analysis",
+          "topo_depth": 1,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.General.NumberTheory.QuadField",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.NumberTheory",
+          "topo_depth": 3,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.General.NumberTheory.QuadFieldSplitting",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.NumberTheory",
+          "topo_depth": 4,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Analytic.Landau.PolarLandau",
+          "macro_id": "Lib.Analytic",
+          "meso_id": "Lib.Analytic.Landau",
+          "topo_depth": 5,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.PrimeError",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.PrimeError",
+          "topo_depth": 6,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.OneSidedCriterion",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.OneSidedCriterion",
+          "topo_depth": 10,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Data.DataExist",
+          "macro_id": "New.Data",
+          "meso_id": "New.Data.DataExist",
+          "topo_depth": 30,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Lib.Weil",
+      "start_module": "Lib.Weil.Construction.SubmoduleNormedSpace",
+      "target_module": "Main",
+      "hop_count": 12,
+      "macro_sequence": [
+        "Lib.Weil",
+        "Lib.Adelic",
+        "Lib.General",
+        "Lib.Adelic",
+        "Lib.GLn",
+        "Lib.Adelic",
+        "New.Core",
+        "New.Columns",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lib.Weil.Construction.SubmoduleNormedSpace",
+          "macro_id": "Lib.Weil",
+          "meso_id": "Lib.Weil.Construction",
+          "topo_depth": 2,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Adelic.QuotientMeasure.PeriodicMean",
+          "macro_id": "Lib.Adelic",
+          "meso_id": "Lib.Adelic.QuotientMeasure",
+          "topo_depth": 3,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.General.Analysis.FundamentalDomain",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.Analysis",
+          "topo_depth": 5,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Adelic.Adeles.RationalPoints",
+          "macro_id": "Lib.Adelic",
+          "meso_id": "Lib.Adelic.Adeles",
+          "topo_depth": 6,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.GLn.SchurModule.WeightRepBasic",
+          "macro_id": "Lib.GLn",
+          "meso_id": "Lib.GLn.SchurModule",
+          "topo_depth": 16,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Adelic.CuspForms.ClassReps",
+          "macro_id": "Lib.Adelic",
+          "meso_id": "Lib.Adelic.CuspForms",
+          "topo_depth": 17,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Core.ClassCountBound",
+          "macro_id": "New.Core",
+          "meso_id": "New.Core.ClassCountBound",
+          "topo_depth": 21,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Columns.SizeEstimates",
+          "macro_id": "New.Columns",
+          "meso_id": "New.Columns.SizeEstimates",
+          "topo_depth": 37,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Columns.LocalStatement",
+          "macro_id": "New.Columns",
+          "meso_id": "New.Columns.LocalStatement",
+          "topo_depth": 43,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.ShortAndEnough",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.ShortAndEnough",
+          "topo_depth": 51,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Lib.Adelic",
+      "start_module": "Lib.Adelic.Adeles.CoprimeValuation",
+      "target_module": "Main",
+      "hop_count": 9,
+      "macro_sequence": [
+        "Lib.Adelic",
+        "Lib.General",
+        "Lib.Analytic",
+        "New.Endgame",
+        "New.Data",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lib.Adelic.Adeles.CoprimeValuation",
+          "macro_id": "Lib.Adelic",
+          "meso_id": "Lib.Adelic.Adeles",
+          "topo_depth": 1,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.General.NumberTheory.Embeddings",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.NumberTheory",
+          "topo_depth": 2,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.General.NumberTheory.QuadField",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.NumberTheory",
+          "topo_depth": 3,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.General.NumberTheory.QuadFieldSplitting",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.NumberTheory",
+          "topo_depth": 4,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Analytic.Landau.PolarLandau",
+          "macro_id": "Lib.Analytic",
+          "meso_id": "Lib.Analytic.Landau",
+          "topo_depth": 5,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.PrimeError",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.PrimeError",
+          "topo_depth": 6,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.OneSidedCriterion",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.OneSidedCriterion",
+          "topo_depth": 10,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Data.DataExist",
+          "macro_id": "New.Data",
+          "meso_id": "New.Data.DataExist",
+          "topo_depth": 30,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Lib.ClassField",
+      "start_module": "Lib.ClassField.GaloisCohomology.ContinuousCocycles",
+      "target_module": "Main",
+      "hop_count": 13,
+      "macro_sequence": [
+        "Lib.ClassField",
+        "Lib.Adelic",
+        "Lib.LocalGL",
+        "Lib.General",
+        "New.Trace",
+        "New.Seesaw",
+        "New.Data",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lib.ClassField.GaloisCohomology.ContinuousCocycles",
+          "macro_id": "Lib.ClassField",
+          "meso_id": "Lib.ClassField.GaloisCohomology",
+          "topo_depth": 1,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.ClassField.GaloisCohomology.CyclicClass",
+          "macro_id": "Lib.ClassField",
+          "meso_id": "Lib.ClassField.GaloisCohomology",
+          "topo_depth": 2,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.ClassField.HeckeL.EulerProduct",
+          "macro_id": "Lib.ClassField",
+          "meso_id": "Lib.ClassField.HeckeL",
+          "topo_depth": 4,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Adelic.Adeles.AdelicAbs",
+          "macro_id": "Lib.Adelic",
+          "meso_id": "Lib.Adelic.Adeles",
+          "topo_depth": 5,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Adelic.Adeles.AdelicModulus",
+          "macro_id": "Lib.Adelic",
+          "meso_id": "Lib.Adelic.Adeles",
+          "topo_depth": 8,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Adelic.Witt.SpaceOperations",
+          "macro_id": "Lib.Adelic",
+          "meso_id": "Lib.Adelic.Witt",
+          "topo_depth": 9,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.LocalGL.Shintani.LabelCharacters",
+          "macro_id": "Lib.LocalGL",
+          "meso_id": "Lib.LocalGL.Shintani",
+          "topo_depth": 16,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.LocalGL.Green.LabelIdempotents",
+          "macro_id": "Lib.LocalGL",
+          "meso_id": "Lib.LocalGL.Green",
+          "topo_depth": 17,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.General.Groups.CentralConvolution",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.Groups",
+          "topo_depth": 18,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Trace.BadShare",
+          "macro_id": "New.Trace",
+          "meso_id": "New.Trace.BadShare",
+          "topo_depth": 19,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Seesaw.IndexTypes",
+          "macro_id": "New.Seesaw",
+          "meso_id": "New.Seesaw.IndexTypes",
+          "topo_depth": 29,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Data.DataExist",
+          "macro_id": "New.Data",
+          "meso_id": "New.Data.DataExist",
+          "topo_depth": 30,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Lib.Shimura",
+      "start_module": "Lib.Shimura.Uniformisation.LieExponential",
+      "target_module": "Main",
+      "hop_count": 12,
+      "macro_sequence": [
+        "Lib.Shimura",
+        "Lib.CM",
+        "Lib.General",
+        "Lib.SiegelWeil",
+        "New.Exchange",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lib.Shimura.Uniformisation.LieExponential",
+          "macro_id": "Lib.Shimura",
+          "meso_id": "Lib.Shimura.Uniformisation",
+          "topo_depth": 3,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Shimura.ComplexTheta.CanonicalMultiplier",
+          "macro_id": "Lib.Shimura",
+          "meso_id": "Lib.Shimura.ComplexTheta",
+          "topo_depth": 4,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.CM.Sigma.CurveTheta",
+          "macro_id": "Lib.CM",
+          "meso_id": "Lib.CM.Sigma",
+          "topo_depth": 8,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.CM.Sigma.PadicSeriesDefs",
+          "macro_id": "Lib.CM",
+          "meso_id": "Lib.CM.Sigma",
+          "topo_depth": 9,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.General.Groups.IndexOfProduct",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.Groups",
+          "topo_depth": 15,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.SiegelWeil.RallisInner.SharpData",
+          "macro_id": "Lib.SiegelWeil",
+          "meso_id": "Lib.SiegelWeil.RallisInner",
+          "topo_depth": 35,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Exchange.OneSquare",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.OneSquare",
+          "topo_depth": 39,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Exchange.RowLadder",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.RowLadder",
+          "topo_depth": 44,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Exchange.GridFirstColumns",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.GridFirstColumns",
+          "topo_depth": 45,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Exchange.CrudeRows",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.CrudeRows",
+          "topo_depth": 46,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Lib.DiscreteSeries",
+      "start_module": "Lib.DiscreteSeries.CuspKernel.CircleMean",
+      "target_module": "Main",
+      "hop_count": 11,
+      "macro_sequence": [
+        "Lib.DiscreteSeries",
+        "Lib.Weil",
+        "New.Weil",
+        "New.Rows",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lib.DiscreteSeries.CuspKernel.CircleMean",
+          "macro_id": "Lib.DiscreteSeries",
+          "meso_id": "Lib.DiscreteSeries.CuspKernel",
+          "topo_depth": 2,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Weil.Fock.FockHarmonicCoeff",
+          "macro_id": "Lib.Weil",
+          "meso_id": "Lib.Weil.Fock",
+          "topo_depth": 10,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Weil.Fock.OscillatorPair",
+          "macro_id": "Lib.Weil",
+          "meso_id": "Lib.Weil.Fock",
+          "topo_depth": 13,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Weil.FockCoeffDecay",
+          "macro_id": "New.Weil",
+          "meso_id": "New.Weil.FockCoeffDecay",
+          "topo_depth": 14,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Rows.SparseThetaSum",
+          "macro_id": "New.Rows",
+          "meso_id": "New.Rows.SparseThetaSum",
+          "topo_depth": 35,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Rows.NaturalFormNear",
+          "macro_id": "New.Rows",
+          "meso_id": "New.Rows.NaturalFormNear",
+          "topo_depth": 41,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Rows.Separation",
+          "macro_id": "New.Rows",
+          "meso_id": "New.Rows.Separation",
+          "topo_depth": 47,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Rows.HeckeValueHeight",
+          "macro_id": "New.Rows",
+          "meso_id": "New.Rows.HeckeValueHeight",
+          "topo_depth": 48,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Rows.LiftVolumeHeight",
+          "macro_id": "New.Rows",
+          "meso_id": "New.Rows.LiftVolumeHeight",
+          "topo_depth": 51,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Lib.Cohomology",
+      "start_module": "Lib.Cohomology.Etale.Defs",
+      "target_module": "Main",
+      "hop_count": 10,
+      "macro_sequence": [
+        "Lib.Cohomology",
+        "Lib.Weil",
+        "New.Rows",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lib.Cohomology.Etale.Defs",
+          "macro_id": "Lib.Cohomology",
+          "meso_id": "Lib.Cohomology.Etale",
+          "topo_depth": 1,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Cohomology.Etale.TestCohomology",
+          "macro_id": "Lib.Cohomology",
+          "meso_id": "Lib.Cohomology.Etale",
+          "topo_depth": 2,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Cohomology.Etale.TestRings",
+          "macro_id": "Lib.Cohomology",
+          "meso_id": "Lib.Cohomology.Etale",
+          "topo_depth": 3,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Weil.Fock.ReproducingFormula",
+          "macro_id": "Lib.Weil",
+          "meso_id": "Lib.Weil.Fock",
+          "topo_depth": 39,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Rows.NaturalFormNear",
+          "macro_id": "New.Rows",
+          "meso_id": "New.Rows.NaturalFormNear",
+          "topo_depth": 41,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Rows.Separation",
+          "macro_id": "New.Rows",
+          "meso_id": "New.Rows.Separation",
+          "topo_depth": 47,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Rows.HeckeValueHeight",
+          "macro_id": "New.Rows",
+          "meso_id": "New.Rows.HeckeValueHeight",
+          "topo_depth": 48,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Rows.LiftVolumeHeight",
+          "macro_id": "New.Rows",
+          "meso_id": "New.Rows.LiftVolumeHeight",
+          "topo_depth": 51,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Lib.PadicHodge",
+      "start_module": "Lib.PadicHodge.Crystalline.NonUnitalUnits",
+      "target_module": "Main",
+      "hop_count": 12,
+      "macro_sequence": [
+        "Lib.PadicHodge",
+        "Lib.ClassField",
+        "Lib.Adelic",
+        "Lib.LocalGL",
+        "Lib.General",
+        "New.Trace",
+        "New.Seesaw",
+        "New.Data",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lib.PadicHodge.Crystalline.NonUnitalUnits",
+          "macro_id": "Lib.PadicHodge",
+          "meso_id": "Lib.PadicHodge.Crystalline",
+          "topo_depth": 2,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.ClassField.HeckeL.EulerProduct",
+          "macro_id": "Lib.ClassField",
+          "meso_id": "Lib.ClassField.HeckeL",
+          "topo_depth": 4,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Adelic.Adeles.AdelicAbs",
+          "macro_id": "Lib.Adelic",
+          "meso_id": "Lib.Adelic.Adeles",
+          "topo_depth": 5,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Adelic.Adeles.AdelicModulus",
+          "macro_id": "Lib.Adelic",
+          "meso_id": "Lib.Adelic.Adeles",
+          "topo_depth": 8,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Adelic.Witt.SpaceOperations",
+          "macro_id": "Lib.Adelic",
+          "meso_id": "Lib.Adelic.Witt",
+          "topo_depth": 9,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.LocalGL.Shintani.LabelCharacters",
+          "macro_id": "Lib.LocalGL",
+          "meso_id": "Lib.LocalGL.Shintani",
+          "topo_depth": 16,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.LocalGL.Green.LabelIdempotents",
+          "macro_id": "Lib.LocalGL",
+          "meso_id": "Lib.LocalGL.Green",
+          "topo_depth": 17,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.General.Groups.CentralConvolution",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.Groups",
+          "topo_depth": 18,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Trace.BadShare",
+          "macro_id": "New.Trace",
+          "meso_id": "New.Trace.BadShare",
+          "topo_depth": 19,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Seesaw.IndexTypes",
+          "macro_id": "New.Seesaw",
+          "meso_id": "New.Seesaw.IndexTypes",
+          "topo_depth": 29,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Data.DataExist",
+          "macro_id": "New.Data",
+          "meso_id": "New.Data.DataExist",
+          "topo_depth": 30,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Lib.GaloisRep",
+      "start_module": "Lib.GaloisRep.Pseudocharacter.SemisimpleReps",
+      "target_module": "Main",
+      "hop_count": 12,
+      "macro_sequence": [
+        "Lib.GaloisRep",
+        "Lib.ClassField",
+        "Lib.GaloisRep",
+        "New.Selmer",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lib.GaloisRep.Pseudocharacter.SemisimpleReps",
+          "macro_id": "Lib.GaloisRep",
+          "meso_id": "Lib.GaloisRep.Pseudocharacter",
+          "topo_depth": 3,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.GaloisRep.Pseudocharacter.FibreSum",
+          "macro_id": "Lib.GaloisRep",
+          "meso_id": "Lib.GaloisRep.Pseudocharacter",
+          "topo_depth": 4,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.ClassField.Chebotarev.FrobeniusFilter",
+          "macro_id": "Lib.ClassField",
+          "meso_id": "Lib.ClassField.Chebotarev",
+          "topo_depth": 18,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.GaloisRep.Main.AttachedDefs",
+          "macro_id": "Lib.GaloisRep",
+          "meso_id": "Lib.GaloisRep.Main",
+          "topo_depth": 23,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.GaloisRep.Main.SplitPlaceCount",
+          "macro_id": "Lib.GaloisRep",
+          "meso_id": "Lib.GaloisRep.Main",
+          "topo_depth": 24,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.GaloisRep.WeightCongruence.WeightCongruence",
+          "macro_id": "Lib.GaloisRep",
+          "meso_id": "Lib.GaloisRep.WeightCongruence",
+          "topo_depth": 25,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Selmer.TwistTheorem",
+          "macro_id": "New.Selmer",
+          "meso_id": "New.Selmer.TwistTheorem",
+          "topo_depth": 31,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Selmer.RowBalanced",
+          "macro_id": "New.Selmer",
+          "meso_id": "New.Selmer.RowBalanced",
+          "topo_depth": 47,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Selmer.TwistForRows",
+          "macro_id": "New.Selmer",
+          "meso_id": "New.Selmer.TwistForRows",
+          "topo_depth": 48,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Selmer.FitTwistsExist",
+          "macro_id": "New.Selmer",
+          "meso_id": "New.Selmer.FitTwistsExist",
+          "topo_depth": 50,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "New.Selmer",
+      "start_module": "New.Selmer.RibetCramer",
+      "target_module": "Main",
+      "hop_count": 7,
+      "macro_sequence": [
+        "New.Selmer",
+        "New.Patching",
+        "New.Selmer",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "New.Selmer.RibetCramer",
+          "macro_id": "New.Selmer",
+          "meso_id": "New.Selmer.RibetCramer",
+          "topo_depth": 2,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Selmer.RibetFirstOrder",
+          "macro_id": "New.Selmer",
+          "meso_id": "New.Selmer.RibetFirstOrder",
+          "topo_depth": 17,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Patching.OnePrimeTie",
+          "macro_id": "New.Patching",
+          "meso_id": "New.Patching.OnePrimeTie",
+          "topo_depth": 43,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Selmer.DenominatorBound",
+          "macro_id": "New.Selmer",
+          "meso_id": "New.Selmer.DenominatorBound",
+          "topo_depth": 49,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Selmer.FitTwistsExist",
+          "macro_id": "New.Selmer",
+          "meso_id": "New.Selmer.FitTwistsExist",
+          "topo_depth": 50,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "New.Exchange",
+      "start_module": "New.Exchange.TriangleNorms",
+      "target_module": "Main",
+      "hop_count": 7,
+      "macro_sequence": [
+        "New.Exchange",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "New.Exchange.TriangleNorms",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.TriangleNorms",
+          "topo_depth": 5,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Exchange.CostOfSquares",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.CostOfSquares",
+          "topo_depth": 43,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Exchange.RowLadder",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.RowLadder",
+          "topo_depth": 44,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Exchange.GridFirstColumns",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.GridFirstColumns",
+          "topo_depth": 45,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Exchange.CrudeRows",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.CrudeRows",
+          "topo_depth": 46,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "New.Filling",
+      "start_module": "New.Filling.EichlerFlag",
+      "target_module": "Main",
+      "hop_count": 11,
+      "macro_sequence": [
+        "New.Filling",
+        "New.RealPlace",
+        "New.Filling",
+        "New.Core",
+        "New.Columns",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "New.Filling.EichlerFlag",
+          "macro_id": "New.Filling",
+          "meso_id": "New.Filling.EichlerFlag",
+          "topo_depth": 9,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Filling.BesselSystem",
+          "macro_id": "New.Filling",
+          "meso_id": "New.Filling.BesselSystem",
+          "topo_depth": 13,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.RealPlace.FrameNorm",
+          "macro_id": "New.RealPlace",
+          "meso_id": "New.RealPlace.FrameNorm",
+          "topo_depth": 14,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Filling.NearTerms",
+          "macro_id": "New.Filling",
+          "meso_id": "New.Filling.NearTerms",
+          "topo_depth": 19,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Filling.BoxPartition",
+          "macro_id": "New.Filling",
+          "meso_id": "New.Filling.BoxPartition",
+          "topo_depth": 20,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Core.ClassCountBound",
+          "macro_id": "New.Core",
+          "meso_id": "New.Core.ClassCountBound",
+          "topo_depth": 21,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Columns.SizeEstimates",
+          "macro_id": "New.Columns",
+          "meso_id": "New.Columns.SizeEstimates",
+          "topo_depth": 37,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Columns.LocalStatement",
+          "macro_id": "New.Columns",
+          "meso_id": "New.Columns.LocalStatement",
+          "topo_depth": 43,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.ShortAndEnough",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.ShortAndEnough",
+          "topo_depth": 51,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Lib.PadicComparison",
+      "start_module": "Lib.PadicComparison.Crystalline.CrystallineTests",
+      "target_module": "Main",
+      "hop_count": 20,
+      "macro_sequence": [
+        "Lib.PadicComparison",
+        "Lib.General",
+        "Lib.Cohomology",
+        "Lib.GaloisRep",
+        "Lib.Adelic",
+        "New.Selmer",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lib.PadicComparison.Crystalline.CrystallineTests",
+          "macro_id": "Lib.PadicComparison",
+          "meso_id": "Lib.PadicComparison.Crystalline",
+          "topo_depth": 7,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.PadicComparison.Descent.ReductionModP",
+          "macro_id": "Lib.PadicComparison",
+          "meso_id": "Lib.PadicComparison.Descent",
+          "topo_depth": 8,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.General.Algebra.TensorCohomology",
+          "macro_id": "Lib.General",
+          "meso_id": "Lib.General.Algebra",
+          "topo_depth": 9,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Cohomology.Etale.ConnectedComponents",
+          "macro_id": "Lib.Cohomology",
+          "meso_id": "Lib.Cohomology.Etale",
+          "topo_depth": 10,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Cohomology.Duality.Contraction",
+          "macro_id": "Lib.Cohomology",
+          "meso_id": "Lib.Cohomology.Duality",
+          "topo_depth": 13,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Cohomology.Hodge.Kunneth",
+          "macro_id": "Lib.Cohomology",
+          "meso_id": "Lib.Cohomology.Hodge",
+          "topo_depth": 18,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Cohomology.Hodge.GrothendieckSymbol",
+          "macro_id": "Lib.Cohomology",
+          "meso_id": "Lib.Cohomology.Hodge",
+          "topo_depth": 19,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Cohomology.Hodge.PointClass",
+          "macro_id": "Lib.Cohomology",
+          "meso_id": "Lib.Cohomology.Hodge",
+          "topo_depth": 20,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Cohomology.PointClass.LinePointClass",
+          "macro_id": "Lib.Cohomology",
+          "meso_id": "Lib.Cohomology.PointClass",
+          "topo_depth": 21,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Cohomology.PointClass.ProjectivePointClass",
+          "macro_id": "Lib.Cohomology",
+          "meso_id": "Lib.Cohomology.PointClass",
+          "topo_depth": 24,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Cohomology.PointClass.GaloisRep",
+          "macro_id": "Lib.Cohomology",
+          "meso_id": "Lib.Cohomology.PointClass",
+          "topo_depth": 25,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.GaloisRep.Main.SeedRepresentation",
+          "macro_id": "Lib.GaloisRep",
+          "meso_id": "Lib.GaloisRep.Main",
+          "topo_depth": 29,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.GaloisRep.Main.AvatarCompatibility",
+          "macro_id": "Lib.GaloisRep",
+          "meso_id": "Lib.GaloisRep.Main",
+          "topo_depth": 30,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.GaloisRep.Main.SphericalAllRanks",
+          "macro_id": "Lib.GaloisRep",
+          "meso_id": "Lib.GaloisRep.Main",
+          "topo_depth": 39,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.Adelic.CuspForms.BaseLevel",
+          "macro_id": "Lib.Adelic",
+          "meso_id": "Lib.Adelic.CuspForms",
+          "topo_depth": 40,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Selmer.TrianglePrimes",
+          "macro_id": "New.Selmer",
+          "meso_id": "New.Selmer.TrianglePrimes",
+          "topo_depth": 41,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Selmer.DenominatorBound",
+          "macro_id": "New.Selmer",
+          "meso_id": "New.Selmer.DenominatorBound",
+          "topo_depth": 49,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Selmer.FitTwistsExist",
+          "macro_id": "New.Selmer",
+          "meso_id": "New.Selmer.FitTwistsExist",
+          "topo_depth": 50,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "Lib.LocalGL",
+      "start_module": "Lib.LocalGL.Green.MackeyFormula",
+      "target_module": "Main",
+      "hop_count": 14,
+      "macro_sequence": [
+        "Lib.LocalGL",
+        "New.TwistedHecke",
+        "New.Columns",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "Lib.LocalGL.Green.MackeyFormula",
+          "macro_id": "Lib.LocalGL",
+          "meso_id": "Lib.LocalGL.Green",
+          "topo_depth": 6,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.LocalGL.Green.InductionMean",
+          "macro_id": "Lib.LocalGL",
+          "meso_id": "Lib.LocalGL.Green",
+          "topo_depth": 7,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.LocalGL.Green.CuspidalFunction",
+          "macro_id": "Lib.LocalGL",
+          "meso_id": "Lib.LocalGL.Green",
+          "topo_depth": 8,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.LocalGL.Green.FrobeniusOrbits",
+          "macro_id": "Lib.LocalGL",
+          "meso_id": "Lib.LocalGL.Green",
+          "topo_depth": 9,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.LocalGL.Green.CuspidalSupport",
+          "macro_id": "Lib.LocalGL",
+          "meso_id": "Lib.LocalGL.Green",
+          "topo_depth": 10,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Lib.LocalGL.Green.CuspidalAtScalars",
+          "macro_id": "Lib.LocalGL",
+          "meso_id": "Lib.LocalGL.Green",
+          "topo_depth": 11,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.TwistedHecke.Counting",
+          "macro_id": "New.TwistedHecke",
+          "meso_id": "New.TwistedHecke.Counting",
+          "topo_depth": 12,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.TwistedHecke.ElementaryDivisors",
+          "macro_id": "New.TwistedHecke",
+          "meso_id": "New.TwistedHecke.ElementaryDivisors",
+          "topo_depth": 13,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Columns.TwistedHeckeType",
+          "macro_id": "New.Columns",
+          "meso_id": "New.Columns.TwistedHeckeType",
+          "topo_depth": 41,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Columns.MarkedPrimeType",
+          "macro_id": "New.Columns",
+          "meso_id": "New.Columns.MarkedPrimeType",
+          "topo_depth": 42,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Columns.LocalStatement",
+          "macro_id": "New.Columns",
+          "meso_id": "New.Columns.LocalStatement",
+          "topo_depth": 43,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.ShortAndEnough",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.ShortAndEnough",
+          "topo_depth": 51,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "New.Seesaw",
+      "start_module": "New.Seesaw.LatticeAndTorsionDefs",
+      "target_module": "Main",
+      "hop_count": 8,
+      "macro_sequence": [
+        "New.Seesaw",
+        "New.Trace",
+        "New.Exchange",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "New.Seesaw.LatticeAndTorsionDefs",
+          "macro_id": "New.Seesaw",
+          "meso_id": "New.Seesaw.LatticeAndTorsionDefs",
+          "topo_depth": 13,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Seesaw.FramesForY",
+          "macro_id": "New.Seesaw",
+          "meso_id": "New.Seesaw.FramesForY",
+          "topo_depth": 30,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Trace.GoodIdempotent",
+          "macro_id": "New.Trace",
+          "meso_id": "New.Trace.GoodIdempotent",
+          "topo_depth": 37,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Exchange.SteepParameters",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.SteepParameters",
+          "topo_depth": 38,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Exchange.RowsReached",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.RowsReached",
+          "topo_depth": 45,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Exchange.CrudeRows",
+          "macro_id": "New.Exchange",
+          "meso_id": "New.Exchange.CrudeRows",
+          "topo_depth": 46,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    },
+    {
+      "origin_macro": "New.Rows",
+      "start_module": "New.Rows.PartnerCut",
+      "target_module": "Main",
+      "hop_count": 9,
+      "macro_sequence": [
+        "New.Rows",
+        "New.Curve",
+        "New.Columns",
+        "New.Endgame",
+        "New.Main",
+        "Root"
+      ],
+      "steps": [
+        {
+          "module": "New.Rows.PartnerCut",
+          "macro_id": "New.Rows",
+          "meso_id": "New.Rows.PartnerCut",
+          "topo_depth": 16,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Rows.StackedDeterminants",
+          "macro_id": "New.Rows",
+          "meso_id": "New.Rows.StackedDeterminants",
+          "topo_depth": 33,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Curve.IntegralVacuum",
+          "macro_id": "New.Curve",
+          "meso_id": "New.Curve.IntegralVacuum",
+          "topo_depth": 34,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Columns.ColumnDefs",
+          "macro_id": "New.Columns",
+          "meso_id": "New.Columns.ColumnDefs",
+          "topo_depth": 36,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Columns.SizeEstimates",
+          "macro_id": "New.Columns",
+          "meso_id": "New.Columns.SizeEstimates",
+          "topo_depth": 37,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Columns.LocalStatement",
+          "macro_id": "New.Columns",
+          "meso_id": "New.Columns.LocalStatement",
+          "topo_depth": 43,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.ShortAndEnough",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.ShortAndEnough",
+          "topo_depth": 51,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Endgame.LongForms",
+          "macro_id": "New.Endgame",
+          "meso_id": "New.Endgame.LongForms",
+          "topo_depth": 52,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "New.Main",
+          "macro_id": "New.Main",
+          "meso_id": "New.Main",
+          "topo_depth": 53,
+          "spine_status": "rh_core"
+        },
+        {
+          "module": "Main",
+          "macro_id": "Root",
+          "meso_id": "Root",
+          "topo_depth": 54,
+          "spine_status": "side_branch_only"
+        }
+      ]
+    }
+  ]
+}

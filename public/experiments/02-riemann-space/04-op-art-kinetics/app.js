@@ -10,7 +10,7 @@ import { loadModel } from "./model.js";
 import { layoutPanel, layoutBlock, hitTest } from "./layout.js";
 import { createRenderer } from "./renderer.js";
 
-const DATA_BASE = "../../datasets";
+const DATA_BASE = "../datasets";
 const DATASETS = ["original", "grh-compact"];
 
 // CSS px; scaled by devicePixelRatio.

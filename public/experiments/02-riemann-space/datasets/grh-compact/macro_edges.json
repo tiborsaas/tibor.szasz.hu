@@ -1,0 +1,4854 @@
+[
+  {
+    "source": "Lib.General",
+    "target": "Lib.Adelic",
+    "raw_import_count": 17,
+    "unique_source_files": 14,
+    "unique_target_files": 14,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 14,
+    "reciprocity": 0.8235,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.Measure.SubgroupIntegral",
+        "imported_by_count": 3
+      },
+      {
+        "module": "Lib.General.LinearAlgebra.ColumnLattices",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.General.NumberTheory.Embeddings",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.Weil",
+    "raw_import_count": 15,
+    "unique_source_files": 14,
+    "unique_target_files": 14,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 6,
+    "reciprocity": 0.4,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.NumberTheory.UpsilonValues",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.General.Algebra.JetRename",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.LinearAlgebra.ElementOfMatrix",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "Lib.General",
+    "raw_import_count": 14,
+    "unique_source_files": 12,
+    "unique_target_files": 13,
+    "funnel_ratio": 1.0833,
+    "reverse_import_count": 17,
+    "reciprocity": 0.8235,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.Witt.FrameAction",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Adelic.Unitary.CongruenceLevel",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Adelic.Adeles.AdeleIdempotent",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.Cohomology",
+    "raw_import_count": 14,
+    "unique_source_files": 12,
+    "unique_target_files": 14,
+    "funnel_ratio": 1.1667,
+    "reverse_import_count": 9,
+    "reciprocity": 0.6429,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.Geometry.ChartedSchemes",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.General.Geometry.EtaleCharts",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.General.Algebra.DisjointUnions",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "Lib.ClassField",
+    "raw_import_count": 13,
+    "unique_source_files": 13,
+    "unique_target_files": 11,
+    "funnel_ratio": 0.8462,
+    "reverse_import_count": 5,
+    "reciprocity": 0.3846,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.Adeles.NormAbsValue",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.Reduction.FirstMinimum",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.CuspForms.LevelForms",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "Lib.Weil",
+    "raw_import_count": 13,
+    "unique_source_files": 11,
+    "unique_target_files": 12,
+    "funnel_ratio": 1.0909,
+    "reverse_import_count": 9,
+    "reciprocity": 0.6923,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.Unitary.SpaceBasic",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Adelic.CuspForms.Petersson",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Adelic.CuspForms.AlgebraicForms",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.Shimura",
+    "raw_import_count": 13,
+    "unique_source_files": 12,
+    "unique_target_files": 13,
+    "funnel_ratio": 1.0833,
+    "reverse_import_count": 7,
+    "reciprocity": 0.5385,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.Geometry.Lefschetz",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.General.Geometry.TensorPowers",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Geometry.SeparatingPoints",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.DiscreteSeries",
+    "raw_import_count": 11,
+    "unique_source_files": 9,
+    "unique_target_files": 10,
+    "funnel_ratio": 1.1111,
+    "reverse_import_count": 5,
+    "reciprocity": 0.4545,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.LinearAlgebra.ExpSurjective",
+        "imported_by_count": 3
+      },
+      {
+        "module": "Lib.General.Measure.SubgroupIntegral",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Measure.Place",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.ClassField",
+    "raw_import_count": 10,
+    "unique_source_files": 8,
+    "unique_target_files": 10,
+    "funnel_ratio": 1.25,
+    "reverse_import_count": 4,
+    "reciprocity": 0.4,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.LinearAlgebra.Base",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.General.Groups.ArtinDefs",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.General.Groups.RatModInt",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "Lib.SiegelWeil",
+    "raw_import_count": 10,
+    "unique_source_files": 8,
+    "unique_target_files": 9,
+    "funnel_ratio": 1.125,
+    "reverse_import_count": 4,
+    "reciprocity": 0.4,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.MixedModel.EquivariantCoefficients",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Weil.DualPair.ThetaIntegralLaws",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Weil.Unramified.HeckeTransfer",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "New.Exchange",
+    "raw_import_count": 10,
+    "unique_source_files": 8,
+    "unique_target_files": 10,
+    "funnel_ratio": 1.25,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.MixedModel.EquivariantCoefficients",
+        "imported_by_count": 3
+      },
+      {
+        "module": "Lib.Weil.GaussSum.ShearInvariance",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.CompactLift.RallisFormula",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Cohomology",
+    "target": "Lib.General",
+    "raw_import_count": 9,
+    "unique_source_files": 9,
+    "unique_target_files": 8,
+    "funnel_ratio": 0.8889,
+    "reverse_import_count": 14,
+    "reciprocity": 0.6429,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Cohomology.Hodge.WitnessCocycles",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Cohomology.Etale.TestRings",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Cohomology.Etale.BijectiveComparisons",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Cohomology",
+    "target": "Lib.PadicComparison",
+    "raw_import_count": 9,
+    "unique_source_files": 7,
+    "unique_target_files": 8,
+    "funnel_ratio": 1.1429,
+    "reverse_import_count": 9,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Cohomology.ProperBaseChange.ValuativeDensity",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Cohomology.Etale.EllAdicCohomology",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Cohomology.ProjectiveLine.NormalizationPullback",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.DiscreteSeries",
+    "target": "Lib.Adelic",
+    "raw_import_count": 9,
+    "unique_source_files": 7,
+    "unique_target_files": 9,
+    "funnel_ratio": 1.2857,
+    "reverse_import_count": 6,
+    "reciprocity": 0.6667,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.DiscreteSeries.Bruhat.BigCell",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.DiscreteSeries.CuspKernel.CircleMean",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.DiscreteSeries.Holomorphic.HolomorphicChamber",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.PadicComparison",
+    "target": "Lib.Cohomology",
+    "raw_import_count": 9,
+    "unique_source_files": 9,
+    "unique_target_files": 7,
+    "funnel_ratio": 0.7778,
+    "reverse_import_count": 9,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.PadicComparison.Crystalline.PeriodLifting",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.PadicComparison.HodgeTate.HodgeTateVectors",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.PadicComparison.HodgeTate.GaloisTwist",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "Lib.Adelic",
+    "raw_import_count": 9,
+    "unique_source_files": 8,
+    "unique_target_files": 9,
+    "funnel_ratio": 1.125,
+    "reverse_import_count": 13,
+    "reciprocity": 0.6923,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.Unramified.SphericalHecke",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Weil.DualPair.Kronecker",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.MixedModel.AdelicSum",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "Lib.Shimura",
+    "raw_import_count": 8,
+    "unique_source_files": 8,
+    "unique_target_files": 5,
+    "funnel_ratio": 0.625,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.Adeles.AdditiveCharDefs",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.Adeles.AdditiveCharBasic",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.Adeles.OneSidedPoisson",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.RealPlace",
+    "target": "New.Filling",
+    "raw_import_count": 8,
+    "unique_source_files": 8,
+    "unique_target_files": 7,
+    "funnel_ratio": 0.875,
+    "reverse_import_count": 5,
+    "reciprocity": 0.625,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.RealPlace.OpenCellBound",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.RealPlace.BandLimits",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.RealPlace.BesselCut",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "Lib.GaloisRep",
+    "raw_import_count": 7,
+    "unique_source_files": 7,
+    "unique_target_files": 6,
+    "funnel_ratio": 0.8571,
+    "reverse_import_count": 4,
+    "reciprocity": 0.5714,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.Hecke.ClassMean",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.Adeles.LocalComponents",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.Landherr.Landherr",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.DiscreteSeries",
+    "target": "Lib.Weil",
+    "raw_import_count": 7,
+    "unique_source_files": 6,
+    "unique_target_files": 5,
+    "funnel_ratio": 0.8333,
+    "reverse_import_count": 2,
+    "reciprocity": 0.2857,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.DiscreteSeries.Theta.OscillatorDefs",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.DiscreteSeries.CuspKernel.CircleMean",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.DiscreteSeries.Haar.UnitaryNorm",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Shimura",
+    "target": "Lib.General",
+    "raw_import_count": 7,
+    "unique_source_files": 7,
+    "unique_target_files": 5,
+    "funnel_ratio": 0.7143,
+    "reverse_import_count": 13,
+    "reciprocity": 0.5385,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Shimura.AbelianScheme.KernelRing",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Shimura.Deformation.DrinfeldLifting",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Shimura.TraceFormula.MarkedEqDefinite",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "Lib.ClassField",
+    "raw_import_count": 7,
+    "unique_source_files": 7,
+    "unique_target_files": 5,
+    "funnel_ratio": 0.7143,
+    "reverse_import_count": 3,
+    "reciprocity": 0.4286,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.DualPair.PairReal",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.CompactLift.BranchingPeriod",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.DualPair.ModularDataDecay",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "New.Seesaw",
+    "raw_import_count": 7,
+    "unique_source_files": 6,
+    "unique_target_files": 7,
+    "funnel_ratio": 1.1667,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.Periods.UnfoldingStep",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Weil.DualPair.TwoEdgesOnePair",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.Periods.DegreeOfT",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "Lib.DiscreteSeries",
+    "raw_import_count": 6,
+    "unique_source_files": 5,
+    "unique_target_files": 6,
+    "funnel_ratio": 1.2,
+    "reverse_import_count": 9,
+    "reciprocity": 0.6667,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.Witt.FrameAction",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Adelic.Poincare.MiddleGroupEmbedding",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.Poincare.BesselSubgroup",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "Lib.GaloisRep",
+    "raw_import_count": 6,
+    "unique_source_files": 6,
+    "unique_target_files": 6,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.3333,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.Places.AdeleNorm",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.Global.Avatars",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.Local.ArtinMapAtPlace",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.DiscreteSeries",
+    "target": "New.RealPlace",
+    "raw_import_count": 6,
+    "unique_source_files": 6,
+    "unique_target_files": 6,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.DiscreteSeries.Bessel.RealMeasures",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.DiscreteSeries.Bessel.BesselNormInvariance",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.DiscreteSeries.Bruhat.ComplexFloorMeasure",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GLn",
+    "target": "Lib.Adelic",
+    "raw_import_count": 6,
+    "unique_source_files": 4,
+    "unique_target_files": 6,
+    "funnel_ratio": 1.5,
+    "reverse_import_count": 4,
+    "reciprocity": 0.6667,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GLn.SchurModule.WeightRepBasic",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.GLn.SchurModule.SchurOrthogonality",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.GLn.Branching.BranchingVector",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "Lib.General",
+    "raw_import_count": 6,
+    "unique_source_files": 6,
+    "unique_target_files": 5,
+    "funnel_ratio": 0.8333,
+    "reverse_import_count": 15,
+    "reciprocity": 0.4,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.Construction.GaussSumSign",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.Fock.EntireTheta",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.Periods.DegreeOfT",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "Lib.Adelic",
+    "raw_import_count": 5,
+    "unique_source_files": 5,
+    "unique_target_files": 5,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 13,
+    "reciprocity": 0.3846,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.HeckeL.EulerProduct",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.Places.AdeleNorm",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.GaloisCohomology.DiscreteUnits",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "Lib.PadicHodge",
+    "raw_import_count": 5,
+    "unique_source_files": 5,
+    "unique_target_files": 4,
+    "funnel_ratio": 0.8,
+    "reverse_import_count": 3,
+    "reciprocity": 0.6,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.Global.Avatars",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.HeckeL.AutCharLFunction",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.Places.CyclotomicCharacter",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.DiscreteSeries",
+    "target": "Lib.General",
+    "raw_import_count": 5,
+    "unique_source_files": 5,
+    "unique_target_files": 5,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 11,
+    "reciprocity": 0.4545,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.DiscreteSeries.CuspKernel.BesselSchurBound",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.DiscreteSeries.FlenstedJensen.PsiBasic",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.DiscreteSeries.Haar.HaarMass",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.PadicHodge",
+    "raw_import_count": 5,
+    "unique_source_files": 5,
+    "unique_target_files": 4,
+    "funnel_ratio": 0.8,
+    "reverse_import_count": 1,
+    "reciprocity": 0.2,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.Algebra.AdicRingHomExt",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Algebra.RingActions",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Algebra.SuccessiveApprox",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.LocalGL",
+    "target": "Lib.GaloisRep",
+    "raw_import_count": 5,
+    "unique_source_files": 5,
+    "unique_target_files": 5,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 3,
+    "reciprocity": 0.6,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.LocalGL.Iwahori.HeckeCounts",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.LocalGL.Tadic.ChainLemma",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.LocalGL.Iwahori.SortedExponents",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Exchange",
+    "target": "New.Rows",
+    "raw_import_count": 5,
+    "unique_source_files": 5,
+    "unique_target_files": 5,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.4,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Exchange.ExchangeTheorem",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Exchange.CrudeModularData",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Exchange.RowLadder",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Filling",
+    "target": "New.RealPlace",
+    "raw_import_count": 5,
+    "unique_source_files": 3,
+    "unique_target_files": 5,
+    "funnel_ratio": 1.6667,
+    "reverse_import_count": 8,
+    "reciprocity": 0.625,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Filling.StableCells",
+        "imported_by_count": 2
+      },
+      {
+        "module": "New.Filling.BesselSystem",
+        "imported_by_count": 2
+      },
+      {
+        "module": "New.Filling.LinkPairing",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Seesaw",
+    "target": "New.Exchange",
+    "raw_import_count": 5,
+    "unique_source_files": 3,
+    "unique_target_files": 5,
+    "funnel_ratio": 1.6667,
+    "reverse_import_count": 3,
+    "reciprocity": 0.6,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Seesaw.PairTensorData",
+        "imported_by_count": 2
+      },
+      {
+        "module": "New.Seesaw.IndexTypes",
+        "imported_by_count": 2
+      },
+      {
+        "module": "New.Seesaw.GradingsOfY",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "Lib.GLn",
+    "raw_import_count": 4,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 6,
+    "reciprocity": 0.6667,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.CuspForms.DeltaForms",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Adelic.Witt.FrameAction",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.Adeles.RationalPoints",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "New.Filling",
+    "raw_import_count": 4,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.Adeles.FinitePlaceDensity",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.Adelic.CuspForms.RealConvolution",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.Transference.MassBasic",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.CM",
+    "target": "New.Curve",
+    "raw_import_count": 4,
+    "unique_source_files": 3,
+    "unique_target_files": 4,
+    "funnel_ratio": 1.3333,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.CM.FormalGroup.FormalHeight",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.CM.Reciprocity.SemilinearWeilLaw",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.CM.LocalHeight.EulerAdditionFormula",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "Lib.General",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 4,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 10,
+    "reciprocity": 0.4,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.HeckeL.EulerProduct",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.Places.LocalDefs",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.HeckeCharacter.CharacterDefs",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GaloisRep",
+    "target": "Lib.Adelic",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 4,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 7,
+    "reciprocity": 0.5714,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GaloisRep.Hilbert90.TameDescent",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.GaloisRep.Main.SphericalAllRanks",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.GaloisRep.BaseChange.OrbitClassSum",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.CM",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 3,
+    "funnel_ratio": 0.75,
+    "reverse_import_count": 3,
+    "reciprocity": 0.75,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.Algebra.AdicRingHomExt",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Algebra.JetChainRule",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.NumberTheory.QuadFieldSplitting",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.GLn",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 4,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.LinearAlgebra.ExpSurjective",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.LinearAlgebra.SubmersionZero",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.LinearAlgebra.BlockMatrices",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.LocalGL",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 4,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.LinearAlgebra.ValuedMatrix",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Algebra.FaithfulChar",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Groups.IrreducibleCharacters",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.PadicComparison",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 4,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.Geometry.ChartedSchemes",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Geometry.LocalTerms",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Algebra.MultivariateHensel",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "New.Filling",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 4,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.LinearAlgebra.PartnerAlgebra",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Topology.LocalDefs",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Algebra.LatticeComplement",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.PadicHodge",
+    "target": "Lib.GaloisRep",
+    "raw_import_count": 4,
+    "unique_source_files": 3,
+    "unique_target_files": 4,
+    "funnel_ratio": 1.3333,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.PadicHodge.Characters.LocalCharacters",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.PadicHodge.Crystalline.HodgeTateFrame",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.PadicHodge.Crystalline.Defs",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.PadicHodge",
+    "target": "Lib.PadicComparison",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 4,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.PadicHodge.PeriodRings.BdR",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.PadicHodge.PeriodRings.Ainf",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.PadicHodge.Crystalline.RegularityFrobenius",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Shimura",
+    "target": "Lib.GaloisRep",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 3,
+    "funnel_ratio": 0.75,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Shimura.IntegralModel.NeatLevel",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Shimura.Transfer.PELDataExistence",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Shimura.IntegralModel.ModelExistence",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.SiegelWeil",
+    "target": "Lib.Weil",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 3,
+    "funnel_ratio": 0.75,
+    "reverse_import_count": 10,
+    "reciprocity": 0.4,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.SiegelWeil.RallisInner.SharpData",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.SiegelWeil.Mass.MassRatio",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.SiegelWeil.SingularForms.AdaptedHom",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Filling",
+    "target": "New.Seesaw",
+    "raw_import_count": 4,
+    "unique_source_files": 4,
+    "unique_target_files": 4,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 3,
+    "reciprocity": 0.75,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Filling.FillingData",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Filling.FillingTheorem",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Filling.LatticeChart",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "Lib.LocalGL",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 0.3333,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.Witt.SpaceOperations",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.CuspForms.BaseLevel",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.CuspForms.ReproducingKernel",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.CM",
+    "target": "Lib.General",
+    "raw_import_count": 3,
+    "unique_source_files": 2,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.5,
+    "reverse_import_count": 4,
+    "reciprocity": 0.75,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.CM.Sigma.PadicSeriesDefs",
+        "imported_by_count": 2
+      },
+      {
+        "module": "Lib.CM.LocalHeight.IsogenyIntegrality",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "Lib.Cyclotomic",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 3,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.GaloisCohomology.TameCocycles",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.Places.Conjugation",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.Places.LocalBasics",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "Lib.Weil",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 7,
+    "reciprocity": 0.4286,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.HeckeCharacter.LocalCharacters",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.HeckeCharacter.LevelModulus",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.HeckeL.AutCharLFunction",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "New.Selmer",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.Places.SelmerDefs",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.GaloisCohomology.TameCocycles",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.LocalDuality.CrystallineDuality",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Cyclotomic",
+    "target": "Lib.ClassField",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 2,
+    "funnel_ratio": 0.6667,
+    "reverse_import_count": 3,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Cyclotomic.Stickelberger.GaussSums",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Cyclotomic.Voronoi.StickelbergerInteger",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Cyclotomic.Kolyvagin.Components",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GaloisRep",
+    "target": "Lib.LocalGL",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 5,
+    "reciprocity": 0.6,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GaloisRep.BaseChange.ParahoricColumns",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.GaloisRep.Main.HeckeOperatorOfFunction",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.GaloisRep.BaseChange.BaseChangePlaces",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GaloisRep",
+    "target": "New.Selmer",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GaloisRep.LocalGlobal.LabelCompatibility",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.GaloisRep.Main.AvatarCompatibility",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.GaloisRep.WeightCongruence.WeightCongruence",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.GaloisRep",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.LinearAlgebra.ValuedMatrix",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.LinearAlgebra.BlockMatrices",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.LinearAlgebra.CommonEigenvectors",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "New.Selmer",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.LinearAlgebra.PartialDerivComm",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Algebra.BlockFittingBound",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.NumberTheory.Valuation",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.PadicHodge",
+    "target": "Lib.ClassField",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 5,
+    "reciprocity": 0.6,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.PadicHodge.Crystalline.NonUnitalUnits",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.PadicHodge.BlochKato.BlochKato",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.PadicHodge.PeriodRings.CpIntegers",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.PadicHodge",
+    "target": "New.Lift",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.PadicHodge.BlochKato.BlochKato",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.PadicHodge.WachGamma.GaloisOnFrames",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.PadicHodge.Crystalline.GoodCriterion",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Shimura",
+    "target": "Lib.Weil",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 2,
+    "funnel_ratio": 0.6667,
+    "reverse_import_count": 2,
+    "reciprocity": 0.6667,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Shimura.IntegralModel.NeatLevel",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Shimura.GoodReduction.ThetaOrthogonality",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Shimura.Uniformisation.PeriodLattice",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "Lib.GaloisRep",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 0.3333,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.CompactLift.RallisFormula",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.DualPair.PairSumNegation",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.Unramified.SphericalHecke",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Columns",
+    "target": "New.Seesaw",
+    "raw_import_count": 3,
+    "unique_source_files": 2,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.5,
+    "reverse_import_count": 2,
+    "reciprocity": 0.6667,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Columns.ChainValuation",
+        "imported_by_count": 2
+      },
+      {
+        "module": "New.Columns.TwistedHeckeType",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Data",
+    "target": "New.Curve",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 0.3333,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Data.Weights",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Data.AdmissibleData",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Data.WeilDataOfE",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Exchange",
+    "target": "New.Seesaw",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 2,
+    "funnel_ratio": 0.6667,
+    "reverse_import_count": 5,
+    "reciprocity": 0.6,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Exchange.AlgebraicPartDefs",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Exchange.SquareLawFourier",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Exchange.GridModuli",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Seesaw",
+    "target": "New.Filling",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 4,
+    "reciprocity": 0.75,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Seesaw.BesselGeneric",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Seesaw.UnfoldingStages",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Seesaw.GradingsOfY",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Selmer",
+    "target": "New.Rows",
+    "raw_import_count": 3,
+    "unique_source_files": 3,
+    "unique_target_files": 3,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.6667,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Selmer.FitTwists",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Selmer.RankOneDenominator",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Selmer.HeckeStableSubspaces",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "New.Core",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.CuspForms.ClassReps",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.Witt.FrameAction",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "New.Rows",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.Hecke.ClassSumBounds",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Adelic.CuspForms.DeltaForms",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "New.Selmer",
+    "raw_import_count": 2,
+    "unique_source_files": 1,
+    "unique_target_files": 2,
+    "funnel_ratio": 2.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.CuspForms.BaseLevel",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "Lib.Analytic",
+    "target": "New.Endgame",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Analytic.QuadraticTwist.ZeroFreeTwist",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Analytic.Landau.PolarLandau",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "New.Data",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.Places.CyclotomicCharacter",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.ClassField.HeckeCharacter.SplittingCharExists",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Cyclotomic",
+    "target": "New.Selmer",
+    "raw_import_count": 2,
+    "unique_source_files": 1,
+    "unique_target_files": 2,
+    "funnel_ratio": 2.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Cyclotomic.OddSha.OddShaBound",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "Lib.DiscreteSeries",
+    "target": "New.Filling",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.DiscreteSeries.CuspKernel.BesselSchurBound",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.DiscreteSeries.Bruhat.BigCell",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GLn",
+    "target": "Lib.DiscreteSeries",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GLn.SchurModule.SchurOrthogonality",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.GLn.SchurModule.Nabla",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GLn",
+    "target": "Lib.Weil",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GLn.SchurModule.RationalRep",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.GLn.SchurModule.Nabla",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GaloisRep",
+    "target": "Lib.ClassField",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 6,
+    "reciprocity": 0.3333,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GaloisRep.Pseudocharacter.FibreSum",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.GaloisRep.WeightCongruence.WeightCongruence",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GaloisRep",
+    "target": "Lib.PadicHodge",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 4,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GaloisRep.Pseudocharacter.FibreSum",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.GaloisRep.Main.LocalEmbedding",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GaloisRep",
+    "target": "Lib.Shimura",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 4,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GaloisRep.Pseudocharacter.FibreSum",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.GaloisRep.Main.SplitPlaceCount",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.Analytic",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.NumberTheory.QuadFieldSplitting",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.NumberTheory.ZeroSymmetry",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.SiegelWeil",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.Algebra.LatticeComplement",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Groups.IndexOfProduct",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "New.DiscreteSeries",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.Algebra.ZerosCostDegree",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.LinearAlgebra.FramedCoefficient",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "New.TwistedHecke",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.LinearAlgebra.HaarUnique",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.General.Algebra.ZerosCostDegree",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.LocalGL",
+    "target": "Lib.General",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 4,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.LocalGL.Green.GreenTau",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.LocalGL.Green.LabelIdempotents",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.LocalGL",
+    "target": "Lib.Shimura",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.LocalGL.TraceFormula.ChangingSigns",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.LocalGL.Iwahori.ExponentOfLabel",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.LocalGL",
+    "target": "New.Patching",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.LocalGL.Iwahori.HeckeOnLineStabiliser",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.LocalGL.TaylorWiles.AuxPlaceOperators",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.LocalGL",
+    "target": "New.Selmer",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.LocalGL.TaylorWiles.HeckeAlgebra",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.LocalGL.TraceFormula.ChangingSigns",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.PadicComparison",
+    "target": "Lib.General",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 4,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.PadicComparison.Descent.ReductionModP",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.PadicComparison.Descent.AlmostAcyclic",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Shimura",
+    "target": "Lib.CM",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Shimura.ComplexTheta.CanonicalMultiplier",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Shimura.ComplexTheta.ThetaDimension",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.SiegelWeil",
+    "target": "Lib.Adelic",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.SiegelWeil.Mass.TorusMajorant",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.SiegelWeil.Formula.ZeroTermHeight",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.SiegelWeil",
+    "target": "New.Exchange",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.SiegelWeil.Tower.LargeSideConstantTerm",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.SiegelWeil.RallisInner.SharpData",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "Lib.DiscreteSeries",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 7,
+    "reciprocity": 0.2857,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.Lift.Staircase",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.Fock.OscillatorPair",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "Lib.GLn",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.CompactLift.RallisFormula",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.Construction.DataProduct",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "Lib.Shimura",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 3,
+    "reciprocity": 0.6667,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.DualPair.FourierCoefficient",
+        "imported_by_count": 1
+      },
+      {
+        "module": "Lib.Weil.Unramified.SphericalHecke",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Columns",
+    "target": "New.Rows",
+    "raw_import_count": 2,
+    "unique_source_files": 1,
+    "unique_target_files": 2,
+    "funnel_ratio": 2.0,
+    "reverse_import_count": 1,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Columns.SizeEstimates",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "New.Curve",
+    "target": "New.Columns",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 1,
+    "funnel_ratio": 0.5,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Curve.DepthPairs",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Curve.IntegralVacuum",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Endgame",
+    "target": "New.Data",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Endgame.OneSidedCriterion",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Endgame.PrimeError",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Exchange",
+    "target": "New.Columns",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Exchange.LValueRatio",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Exchange.CrudeModularData",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Exchange",
+    "target": "New.Selmer",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Exchange.AlgebraicPartDefs",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Exchange.TriangleLevelExponent",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Exchange",
+    "target": "New.Trace",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Exchange.GridParameters",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Exchange.ChainNorms",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Filling",
+    "target": "New.Rows",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Filling.FillingTheorem",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Filling.DegreeBounds",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Lift",
+    "target": "New.Selmer",
+    "raw_import_count": 2,
+    "unique_source_files": 1,
+    "unique_target_files": 2,
+    "funnel_ratio": 2.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Lift.ExponentTheorems",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "New.Rows",
+    "target": "New.Endgame",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Rows.LiftVolumeHeight",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Rows.RowVolume",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Rows",
+    "target": "New.Exchange",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 5,
+    "reciprocity": 0.4,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Rows.LineCoordinates",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Rows.LineArithmetic",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Rows",
+    "target": "New.Filling",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Rows.LineCoordinates",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Rows.Separation",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Rows",
+    "target": "New.Selmer",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 3,
+    "reciprocity": 0.6667,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Rows.RowVolume",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Rows.Carrier",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Seesaw",
+    "target": "New.Columns",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 3,
+    "reciprocity": 0.6667,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Seesaw.NamesAtSplitLevel",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Seesaw.LiftCharacters",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Seesaw",
+    "target": "New.Data",
+    "raw_import_count": 2,
+    "unique_source_files": 1,
+    "unique_target_files": 2,
+    "funnel_ratio": 2.0,
+    "reverse_import_count": 1,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Seesaw.IndexTypes",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "New.Seesaw",
+    "target": "New.Rows",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Seesaw.MovedVacuumComb",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Seesaw.BesselGeneric",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Selmer",
+    "target": "New.Exchange",
+    "raw_import_count": 2,
+    "unique_source_files": 1,
+    "unique_target_files": 2,
+    "funnel_ratio": 2.0,
+    "reverse_import_count": 2,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Selmer.FitTwists",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "New.Trace",
+    "target": "New.Exchange",
+    "raw_import_count": 2,
+    "unique_source_files": 1,
+    "unique_target_files": 2,
+    "funnel_ratio": 2.0,
+    "reverse_import_count": 2,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Trace.GoodIdempotent",
+        "imported_by_count": 2
+      }
+    ]
+  },
+  {
+    "source": "New.Trace",
+    "target": "New.Filling",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Trace.BadShare",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Trace.GoodFormTransfer",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Trace",
+    "target": "New.Rows",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Trace.GoodIdempotent",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Trace.GoodFormTransfer",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Trace",
+    "target": "New.Seesaw",
+    "raw_import_count": 2,
+    "unique_source_files": 2,
+    "unique_target_files": 2,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Trace.BadShare",
+        "imported_by_count": 1
+      },
+      {
+        "module": "New.Trace.LabelRigidity",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "Lib.PadicHodge",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.Adeles.CoprimeValuation",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "Lib.SiegelWeil",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.Adeles.OneSidedPoisson",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Adelic",
+    "target": "New.Seesaw",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Adelic.CuspForms.ClassReps",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Analytic",
+    "target": "Lib.CM",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Analytic.Landau.PolarLandau",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Analytic",
+    "target": "Lib.SiegelWeil",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Analytic.Landau.PolarLandau",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.CM",
+    "target": "Lib.Adelic",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.CM.FormalGroup.FormalHeight",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.CM",
+    "target": "Lib.ClassField",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.CM.FormalGroup.FormalHeight",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.CM",
+    "target": "Lib.Shimura",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.CM.Sigma.SigmaFunction",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.CM",
+    "target": "Lib.Weil",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.CM.FormalGroup.FormalHeight",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.CM",
+    "target": "New.Heights",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.CM.Genus.QuadraticZeta",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.CM",
+    "target": "New.Seesaw",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.CM.Sigma.PadicSeriesDefs",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "Lib.CM",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.Places.UnramifiedCharacters",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "Lib.Cohomology",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.Places.DecompositionLocal",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "Lib.GLn",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.Places.UnramifiedCharacters",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "Lib.LocalGL",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.Global.CMNorms",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "New.Curve",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.HeckeL.AutCharLFunction",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "New.Exchange",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.HeckeCharacter.LevelModulus",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "New.Rows",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.HeckeCharacter.LevelModulus",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.ClassField",
+    "target": "New.Seesaw",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.ClassField.HeckeCharacter.SplittingCharOnU1",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Cohomology",
+    "target": "Lib.Adelic",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Cohomology.Etale.TestRings",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Cohomology",
+    "target": "Lib.GLn",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Cohomology.Etale.TestRings",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Cohomology",
+    "target": "Lib.GaloisRep",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Cohomology.PointClass.GaloisRep",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Cohomology",
+    "target": "Lib.Shimura",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Cohomology.Etale.TestRings",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Cohomology",
+    "target": "Lib.Weil",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Cohomology.Etale.TestRings",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Cohomology",
+    "target": "New.Curve",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Cohomology.Etale.TestRings",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.DiscreteSeries",
+    "target": "Lib.GLn",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.DiscreteSeries.Theta.LocalThetaCorrespondence",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.DiscreteSeries",
+    "target": "Lib.LocalGL",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.DiscreteSeries.Character.FormalDegree",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.DiscreteSeries",
+    "target": "Lib.Shimura",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.DiscreteSeries.Character.WeylTrace",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.DiscreteSeries",
+    "target": "New.DiscreteSeries",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.DiscreteSeries.FlenstedJensen.TailBounds",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.DiscreteSeries",
+    "target": "New.Rows",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.DiscreteSeries.Holomorphic.NearMaximum",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GLn",
+    "target": "New.Seesaw",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GLn.Dual.DualWeights",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GaloisRep",
+    "target": "Lib.CM",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GaloisRep.Main.LocalEmbedding",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GaloisRep",
+    "target": "Lib.Weil",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 3,
+    "reciprocity": 0.3333,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GaloisRep.EvenRank.ThetaLift",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GaloisRep",
+    "target": "New.GaloisRep",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GaloisRep.LocalGlobal.LabelCompatibility",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.GaloisRep",
+    "target": "New.Patching",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.GaloisRep.LocalGlobal.TypeFrobenius",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "Lib.Cyclotomic",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.NumberTheory.ZeroSymmetry",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "New.Curve",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.Algebra.DepthBounds",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "New.RealPlace",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.Analysis.HolomorphicIntegral",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "New.Rows",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.LinearAlgebra.BlockMatrices",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.General",
+    "target": "New.Trace",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.General.Groups.CentralConvolution",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.LocalGL",
+    "target": "Lib.Adelic",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 3,
+    "reciprocity": 0.3333,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.LocalGL.Green.LabelIdempotents",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.LocalGL",
+    "target": "Lib.Weil",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.LocalGL.Green.LabelIdempotents",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.LocalGL",
+    "target": "New.Rows",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.LocalGL.TraceFormula.TraceComparison",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.LocalGL",
+    "target": "New.TwistedHecke",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.LocalGL.Green.CuspidalAtScalars",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.PadicHodge",
+    "target": "Lib.Cyclotomic",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.PadicHodge.Crystalline.RegularityFrobenius",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.PadicHodge",
+    "target": "Lib.General",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 5,
+    "reciprocity": 0.2,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.PadicHodge.PeriodRings.CpIntegers",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.PadicHodge",
+    "target": "Lib.Shimura",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.PadicHodge.Comparison.CrystallineLimit",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.PadicHodge",
+    "target": "New.Selmer",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.PadicHodge.WachKisin.HodgeFrame",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Shimura",
+    "target": "Lib.Cohomology",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Shimura.Eigenspace.EigenQuotient",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Shimura",
+    "target": "Lib.DiscreteSeries",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Shimura.TraceFormula.DefiniteTrace",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Shimura",
+    "target": "Lib.LocalGL",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Shimura.IntegralModel.NeatLevel",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Shimura",
+    "target": "Lib.PadicComparison",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Shimura.AbelianScheme.Specialisation",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Shimura",
+    "target": "New.Data",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Shimura.IntegralModel.NeatLevel",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Shimura",
+    "target": "New.Filling",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Shimura.IntegralModel.NeatLevel",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Shimura",
+    "target": "New.Rows",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Shimura.ComplexTheta.PeriodVanishing",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.SiegelWeil",
+    "target": "Lib.ClassField",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.SiegelWeil.SingularForms.AdaptedHom",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.SiegelWeil",
+    "target": "Lib.Shimura",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.SiegelWeil.SingularForms.SingularForms",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.SiegelWeil",
+    "target": "New.Data",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.SiegelWeil.Formula.SiegelWeilFormula",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.SiegelWeil",
+    "target": "New.Filling",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.SiegelWeil.OneVector.OneVector",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.SiegelWeil",
+    "target": "New.Seesaw",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.SiegelWeil.RallisInner.SharpData",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "Lib.CM",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.Lift.Staircase",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "Lib.LocalGL",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.Periods.FiniteBesselGroup",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "New.Curve",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.Construction.FockThetaFunctions",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "New.DiscreteSeries",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.DualPair.ModularDataDecay",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "New.Forms",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.Lift.Staircase",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "New.Rows",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.Fock.ReproducingFormula",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Lib.Weil",
+    "target": "New.Weil",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "Lib.Weil.Fock.OscillatorPair",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Columns",
+    "target": "New.Endgame",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Columns.LocalStatement",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Columns",
+    "target": "New.Exchange",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Columns.ColumnDefs",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Columns",
+    "target": "New.Trace",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Columns.ColumnDefs",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Core",
+    "target": "New.Columns",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Core.ClassCountBound",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Core",
+    "target": "New.Curve",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Core.ModuleIndex",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Core",
+    "target": "New.TwistedHecke",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Core.ModuleIndex",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Curve",
+    "target": "New.Data",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 3,
+    "reciprocity": 0.3333,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Curve.ConjugateGenerator",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Curve",
+    "target": "New.Exchange",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Curve.ConjugatesOfJets",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Curve",
+    "target": "New.Rows",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Curve.KatzDivisibility",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Curve",
+    "target": "New.Seesaw",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Curve.JetDivisibility",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Data",
+    "target": "New.Columns",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Data.ChosenPlaceLevels",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Data",
+    "target": "New.Main",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Data.DataExist",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Data",
+    "target": "New.Seesaw",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Data.Weights",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Data",
+    "target": "New.Selmer",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Data.Weights",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.DiscreteSeries",
+    "target": "New.Exchange",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.DiscreteSeries.RestrictionLemma",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.DiscreteSeries",
+    "target": "New.Filling",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.DiscreteSeries.BesselExistence",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.DiscreteSeries",
+    "target": "New.RealPlace",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.DiscreteSeries.BesselExistence",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Endgame",
+    "target": "New.Main",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Endgame.LongForms",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Exchange",
+    "target": "New.Endgame",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Exchange.CrudeRows",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Exchange",
+    "target": "New.Filling",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Exchange.SteepParameters",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Exchange",
+    "target": "New.SiegelWeil",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Exchange.AlgebraicPartDefs",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Filling",
+    "target": "New.Core",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Filling.BoxPartition",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Filling",
+    "target": "New.Selmer",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Filling.RowDimension",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Forms",
+    "target": "New.Exchange",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Forms.AuxiliaryPair",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Forms",
+    "target": "New.Rows",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Forms.AuxiliaryPair",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.GaloisRep",
+    "target": "New.Trace",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.GaloisRep.LabelUniqueness",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Heights",
+    "target": "New.Filling",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Heights.OneDeterminant",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Heights",
+    "target": "New.Selmer",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Heights.Heights",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Main",
+    "target": "Root",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Main",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Patching",
+    "target": "New.Selmer",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Patching.OnePrimeTie",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.RealPlace",
+    "target": "New.DiscreteSeries",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.RealPlace.BesselOrthonormal",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Rows",
+    "target": "New.Columns",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Rows.MemberKernels",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Rows",
+    "target": "New.Curve",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Rows.StackedDeterminants",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Rows",
+    "target": "New.Forms",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Rows.StackedDeterminants",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Seesaw",
+    "target": "New.Curve",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Seesaw.AdmissibleComb",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Seesaw",
+    "target": "New.Endgame",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Seesaw.SeesawTheorem",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Seesaw",
+    "target": "New.Trace",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 2,
+    "reciprocity": 0.5,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Seesaw.FramesForY",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Selmer",
+    "target": "New.Endgame",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Selmer.FitTwistsExist",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Selmer",
+    "target": "New.GaloisRep",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Selmer.LevelPlacesChosen",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Selmer",
+    "target": "New.Patching",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Selmer.RibetFirstOrder",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.SiegelWeil",
+    "target": "New.Exchange",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.SiegelWeil.DescentsVanishPlanes",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Trace",
+    "target": "New.Columns",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Trace.GoodIdempotent",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Trace",
+    "target": "New.Selmer",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "New.Trace.LabelRigidity",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.TwistedHecke",
+    "target": "New.Columns",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.TwistedHecke.ElementaryDivisors",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "New.Weil",
+    "target": "New.Rows",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 0,
+    "reciprocity": 0.0,
+    "is_mutual_pair": false,
+    "is_transitive_reduction": true,
+    "top_bridge_modules": [
+      {
+        "module": "New.Weil.FockCoeffDecay",
+        "imported_by_count": 1
+      }
+    ]
+  },
+  {
+    "source": "Root",
+    "target": "New.Main",
+    "raw_import_count": 1,
+    "unique_source_files": 1,
+    "unique_target_files": 1,
+    "funnel_ratio": 1.0,
+    "reverse_import_count": 1,
+    "reciprocity": 1.0,
+    "is_mutual_pair": true,
+    "is_transitive_reduction": false,
+    "top_bridge_modules": [
+      {
+        "module": "Statements",
+        "imported_by_count": 1
+      }
+    ]
+  }
+]

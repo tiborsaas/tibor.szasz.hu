@@ -1,4 +1,4 @@
-// Plate 05: Riemann Proof Globe controller (hybrid WebGL2 + Canvas 2D, semantic zoom, inertia, fly-to, lockstep Compare).
+// Plate 03: Riemann Proof Globe controller (hybrid WebGL2 + Canvas 2D, semantic zoom, inertia, fly-to, lockstep Compare).
 
 import {
   getMonochromePalette,
@@ -31,7 +31,7 @@ const RELIEF_PRESETS = [
 ];
 
 async function loadBundleGlobe(datasetId) {
-  const data = await loadProofDataset(datasetId, "../../datasets");
+  const data = await loadProofDataset(datasetId, "../datasets");
   const layout = buildSphericalProjections(data);
   const terrains = {
     riemann: createSphereTerrain(data, layout.projections.riemann, layout.radii),
@@ -196,13 +196,13 @@ async function init() {
     }
 
     if (isCmp && left && right) {
-      cartoucheTitleEl.textContent = "PLATE 05 · COMPARATIVE PROOF GLOBES";
+      cartoucheTitleEl.textContent = "PLATE 03 · COMPARATIVE PROOF GLOBES";
       cartoucheMetaEl.textContent = `ORIGINAL (${left.data.manifest.totals.modules.toLocaleString()}) vs COMPACT (${right.data.manifest.totals.modules.toLocaleString()})`;
       scaleLabelEl.textContent = state.projectionKey === "riemann" ? "LATITUDE · EL 0 → MAIN" : "LONGITUDE · EL 0 → MAIN";
     } else if (left) {
       const t = left.data.manifest.totals;
       const cc = left.data.manifest.component_counts;
-      cartoucheTitleEl.textContent = `PLATE 05 · ${left.data.manifest.dataset.short_label.toUpperCase()} GLOBE`;
+      cartoucheTitleEl.textContent = `PLATE 03 · ${left.data.manifest.dataset.short_label.toUpperCase()} GLOBE`;
       cartoucheMetaEl.textContent = `${cc.macro_components} CONTINENTS · ${cc.meso_components} PROVINCES · ${t.code_loc.toLocaleString()} CODE LOC`;
       scaleLabelEl.textContent = state.projectionKey === "riemann"
         ? `SOUTH EL 0 → NORTH POLE EL ${t.max_topo_depth}`
@@ -555,13 +555,13 @@ async function init() {
     octx.fillStyle = isDarkSchemeActive() ? "#f3f2ee" : "#0d0d0d";
     octx.font = `600 26px "Iowan Old Style", Georgia, serif`;
     octx.fillText(
-      `RIEMANN-SPACE · PLATE 05 · ${state.datasetMode.toUpperCase()} (${state.styleKey.toUpperCase()})`,
+      `RIEMANN-SPACE · PLATE 03 · ${state.datasetMode.toUpperCase()} (${state.styleKey.toUpperCase()})`,
       52,
       64
     );
 
     const a = document.createElement("a");
-    a.download = `plate-05-riemann-globe-${state.datasetMode}-${state.styleKey}.png`;
+    a.download = `plate-03-riemann-globe-${state.datasetMode}-${state.styleKey}.png`;
     a.href = off.toDataURL("image/png");
     a.click();
     statusEl.textContent = "Exported PNG globe";

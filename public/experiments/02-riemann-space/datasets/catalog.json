@@ -1,0 +1,55 @@
+{
+  "generated_at_utc": "2026-11-29T20:20:19.263657+00:00",
+  "datasets": [
+    {
+      "id": "original",
+      "label": "Original Submission (Alp\u00f6ge)",
+      "short_label": "Original",
+      "lean_version": "Lean v4.33.1",
+      "description": "Frozen original Lean 4 submission (175,187 modules)",
+      "path": "./original",
+      "totals": {
+        "modules": 175187,
+        "loc": 17374215,
+        "non_blank_loc": 15531759,
+        "code_loc": 15531759,
+        "byte_size": 1030531854,
+        "theorem_lemma": 818755,
+        "def_types": 242069,
+        "internal_imports": 753261,
+        "max_topo_depth": 202
+      },
+      "component_counts": {
+        "macro_components": 16,
+        "macro_edges": 90,
+        "meso_components": 429,
+        "meso_edges": 2122
+      }
+    },
+    {
+      "id": "grh-compact",
+      "label": "GRH Compact Edition",
+      "short_label": "Compact",
+      "lean_version": "Lean v4.35.0",
+      "description": "Compact rewriting of the RH/GRH proof (~76k code lines)",
+      "path": "./grh-compact",
+      "totals": {
+        "modules": 794,
+        "loc": 112827,
+        "non_blank_loc": 95030,
+        "code_loc": 76149,
+        "byte_size": 7420187,
+        "theorem_lemma": 7088,
+        "def_types": 3845,
+        "internal_imports": 1398,
+        "max_topo_depth": 54
+      },
+      "component_counts": {
+        "macro_components": 39,
+        "macro_edges": 230,
+        "meso_components": 351,
+        "meso_edges": 989
+      }
+    }
+  ]
+}
